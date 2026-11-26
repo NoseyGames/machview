@@ -2,6 +2,14 @@
 
 A dark movie and TV discovery interface with saved watchlists, 27 player sources, and app-owned ads removed. The Machview identity includes a new wordmark, M icon, install icons, placeholders, share image, and graphite/teal theme. Browser titles, legal copy, installation instructions, exports, and client storage use the Machview name.
 
+## Homepage
+
+The home page uses a compact introduction/search area and a contained split feature card. Its desktop height is 300px; the image occupies one side, and the catalog begins about 608px down a 1440px desktop viewport. Mobile uses a 170px image above concise title controls. Homepage browsing/search/watchlist links replace the floating mobile dock on this page, keeping posters unobscured.
+
+The visual direction draws on typography and hierarchy from [Apple](https://www.apple.com/apple-tv/), restrained framing and spacing from [Vercel](https://vercel.com/), and editorial composition reviewed through [Awwwards](https://www.awwwards.com/websites/dark/). No reference assets, logos, source, or copy are reused. `DESIGN.md` records the decisions, and `brand/homepage.js`/`brand/homepage.css` are the authored page sources.
+
+GSAP provides a short entrance; Lenis is the only smooth-scroll engine, scoped to home and destroyed on navigation. Reduced-motion preferences bypass both. Libraries are pinned and self-hosted, and the page remains usable if the optional motion layer is unavailable. The search field supports Ctrl/Cmd+K.
+
 This project is based on a browser-delivered deployment captured on **November 26, 2026**. Original source provenance and limitations are recorded in `analysis/REPORT.md`. Service configuration is local, and the captured source's community/contact links have been removed.
 
 This is a recovery of a deployed browser artifact. The original authored React/TypeScript project, build configuration, Git history, server code, database policies/migrations, and streaming-provider implementations were not exposed by the site. Adjacent `.js.map` and `.css.map` requests returned HTML rather than source maps.
@@ -51,6 +59,7 @@ Ads rendered inside a cross-origin provider's own player, including video ads, r
 ```powershell
 npm run build
 npm run verify
+npm run qa:home # Optional live-artwork visual/accessibility review; needs configured TMDB access.
 ```
 
 `build` packages the captured frontend; it does not recreate the original development build. For static hosting, upload `dist/` and configure SPA fallback. A Cloudflare Pages `_redirects` file is included. No deployment is created by these commands.
@@ -77,7 +86,10 @@ For browser verification on another OS or browser installation, set `BROWSER_PAT
 | `analysis/verification.json` | Static integrity checks, eight new URL cases, and local browser scenarios covering provider switching and ad removal |
 | `analysis/local-home.png` | Screenshot of the local frontend using clearly labeled synthetic metadata |
 | `analysis/machview-desktop.png` | Machview desktop preview with live TMDB artwork |
-| `analysis/machview-mobile.png` | Machview mobile layout with synthetic catalog data |
+| `analysis/machview-mobile.png` | Machview mobile layout with live TMDB artwork |
+| `analysis/homepage-qa.json` | Desktop/mobile/reduced-motion geometry and automated accessibility findings |
+| `analysis/design-review.md` | Independent visual-review scores, applied fixes, and remaining measurement limits |
+| `DESIGN.md` | Reference analysis, homepage concept, layout and motion decisions |
 | `brand/` | Brand direction, theme, migration helper, and newly authored assets |
 | `scripts/` | Capture, recovery, build, local server, verification, and private-repository helper |
 
@@ -86,12 +98,12 @@ The full recovery process can be repeated with `npm run capture` followed by `np
 ## What was verified
 
 - The original public home page rendered and made 25 successful HTTP requests in one recorded browser session, including six TMDB requests.
-- All 19 committed capture-derived assets and five added public assets match their recorded repository hashes.
+- All 19 committed capture-derived assets and 11 added public assets match their recorded repository hashes.
 - The original and sanitized bundle parse successfully. The readable bundle matches the runnable sanitized bundle after AST normalization that ignores source coordinates/comments and flattens associative logical-expression grouping.
 - The local server served all 16 explicit route deep links and returned 404 for a missing static asset.
 - The watch/settings registries contain the same 27 unique provider IDs, and all eight added movie/TV URL cases match the documented patterns.
-- All 14 browser scenarios passed with zero uncaught exceptions. Checks cover Machview branding across auth/install/legal/settings pages, legacy storage import, a 390px mobile viewport, home rendering, Movies navigation, persisted settings/provider preference, guest bookmarks, search, movie/TV source switching, both Play layouts, and the ad-removal controls. Provider documents and catalog data are fixtures during these checks.
-- A separate desktop preview rendered live catalog artwork with six successful TMDB responses; provider playback and backend records were blocked.
+- All 15 browser scenarios passed with zero uncaught exceptions. Checks cover contained feature/catalog geometry, homepage search/keyboard focus, motion lifecycle/reduced motion, Machview branding across auth/install/legal/settings pages, storage import, mobile layout, navigation, preferences, guest bookmarks, source switching and ad-removal controls. Provider documents and catalog data are fixtures during these checks.
+- Visual QA used live TMDB artwork on desktop, mobile and reduced-motion mobile; no horizontal overflow or automated WCAG-tagged accessibility violations were found. Unnamed inherited icon controls were fixed. This is an automated check and visual review, not a full accessibility certification or throttled performance benchmark.
 
 Live account registration/login, password reset, Supabase persistence/community features, and actual video playback were not exercised. Original service values are saved locally in ignored files; the Git repository contains no literal original service keys. The full REA semantic analysis hit its 1024 MiB worker limit; a focused analysis of extracted declarations completed, and complete-bundle syntax/provenance checks were performed separately. These limits are recorded in `analysis/rea-summary.json`.
 

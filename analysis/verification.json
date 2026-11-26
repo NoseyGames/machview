@@ -1,16 +1,16 @@
 {
-  "startedAt": "2026-11-26T20:59:54.568Z",
+  "startedAt": "2026-11-26T21:33:54.439Z",
   "checks": [
     {
       "name": "Captured and generated repository asset hashes",
       "passed": true,
       "capturedFiles": 19,
-      "generatedFiles": 5
+      "generatedFiles": 11
     },
     {
       "name": "Readable bundle AST matches runnable sanitized bundle",
       "passed": true,
-      "normalizedAstSha256": "c7b6928d8dca355e66655a0a80293b5d7fb628c102aa1ac3f12e6e57d48a6412"
+      "normalizedAstSha256": "474422e8fa6c9a19de7d7cc30464be1aeca9c1e26a5350984d02f0db72eb982f"
     },
     {
       "name": "Machview identity replaces source branding in application, metadata, and install manifest",
@@ -51,6 +51,13 @@
       {
         "name": "Home renders catalog fixture and navigation",
         "passed": true
+      },
+      {
+        "name": "Contained desktop feature leaves the catalog in view; homepage search and keyboard shortcut work; motion respects preferences and cleans up on navigation",
+        "passed": true,
+        "featureHeight": 300,
+        "artworkWidth": 696.140625,
+        "catalogTop": 608.3125
       },
       {
         "name": "Movies navigation and catalog rendering",
@@ -113,5 +120,5 @@
     "browserVersion": "158.0.4370.33"
   },
   "passed": true,
-  "finishedAt": "2026-11-26T21:00:11.007Z"
+  "finishedAt": "2026-11-26T22:29:46.940Z"
 }

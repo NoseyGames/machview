@@ -5,6 +5,8 @@ const prettier = require('prettier');
 const { parse } = require('@babel/parser');
 const adPolicy=require('./ad-policy.cjs');
 const brand=require('./brand.cjs');
+const homepage=require('./homepage.cjs');
+const accessibility=require('./home-accessibility.cjs');
 const root = path.resolve(__dirname, '..');
 const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 const out = p => path.join(root, p);
@@ -99,6 +101,12 @@ for(const p of providers){
       const branded=brand.javascript(sanitized);
       sanitized=branded.code;
       patches.push(branded.patch);
+      const home=homepage(sanitized);
+      sanitized=home.code;
+      patches.push(home.patch);
+      const accessible=accessibility(sanitized);
+      sanitized=accessible.code;
+      patches.push(accessible.patch);
       const sanitizedAst=parse(sanitized,{sourceType:'module'});
       bytes=Buffer.from(sanitized);
       fs.mkdirSync(out('recovered'),{recursive:true});
@@ -143,8 +151,8 @@ for(const p of providers){
     files.push({...item,originalSha256:sha(rawBytes),repositorySha256:sha(bytes),modified:!bytes.equals(rawBytes)});
   }
   const generatedAssets=[];
-  for(const [source,dest] of [['brand/machview.css','machview.css'],['brand/storage-migration.js','storage-migration.js'],['brand/generated/favicon.svg','favicon.svg'],['brand/generated/machview-wordmark.svg','machview-wordmark.svg'],['brand/generated/og-image.png','og-image.png']]){
-    const bytes=fs.readFileSync(out(source));fs.writeFileSync(out('public/'+dest),bytes);
+  for(const [source,dest] of [['brand/homepage.css','homepage.css'],['brand/machview.css','machview.css'],['brand/storage-migration.js','storage-migration.js'],['brand/generated/favicon.svg','favicon.svg'],['brand/generated/machview-wordmark.svg','machview-wordmark.svg'],['brand/generated/og-image.png','og-image.png'],['node_modules/gsap/dist/gsap.min.js','vendor/gsap.min.js'],['node_modules/gsap/README.md','vendor/gsap-NOTICE.txt'],['node_modules/lenis/dist/lenis.min.js','vendor/lenis.min.js'],['node_modules/lenis/dist/lenis.css','vendor/lenis.css'],['node_modules/lenis/LICENSE','vendor/lenis-LICENSE.txt']]){
+    const bytes=fs.readFileSync(out(source));fs.mkdirSync(path.dirname(out('public/'+dest)),{recursive:true});fs.writeFileSync(out('public/'+dest),bytes);
     generatedAssets.push({path:dest,bytes:bytes.length,repositorySha256:sha(bytes),source});
   }
   for(const name of ['placeholder.png','placeholder-poster.png']) {

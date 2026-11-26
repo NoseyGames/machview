@@ -23,7 +23,7 @@
       "status": 200,
       "discovery": "browser-response",
       "originalSha256": "fbf25980abe438141e43104620d6c487805491ba41981ae8d23dccd51eeed3f1",
-      "repositorySha256": "4d4699d8a2e44963c0ac6d0e723775daddc852662218f4f8a665ac9c133c91a3",
+      "repositorySha256": "0a0999d3fb497612747731c478d0d22a84adbb0cc7907832d729b501f0d6a57d",
       "modified": true
     },
     {
@@ -95,7 +95,7 @@
       "status": 200,
       "discovery": "browser-response",
       "originalSha256": "9f55f7b2bb5051854d4ea6a9a825910b9b1d0b638c132d1355ad9e2a3acf05eb",
-      "repositorySha256": "9005531da1bb52d2256ea031202c32ee7693cf134dd669c75480350f7efb8f47",
+      "repositorySha256": "ef389167dfb2f87a137afcf007674e18171e437766eec3c96c5e7a802fdae31b",
       "modified": true
     },
     {
@@ -233,6 +233,12 @@
   ],
   "generatedAssets": [
     {
+      "path": "homepage.css",
+      "bytes": 8319,
+      "repositorySha256": "8e35091665b53b14d0cda6fa33b006d1a2946fd460b5a0af229f55e1e8c6f99c",
+      "source": "brand/homepage.css"
+    },
+    {
       "path": "machview.css",
       "bytes": 4244,
       "repositorySha256": "e98954b01230b9b2164c1934e6255521bca516de9295f9c761297f1c57d2d83d",
@@ -261,6 +267,36 @@
       "bytes": 24453,
       "repositorySha256": "7ffa6c7d3c996ae0d81c6493a2fbb5ca6ad2b2007384d1ac40400d56bdb35087",
       "source": "brand/generated/og-image.png"
+    },
+    {
+      "path": "vendor/gsap.min.js",
+      "bytes": 73357,
+      "repositorySha256": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "source": "node_modules/gsap/dist/gsap.min.js"
+    },
+    {
+      "path": "vendor/gsap-NOTICE.txt",
+      "bytes": 6140,
+      "repositorySha256": "af5842848530b4f645a822a08813c52789982e1d895189f0b3faeb034070225e",
+      "source": "node_modules/gsap/README.md"
+    },
+    {
+      "path": "vendor/lenis.min.js",
+      "bytes": 21688,
+      "repositorySha256": "15ed2caf2449f3bd96493b6e7fba531b2e4acf9339f7c0b86aa55d2abc3d83ce",
+      "source": "node_modules/lenis/dist/lenis.min.js"
+    },
+    {
+      "path": "vendor/lenis.css",
+      "bytes": 513,
+      "repositorySha256": "2f668ae84a668327f246faf8a770383a2bf69196d214290fbc4d5548910606c5",
+      "source": "node_modules/lenis/dist/lenis.css"
+    },
+    {
+      "path": "vendor/lenis-LICENSE.txt",
+      "bytes": 1096,
+      "repositorySha256": "bba15b1137346a73ed8c35e7f20961a69e0ed842d956a50339240c3e7b08c089",
+      "source": "node_modules/lenis/LICENSE"
     }
   ],
   "unavailable": [
@@ -389,6 +425,24 @@
       "storagePrefix": "machview-",
       "accent": "#9ce5d2",
       "background": "#080a0c"
+    },
+    {
+      "kind": "contained-homepage-redesign",
+      "binding": "u7",
+      "source": "brand/homepage.js",
+      "details": "Replaced the fullscreen backdrop with a contained feature, introduction/search, browse links and the existing catalog rows. GSAP intro and a single Lenis instance are scoped to home and disabled under reduced motion."
+    },
+    {
+      "kind": "accessible-catalog-controls",
+      "counts": {
+        "headerSearch": 1,
+        "posterAction": 1,
+        "searchPosterAction": 1,
+        "mobileControls": 2,
+        "mobileHome": 1,
+        "mobileDock": 1
+      },
+      "details": "Named header/mobile search and navigation controls and poster watchlist actions; added expanded state to mobile panels."
     },
     {
       "kind": "replacement-brand-asset",

@@ -1,3 +1,5 @@
 * text=auto eol=lf
 # Preserve byte identities of the captured browser assets on every platform.
 public/** -text
+# Keep upstream library bytes/notices intact, including their original whitespace.
+public/vendor/** -whitespace linguist-vendored

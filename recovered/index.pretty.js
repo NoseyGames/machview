@@ -30434,6 +30434,7 @@ function vP() {
                     className: "absolute bottom-1.5 w-1 h-1 rounded-full bg-red-500",
                   }),
               ],
+              "aria-label": "Home",
             }),
             m.jsxs("button", {
               ref: f,
@@ -30446,6 +30447,8 @@ function vP() {
                 n &&
                   m.jsx("div", { className: "absolute bottom-1.5 w-1 h-1 rounded-full bg-white" }),
               ],
+              "aria-label": "Browse categories",
+              "aria-expanded": n,
             }),
             m.jsxs("button", {
               ref: y,
@@ -30464,11 +30467,15 @@ function vP() {
                 (a || t.startsWith("/search")) &&
                   m.jsx("div", { className: "absolute bottom-1.5 w-1 h-1 rounded-full bg-white" }),
               ],
+              "aria-label": "Search",
+              "aria-expanded": a,
             }),
           ],
         }),
       ],
     }),
+    "aria-label": "Quick navigation",
+    "data-machview-dock": true,
   });
 }
 function bP() {
@@ -38341,6 +38348,7 @@ function xn() {
                     onClick: M,
                     className: "text-white hover:text-white/80 transition-colors p-1",
                     children: m.jsx(vc, { size: 24 }),
+                    "aria-label": "Open search",
                   }),
             }),
             null,
@@ -40406,6 +40414,8 @@ function Po({ movie: t }) {
             children: r
               ? m.jsx($c, { size: 16, className: "fill-red-600 text-red-600" })
               : m.jsx(Gh, { size: 16 }),
+            "aria-label":
+              (r ? "Remove " : "Save ") + t.title + (r ? " from watchlist" : " to watchlist"),
           }),
         ],
       });
@@ -40742,99 +40752,256 @@ const l7 = ({ size: t, className: e }) => m.jsx(a7, { size: t, className: e }),
     { id: "1083381", title: "backrooms" },
     { id: "299534", title: "endgame" },
   ],
-  HE = wj.filter((t) => !Os(t.id));
+  HE = wj.filter((t) => !Os(t.id)); // Authored React page compiled into the recovered bundle's existing bindings.
 function u7() {
-  const t = en(),
-    e = E.useMemo(() => {
-      const l = HE.length > 0 ? HE : wj;
-      return l[Math.floor(Math.random() * l.length)];
-    }, []),
-    n = (e == null ? void 0 : e.mediaType) ?? "movie",
-    { data: r } = J$(e == null ? void 0 : e.id, n),
-    a = n === "tv" ? `${e == null ? void 0 : e.id}-tv` : e == null ? void 0 : e.id;
+  const navigate = en();
+  const shell = E.useRef(null);
+  const searchInput = E.useRef(null);
+  const [query, setQuery] = E.useState("");
+  const selected = E.useMemo(() => {
+    const options = HE.length > 0 ? HE : wj;
+    return options[Math.floor(Math.random() * options.length)];
+  }, []);
+  const mediaType = selected?.mediaType ?? "movie";
+  const { data: feature, isError } = J$(selected?.id, mediaType);
+  const publicId = mediaType === "tv" ? `${selected?.id}-tv` : selected?.id;
+  const featurePath = feature && publicId ? `/watch/${publicId}` : null;
+  E.useEffect(() => {
+    const shortcut = (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        searchInput.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", shortcut);
+    return () => window.removeEventListener("keydown", shortcut);
+  }, []);
+  E.useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const gsap = globalThis.gsap;
+    let cleanup = () => {};
+    const configure = () => {
+      cleanup();
+      if (reduced.matches || !gsap || !globalThis.Lenis) return;
+      const lenis = new globalThis.Lenis({
+        duration: 0.8,
+        smoothWheel: true,
+        syncTouch: false,
+        autoRaf: false,
+      });
+      const tick = (seconds) => lenis.raf(seconds * 1000);
+      const visibility = () => (document.hidden ? lenis.stop() : lenis.start());
+      const context = gsap.context(() => {
+        gsap.fromTo(
+          ".mv-enter",
+          { y: 12, opacity: 0.72 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            stagger: 0.07,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          },
+        );
+      }, shell);
+      gsap.ticker.add(tick);
+      document.addEventListener("visibilitychange", visibility);
+      cleanup = () => {
+        context.revert();
+        gsap.ticker.remove(tick);
+        document.removeEventListener("visibilitychange", visibility);
+        lenis.destroy();
+        cleanup = () => {};
+      };
+    };
+    configure();
+    reduced.addEventListener("change", configure);
+    return () => {
+      reduced.removeEventListener("change", configure);
+      cleanup();
+    };
+  }, []);
+  const search = (event) => {
+    event.preventDefault();
+    const value = query.trim();
+    if (value) navigate(`/search?q=${encodeURIComponent(value)}`);
+  };
+  const arrow = m.jsx(Ky, { size: 17, "aria-hidden": true });
+  const metadata = [
+    feature?.releaseYear,
+    feature?.runtime ? `${Math.floor(feature.runtime / 60)}h ${feature.runtime % 60}m` : null,
+    feature?.genres?.[0]?.name,
+  ].filter(Boolean);
+  const summary = feature?.overview
+    ? typeof Intl.Segmenter === "function"
+      ? Array.from(
+          new Intl.Segmenter("en", { granularity: "sentence" }).segment(feature.overview),
+        )[0]?.segment.trim()
+      : feature.overview
+    : null;
   return m.jsxs("div", {
+    className: "mv-home",
+    ref: shell,
     children: [
       m.jsx($t, {}),
+      m.jsx("a", { href: "#mv-main", className: "mv-skip-link", children: "Skip to content" }),
       m.jsx(xn, {}),
-      m.jsxs("div", {
-        className:
-          "relative w-full -mt-16 overflow-hidden aspect-[4/5] sm:aspect-[3/2] md:h-svh md:aspect-auto bg-[#080a0c]",
+      m.jsxs("main", {
+        id: "mv-main",
+        className: "mv-home-main",
         children: [
-          (r == null ? void 0 : r.backdropUrl) &&
-            m.jsxs("picture", {
-              children: [
-                m.jsx("source", {
-                  media: "(max-width: 768px)",
-                  srcSet: r.backdropUrl.replace("w1280", "w780"),
-                }),
-                m.jsx("img", {
-                  src: r.backdropUrl,
-                  alt: r.title ?? "",
-                  loading: "eager",
-                  fetchPriority: "high",
-                  className: "absolute inset-0 w-full h-full object-cover",
-                }),
-              ],
-            }),
-          m.jsx("div", {
-            className:
-              "absolute inset-0 bg-gradient-to-r from-black/70 via-black/20 to-transparent pointer-events-none",
-          }),
-          m.jsx("div", {
-            className:
-              "absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[#080a0c] to-transparent pointer-events-none",
-          }),
-          m.jsxs("div", {
-            className:
-              "absolute left-4 md:left-14 bottom-[15%] md:bottom-[28%] z-10 flex flex-col gap-4 max-w-[80%] sm:max-w-[70%] md:max-w-sm lg:max-w-md",
+          m.jsxs("section", {
+            className: "mv-home-intro mv-enter",
+            "aria-labelledby": "mv-home-title",
             children: [
-              r != null && r.logoUrl
-                ? m.jsx("img", {
-                    src: r.logoUrl,
-                    alt: r.title ?? "",
-                    loading: "eager",
-                    className:
-                      "w-32 sm:w-48 md:w-64 lg:w-80 max-h-32 sm:max-h-48 md:max-h-56 lg:max-h-64 object-contain object-left-bottom drop-shadow-2xl",
-                  })
-                : m.jsx("h1", {
-                    className:
-                      "u-text-shadow font-bold text-2xl md:text-4xl lg:text-5xl leading-tight",
-                    children: r == null ? void 0 : r.title,
-                  }),
-              m.jsx("p", {
-                className:
-                  "u-text-shadow text-xs md:text-sm text-white/80 leading-relaxed line-clamp-2 md:line-clamp-3 mb-2 md:mb-0",
-                children: r == null ? void 0 : r.overview,
-              }),
               m.jsxs("div", {
-                className: "flex items-center gap-2 md:gap-3",
                 children: [
-                  m.jsxs("button", {
-                    className: "btn-play",
-                    onClick: () => t(`/watch/${a}`),
-                    children: [m.jsx(l7, { size: 20 }), " Play"],
+                  m.jsx("p", { className: "mv-kicker", children: "Your evening, sorted" }),
+                  m.jsx("h1", { id: "mv-home-title", children: "Find your next watch." }),
+                  m.jsx("p", {
+                    className: "mv-intro-copy",
+                    children: "A great film. A new series. Something worth staying in for.",
                   }),
-                  m.jsxs("button", {
-                    className: "btn-info",
-                    onClick: () => t(`/watch/${a}`),
-                    children: [m.jsx(c7, { size: 20 }), " More Info"],
+                ],
+              }),
+              m.jsxs("form", {
+                role: "search",
+                className: "mv-home-search",
+                onSubmit: search,
+                children: [
+                  m.jsx(vc, { size: 19, "aria-hidden": true }),
+                  m.jsx("input", {
+                    ref: searchInput,
+                    type: "search",
+                    value: query,
+                    onChange: (event) => setQuery(event.target.value),
+                    placeholder: "Search movies and shows",
+                    "aria-label": "Search movies and shows",
+                    autoComplete: "off",
+                  }),
+                  m.jsx("kbd", {
+                    "aria-hidden": true,
+                    children: navigator.platform.includes("Mac") ? "⌘ K" : "Ctrl K",
+                  }),
+                  m.jsx("button", { type: "submit", "aria-label": "Search", children: arrow }),
+                ],
+              }),
+            ],
+          }),
+          m.jsxs("section", {
+            className: "mv-feature mv-enter",
+            "aria-label": "Featured title",
+            children: [
+              m.jsxs("div", {
+                className: "mv-feature-copy",
+                children: [
+                  m.jsxs("p", {
+                    className: "mv-feature-label",
+                    children: [
+                      m.jsx("span", { className: "mv-status-dot", "aria-hidden": true }),
+                      "In the spotlight",
+                    ],
+                  }),
+                  m.jsx("h2", {
+                    className: "mv-feature-title",
+                    children:
+                      feature?.title || (isError ? "Make it a movie night." : "Tonight’s feature"),
+                  }),
+                  m.jsx("p", {
+                    className: "mv-feature-meta",
+                    children: metadata.join(" · ") || "Movies and series, all in one place",
+                  }),
+                  m.jsx("p", {
+                    className: "mv-feature-description",
+                    children:
+                      summary ||
+                      (isError
+                        ? "The featured title is taking a moment. Explore the catalog below or search for something you love."
+                        : "A little inspiration for your evening. Your featured title is on its way."),
+                  }),
+                  m.jsxs("div", {
+                    className: "mv-feature-actions",
+                    children: [
+                      featurePath
+                        ? m.jsxs(ot, {
+                            to: featurePath,
+                            className: "mv-action mv-action-primary",
+                            children: [m.jsx(l7, { size: 17, "aria-hidden": true }), "Watch now"],
+                          })
+                        : m.jsx("button", {
+                            type: "button",
+                            className: "mv-action mv-action-primary",
+                            disabled: true,
+                            children: "Loading title",
+                          }),
+                      m.jsxs(ot, {
+                        to: featurePath || "/movies",
+                        className: "mv-action mv-action-secondary",
+                        children: ["View details", arrow],
+                      }),
+                    ],
+                  }),
+                ],
+              }),
+              m.jsxs(ot, {
+                to: featurePath || "/movies",
+                className: "mv-feature-art",
+                "aria-label": feature?.title ? `Explore ${feature.title}` : "Browse movies",
+                children: [
+                  m.jsx("img", {
+                    src: feature?.backdropUrl || "/og-image.png",
+                    alt: "",
+                    loading: "eager",
+                    fetchPriority: "high",
+                    decoding: "async",
+                    onError: (event) => {
+                      if (!event.currentTarget.src.endsWith("/og-image.png"))
+                        event.currentTarget.src = "/og-image.png";
+                    },
+                  }),
+                  m.jsxs("span", {
+                    className: "mv-art-caption",
+                    children: [
+                      m.jsx("span", {
+                        children: mediaType === "tv" ? "Featured series" : "Featured film",
+                      }),
+                      m.jsx("span", { className: "mv-art-open", children: arrow }),
+                    ],
                   }),
                 ],
               }),
             ],
           }),
-        ],
-      }),
-      m.jsxs("div", {
-        className:
-          "overflow-x-clip -mt-16 pt-4 px-4 md:px-14 relative z-20 flex flex-col gap-10 bg-[#080a0c]",
-        children: [
-          m.jsx(X$, {}),
-          m.jsx($l, { title: "Trending This Week", type: "trending", priority: !0 }),
-          m.jsx($l, { title: "Trending TV Shows", type: "tvtrending" }),
-          m.jsx($l, { title: "Anime", type: "anime" }),
-          m.jsx($l, { title: "K-Drama", type: "kdrama" }),
-          m.jsx($l, { title: "Action & Adventure", type: "action" }),
+          m.jsxs("div", {
+            className: "mv-browse-bar mv-enter",
+            children: [
+              m.jsxs("nav", {
+                "aria-label": "Browse categories",
+                children: [
+                  m.jsx(ot, { to: "/movies", children: "Movies" }),
+                  m.jsx(ot, { to: "/tv", children: "TV shows" }),
+                  m.jsx(ot, { to: "/discover", children: "Collections" }),
+                ],
+              }),
+              m.jsxs(ot, {
+                to: "/bookmarks",
+                className: "mv-list-link",
+                children: [m.jsx($c, { size: 15, "aria-hidden": true }), "Your watchlist", arrow],
+              }),
+            ],
+          }),
+          m.jsxs("div", {
+            className: "mv-catalog",
+            children: [
+              m.jsx(X$, {}),
+              m.jsx($l, { title: "Trending This Week", type: "trending", priority: true }),
+              m.jsx($l, { title: "Trending TV Shows", type: "tvtrending" }),
+              m.jsx($l, { title: "Anime", type: "anime" }),
+              m.jsx($l, { title: "K-Drama", type: "kdrama" }),
+              m.jsx($l, { title: "Action & Adventure", type: "action" }),
+            ],
+          }),
         ],
       }),
     ],
@@ -41288,6 +41455,10 @@ function v7() {
                           children: g
                             ? m.jsx($c, { size: 16, className: "fill-red-600 text-red-600" })
                             : m.jsx(Gh, { size: 16 }),
+                          "aria-label":
+                            (g ? "Remove " : "Save ") +
+                            y.title +
+                            (g ? " from watchlist" : " to watchlist"),
                         }),
                       ],
                     }),

@@ -1,0 +1,120 @@
+{
+  "checkedAt": "2026-11-26T22:32:29.247Z",
+  "scope": "Built homepage with live TMDB artwork; backend records and video playback blocked",
+  "cases": [
+    {
+      "name": "Desktop",
+      "screenshot": "d-home.png",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "feature": {
+        "x": 56,
+        "y": 244.3125,
+        "width": 1328,
+        "height": 300
+      },
+      "artwork": {
+        "x": 686.84375,
+        "y": 245.3125,
+        "width": 696.140625,
+        "height": 298
+      },
+      "catalog": {
+        "x": 56,
+        "y": 608.3125,
+        "width": 1328,
+        "height": 1693.96875
+      },
+      "overflowX": false,
+      "h1s": 1,
+      "font": "Geist, \"Segoe UI\", system-ui, sans-serif",
+      "motionEngine": true,
+      "audit": {
+        "passes": 25,
+        "incomplete": [
+          "color-contrast"
+        ],
+        "violations": []
+      }
+    },
+    {
+      "name": "Mobile",
+      "screenshot": "m-home.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "feature": {
+        "x": 16,
+        "y": 278.546875,
+        "width": 358,
+        "height": 319
+      },
+      "artwork": {
+        "x": 17,
+        "y": 279.546875,
+        "width": 356,
+        "height": 170
+      },
+      "catalog": {
+        "x": 16,
+        "y": 655.546875,
+        "width": 358,
+        "height": 1394
+      },
+      "overflowX": false,
+      "h1s": 1,
+      "font": "Geist, \"Segoe UI\", system-ui, sans-serif",
+      "motionEngine": true,
+      "audit": {
+        "passes": 25,
+        "incomplete": [
+          "color-contrast"
+        ],
+        "violations": []
+      }
+    },
+    {
+      "name": "Reduced motion mobile",
+      "screenshot": "r-home.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "feature": {
+        "x": 16,
+        "y": 278.546875,
+        "width": 358,
+        "height": 319
+      },
+      "artwork": {
+        "x": 17,
+        "y": 279.546875,
+        "width": 356,
+        "height": 170
+      },
+      "catalog": {
+        "x": 16,
+        "y": 655.546875,
+        "width": 358,
+        "height": 1394
+      },
+      "overflowX": false,
+      "h1s": 1,
+      "font": "Geist, \"Segoe UI\", system-ui, sans-serif",
+      "motionEngine": false,
+      "audit": {
+        "passes": 25,
+        "incomplete": [
+          "color-contrast"
+        ],
+        "violations": []
+      }
+    }
+  ],
+  "uncaughtErrors": [],
+  "seriousOrCriticalViolations": 0,
+  "passed": true
+}

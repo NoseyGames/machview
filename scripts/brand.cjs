@@ -35,7 +35,7 @@ exports.html=function(html){
   html=html.replace(/<meta name="keywords"[^>]*>/,'<meta name="keywords" content="machview, movies, tv shows, watchlist, cinema" />');
   html=html.replace(/<link href="https:\/\/fonts.googleapis.com\/css2[^>]*>/,'<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />');
   html=html.replace('<meta name="viewport"','<meta name="theme-color" content="#080a0c" />\n    <meta name="color-scheme" content="dark" />\n    <meta name="application-name" content="Machview" />\n    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />\n    <meta name="viewport"');
-  html=html.replace('<script src="/config.js"></script>','<script src="/config.js"></script>\n    <script src="/storage-migration.js"></script>');
-  html=html.replace('</head>','    <link rel="stylesheet" href="/machview.css" />\n  </head>');
+  html=html.replace('<script src="/config.js"></script>','<script src="/config.js"></script>\n    <script src="/storage-migration.js"></script>\n    <script src="/vendor/gsap.min.js"></script>\n    <script src="/vendor/lenis.min.js"></script>');
+  html=html.replace('</head>','    <link rel="stylesheet" href="/vendor/lenis.css" />\n    <link rel="stylesheet" href="/machview.css" />\n    <link rel="stylesheet" href="/homepage.css" />\n  </head>');
   return html;
 };
