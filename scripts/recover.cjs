@@ -3,6 +3,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const prettier = require('prettier');
 const { parse } = require('@babel/parser');
+const adPolicy=require('./ad-policy.cjs');
 const root = path.resolve(__dirname, '..');
 const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 const out = p => path.join(root, p);
@@ -87,6 +88,11 @@ for(const p of providers){
       if(serviceEdits!==3) throw new Error('Expected exactly three service configuration replacements');
       if(modifiedProviderBindings.length!==2)throw new Error('Expected watch and settings provider lists');
       patches.push({kind:'additional-player-integrations',providers:providers.map(p=>({id:p.id,name:p.name,documentation:p.documentation})),lists:modifiedProviderBindings,details:'Added documented movie/TV URL cases and matching watch/settings entries.'});
+      const policy=adPolicy(ast,original);
+      edits.push(...policy.edits);
+      patches.push(policy.patch);
+      const ordered=[...edits].sort((a,b)=>a.start-b.start);
+      for(let i=1;i<ordered.length;i++)if(ordered[i].start<ordered[i-1].end)throw new Error('Overlapping recovery patches');
       let sanitized=original;
       for(const edit of edits.sort((a,b)=>b.start-a.start))sanitized=sanitized.slice(0,edit.start)+edit.value+sanitized.slice(edit.end);
       const sanitizedAst=parse(sanitized,{sourceType:'module'});
@@ -110,8 +116,9 @@ for(const p of providers){
       let html=bytes.toString('utf8');
       html=html.replace(/<!-- Cloudflare Pages Analytics -->[\s\S]*?<!-- Cloudflare Pages Analytics -->/g,'');
       html=html.replace(/(<script type="module"[^>]*>)/,'<script src="/config.js"></script>\n    $1');
+      html=html.replace('<meta charset="UTF-8" />','<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="script-src \'self\'; object-src \'none\'; base-uri \'self\'" />');
       bytes=Buffer.from(html);
-      patches.push({kind:'html-bootstrap',details:'Added local runtime configuration before the module; removed source-site Cloudflare analytics beacon.'});
+      patches.push({kind:'html-bootstrap',details:'Added local runtime configuration before the module; removed source-site Cloudflare analytics beacon; restricted parent scripts to the same origin with CSP.'});
     }
     if(item.path.endsWith('.css')) {
       fs.mkdirSync(out('recovered'),{recursive:true});

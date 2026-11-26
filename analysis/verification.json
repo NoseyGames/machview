@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-11-26T20:24:33.536Z",
+  "startedAt": "2026-11-26T20:35:53.788Z",
   "checks": [
     {
       "name": "Captured repository asset hashes",
@@ -9,10 +9,14 @@
     {
       "name": "Readable bundle AST matches runnable sanitized bundle",
       "passed": true,
-      "normalizedAstSha256": "ff2a45ef5e27cc298297fa5ad4fa9f438345f03609d3844e74199b5e4c516be3"
+      "normalizedAstSha256": "d9b2e7bf9efe56e35e5f6400218797c2704407ed4016170372e902d565d601dc"
     },
     {
       "name": "Original service credentials excluded from committed bundles",
+      "passed": true
+    },
+    {
+      "name": "Ad-loader domain and opt-in control removed; noAds enforced, EmbedWave default, parent scripts restricted to same origin",
       "passed": true
     },
     {
@@ -65,11 +69,19 @@
         "playerOrigin": "https://vidrock.net"
       },
       {
+        "name": "Legacy noAds:false cannot restore the ad loader; Play injects no external script; CSP blocks an injected external script",
+        "passed": true
+      },
+      {
         "name": "Movie watch page switches each of the four added iframe providers",
         "passed": true
       },
       {
         "name": "TV watch page switches all four added providers and preserves season/episode",
+        "passed": true
+      },
+      {
+        "name": "Fullscreen Play defers provider loading; player sandbox blocks popup and top navigation attempts",
         "passed": true
       }
     ],
@@ -84,5 +96,5 @@
     "browserVersion": "158.0.4370.33"
   },
   "passed": true,
-  "finishedAt": "2026-11-26T20:24:42.208Z"
+  "finishedAt": "2026-11-26T20:36:03.067Z"
 }

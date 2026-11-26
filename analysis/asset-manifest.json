@@ -23,7 +23,7 @@
       "status": 200,
       "discovery": "browser-response",
       "originalSha256": "fbf25980abe438141e43104620d6c487805491ba41981ae8d23dccd51eeed3f1",
-      "repositorySha256": "82ebfbeba839d519916be738058d3fb28bd5fb599ba55285ff7116cc9342b448",
+      "repositorySha256": "410a38bbc581154911d48d9de4148c5f8bc09614ca03b1cded3a289693f66ece",
       "modified": true
     },
     {
@@ -95,7 +95,7 @@
       "status": 200,
       "discovery": "browser-response",
       "originalSha256": "9f55f7b2bb5051854d4ea6a9a825910b9b1d0b638c132d1355ad9e2a3acf05eb",
-      "repositorySha256": "8d67ff359fe15132960303af34a2f713fbbc2db9561e38b4834d7d25ecf847c5",
+      "repositorySha256": "771580553a403212f4fb10ce1ee038cf81a0b4a036d5a1e6176c0c011c8284b9",
       "modified": true
     },
     {
@@ -333,8 +333,23 @@
       "details": "Added documented movie/TV URL cases and matching watch/settings entries."
     },
     {
+      "kind": "ad-removal",
+      "counts": {
+        "adLoader": 1,
+        "adSettings": 1,
+        "defaults": 1,
+        "preferenceRead": 1,
+        "preferenceWrite": 1,
+        "playerSandbox": 1,
+        "playerFrames": 2,
+        "playButtons": 2
+      },
+      "defaultProvider": "embedwave",
+      "details": "Removed the Play-triggered ad script and Ads settings section; forced legacy noAds state on; deferred player requests until Play; sandboxed every player against popups/top navigation and set no-referrer. Parent CSP permits only same-origin scripts. Cross-origin in-player content remains provider-controlled."
+    },
+    {
       "kind": "html-bootstrap",
-      "details": "Added local runtime configuration before the module; removed source-site Cloudflare analytics beacon."
+      "details": "Added local runtime configuration before the module; removed source-site Cloudflare analytics beacon; restricted parent scripts to the same origin with CSP."
     },
     {
       "kind": "missing-asset-fallback",

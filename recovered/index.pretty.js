@@ -41377,10 +41377,10 @@ function b7() {
   });
 }
 const Ej = "flyflix-player-prefs",
-  qE = { playerLayout: "default", noAds: !1, defaultServer: "cinesrc", autoNextEpisode: !0 };
+  qE = { playerLayout: "default", noAds: !0, defaultServer: "embedwave", autoNextEpisode: !0 };
 function GE() {
   try {
-    return { ...qE, ...JSON.parse(localStorage.getItem(Ej) ?? "{}") };
+    return { ...qE, ...JSON.parse(localStorage.getItem(Ej) ?? "{}"), noAds: !0 };
   } catch {
     return qE;
   }
@@ -41395,7 +41395,7 @@ function _j() {
     );
   }, []);
   function n(r) {
-    const a = { ...t, ...r };
+    const a = { ...t, ...r, noAds: !0 };
     (localStorage.setItem(Ej, JSON.stringify(a)),
       e(a),
       window.dispatchEvent(new Event("flyflix-prefs")));
@@ -41647,13 +41647,9 @@ function E7({ movieId: t }) {
     [Q, le] = E.useState(!1),
     [V, O] = E.useState(!1),
     H = () => {
-      if (!j && (O(!0), !f.noAds && !document.querySelector('script[src*="143518"]'))) {
-        const ee = document.createElement("script");
-        (ee.setAttribute("data-cfasync", "false"),
-          (ee.async = !0),
-          (ee.type = "text/javascript"),
-          (ee.src = "//tr.klaxonsdimmy.com/rwR4lxEItpwiXR2OH/143518"),
-          document.body.appendChild(ee));
+      if (!j) {
+        $(!0);
+        O(!0);
       }
     },
     Z = (ee) => {
@@ -41769,13 +41765,9 @@ function E7({ movieId: t }) {
     ge = j ? "" : w7(L, k, S, W, ae, Te),
     ze = Nd.find((ee) => ee.id === L) || (L === "vidvault" ? x7 : null),
     we =
-      (ze == null ? void 0 : ze.sandbox) === !0
-        ? L === "vidvault"
-          ? "allow-forms allow-pointer-lock allow-same-origin allow-scripts allow-presentation allow-downloads"
-          : "allow-forms allow-pointer-lock allow-same-origin allow-scripts allow-presentation"
-        : ze == null
-          ? void 0
-          : ze.sandbox,
+      L === "vidvault"
+        ? "allow-forms allow-pointer-lock allow-same-origin allow-scripts allow-presentation allow-downloads"
+        : "allow-forms allow-pointer-lock allow-same-origin allow-scripts allow-presentation",
     ue = E.useMemo(() => {
       if (!T) return null;
       const ee = {
@@ -41855,7 +41847,7 @@ function E7({ movieId: t }) {
                         m.jsx(
                           "iframe",
                           {
-                            src: ge,
+                            src: V ? ge : "about:blank",
                             className: `w-full h-full border-none transition-opacity duration-500 ${!V || N ? "opacity-0" : "opacity-100"}`,
                             allowFullScreen: !0,
                             allow: "autoplay; encrypted-media; picture-in-picture; fullscreen",
@@ -41873,6 +41865,7 @@ function E7({ movieId: t }) {
                                 );
                               }
                             },
+                            referrerPolicy: "no-referrer",
                           },
                           ge,
                         ),
@@ -41916,6 +41909,7 @@ function E7({ movieId: t }) {
                                   className: "md:w-10 md:h-10 ml-1.5",
                                   fill: "currentColor",
                                 }),
+                                "aria-label": "Play",
                               }),
                             ],
                           }),
@@ -41933,7 +41927,7 @@ function E7({ movieId: t }) {
                         m.jsx(
                           "iframe",
                           {
-                            src: ge,
+                            src: V ? ge : "about:blank",
                             className: `w-full h-full border-none transition-opacity duration-500 ${!V || N ? "opacity-0" : "opacity-100"}`,
                             allowFullScreen: !0,
                             allow: "autoplay; encrypted-media; picture-in-picture; fullscreen",
@@ -41951,6 +41945,7 @@ function E7({ movieId: t }) {
                                 );
                               }
                             },
+                            referrerPolicy: "no-referrer",
                           },
                           ge + "-default",
                         ),
@@ -41994,6 +41989,7 @@ function E7({ movieId: t }) {
                                   className: "md:w-10 md:h-10 ml-1.5",
                                   fill: "currentColor",
                                 }),
+                                "aria-label": "Play",
                               }),
                             ],
                           }),
@@ -45804,17 +45800,7 @@ function $7() {
                 }),
               }),
             }),
-            m.jsx(Dd, {
-              icon: m.jsx(gc, { size: 14 }),
-              label: "Ads",
-              children: m.jsx(Od, {
-                title: "Suppress Ads",
-                description:
-                  "Disables the ad script that loads when you press play. Ads from within the embed player itself are not affected.",
-                last: !0,
-                control: m.jsx(rg, { on: t.noAds, onToggle: () => e({ noAds: !t.noAds }) }),
-              }),
-            }),
+            null,
             m.jsx(Dd, {
               icon: m.jsx(pP, { size: 14 }),
               label: "TV Shows",

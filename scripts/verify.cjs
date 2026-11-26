@@ -38,6 +38,12 @@ async function run(){
   report.checks.push({name:'Original service credentials excluded from committed bundles',passed:true});
   const parsed=parse(code,{sourceType:'module'});
   const declarations=parsed.program.body.filter(n=>n.type==='VariableDeclaration').flatMap(n=>n.declarations);
+  const defaults=declarations.find(n=>n.id?.name==='qE').init;
+  const preferenceDefaults=vm.runInNewContext('('+code.slice(defaults.start,defaults.end)+')',{}, {timeout:1000});
+  assert.equal(preferenceDefaults.noAds,true);assert.equal(preferenceDefaults.defaultServer,'embedwave');
+  assert(!code.includes('klaxonsdimmy.com'));assert(!code.includes('Suppress Ads'));
+  assert(fs.readFileSync(path.join(root,'public/index.html'),'utf8').includes("script-src 'self'"));
+  report.checks.push({name:'Ad-loader domain and opt-in control removed; noAds enforced, EmbedWave default, parent scripts restricted to same origin',passed:true});
   const watch=declarations.find(n=>n.id?.name==='Nd').init.callee.object.elements;
   const settings=declarations.find(n=>n.id?.name==='B7').init.elements;
   const ids=a=>a.map(o=>o.properties.find(p=>p.key?.name==='id').value.value);
@@ -64,10 +70,12 @@ async function run(){
     browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_PATH||'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'});
     const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce',serviceWorkers:'block'});
     const blockedOrigins=new Set();
+    let externalAdScriptRequests=0;
     const movie={id:299534,title:'Recovery Fixture',name:'Recovery Fixture',original_title:'Recovery Fixture',overview:'Synthetic catalog metadata for local verification.',release_date:'2026-01-01',first_air_date:'2026-01-01',poster_path:'/fixture.svg',backdrop_path:'/fixture.svg',vote_average:8.1,vote_count:25,media_type:'movie',runtime:120,adult:false,genres:[{id:28,name:'Action'}],production_countries:[],spoken_languages:[],seasons:[{id:1,season_number:1,episode_count:2,name:'Season 1'}],number_of_seasons:1,number_of_episodes:2,status:'Released'};
     const fixtureSvg='<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720"><rect width="1280" height="720" fill="#181818"/><text x="640" y="360" text-anchor="middle" fill="#e50914" font-family="sans-serif" font-size="48">RECOVERY FIXTURE</text></svg>';
     await context.route('**/*',async route=>{
       const u=new URL(route.request().url());
+      if(u.hostname==='ads.example.test'){externalAdScriptRequests++;return route.fulfill({status:200,contentType:'text/javascript',body:'globalThis.unwantedAdLoaded=true;'});}
       if(u.origin===base)return route.continue();
       if(u.hostname==='api.themoviedb.org'){
         let data;
@@ -88,6 +96,8 @@ async function run(){
     });
     const page=await context.newPage();
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    const parentScriptRequests=[];
+    page.on('request',request=>{if(request.resourceType()==='script'&&request.frame()===page.mainFrame())parentScriptRequests.push(request.url());});
     await page.goto(base,{waitUntil:'networkidle'});
     await page.getByRole('heading',{name:'Trending This Week'}).waitFor();
     await page.getByRole('link',{name:'Recovery Fixture Recovery Fixture',exact:true}).first().waitFor();
@@ -98,6 +108,8 @@ async function run(){
     await page.getByRole('heading',{name:'Movies',exact:true}).waitFor();
     report.browser.scenarios.push({name:'Movies navigation and catalog rendering',passed:true});
     await page.goto(base+'/settings',{waitUntil:'networkidle'});
+    assert.equal(await page.getByText('Suppress Ads',{exact:true}).count(),0);
+    assert.equal(await page.getByRole('switch').count(),2);
     const toggle=page.getByRole('switch').first();
     const before=await toggle.getAttribute('aria-checked');await toggle.click();
     assert.notEqual(await toggle.getAttribute('aria-checked'),before);
@@ -105,6 +117,7 @@ async function run(){
     assert.notEqual(await page.getByRole('switch').first().getAttribute('aria-checked'),before);
     report.browser.scenarios.push({name:'Player setting changes and persists across reload',passed:true});
     const select=page.locator('select');
+    assert.equal(await select.inputValue(),'embedwave');
     for(const id of Object.keys(expected))assert.equal(await select.locator('option[value="'+id+'"]').count(),1);
     await select.selectOption('vidrock');
     await page.reload({waitUntil:'networkidle'});
@@ -117,24 +130,63 @@ async function run(){
     await page.goto(base+'/search?q=Recovery',{waitUntil:'networkidle'});
     await page.getByText('Recovery Fixture',{exact:true}).first().waitFor();
     report.browser.scenarios.push({name:'Search consumes fixture response',passed:true});
+    await page.evaluate(()=>{const prefs=JSON.parse(localStorage.getItem('flyflix-player-prefs')||'{}');localStorage.setItem('flyflix-player-prefs',JSON.stringify({...prefs,playerLayout:'default',noAds:false}));});
     await page.goto(base+'/watch/299534',{waitUntil:'networkidle'});
     await page.getByRole('heading',{name:'Recovery Fixture',exact:true}).first().waitFor();
     assert((await page.locator('iframe').count())>0);
+    assert.equal(await page.locator('iframe').first().getAttribute('src'),'about:blank');
+    await page.getByRole('button',{name:'Play',exact:true}).click();
+    await page.waitForFunction(()=>document.querySelector('iframe')?.src.includes('299534'));
     const playerSource=await page.locator('iframe').first().getAttribute('src');
     assert(playerSource&&playerSource.includes('299534'));
     report.browser.scenarios.push({name:'Watch page assembles external player URL; external playback blocked',passed:true,playerOrigin:new URL(playerSource).origin});
+    const assertFramePolicy=async()=>{
+      const frame=page.locator('iframe').first();const policy=await frame.getAttribute('sandbox');
+      assert(policy&&policy.includes('allow-scripts')&&policy.includes('allow-same-origin'));
+      assert(!/allow-popups|allow-top-navigation/.test(policy));
+      assert.equal(await frame.getAttribute('referrerpolicy'),'no-referrer');
+    };
+    await assertFramePolicy();
+    assert(parentScriptRequests.every(url=>new URL(url).origin===base),'Unexpected parent script request after Play');
+    let cspBlocked=false;
+    try{await page.addScriptTag({url:'https://ads.example.test/loader.js'});}catch{cspBlocked=true}
+    assert(cspBlocked);assert.equal(externalAdScriptRequests,0);
+    report.browser.scenarios.push({name:'Legacy noAds:false cannot restore the ad loader; Play injects no external script; CSP blocks an injected external script',passed:true});
     for(const [id,name] of [['vidrock','VidRock'],['vidora','Vidora'],['embedwave','EmbedWave'],['autoembed','AutoEmbed']]){
       await page.getByRole('button',{name,exact:true}).click();
       await page.waitForFunction(expected=>document.querySelector('iframe')?.src===expected,playerUrl(id,'movie','299534',1,1));
+      await assertFramePolicy();
     }
     report.browser.scenarios.push({name:'Movie watch page switches each of the four added iframe providers',passed:true});
     await page.goto(base+'/watch/299534-tv?s=2&e=3',{waitUntil:'networkidle'});
     await page.getByRole('heading',{name:'Recovery Fixture',exact:true}).first().waitFor();
+    assert.equal(await page.locator('iframe').first().getAttribute('src'),'about:blank');
+    await page.getByRole('button',{name:'Play',exact:true}).click();
+    await page.waitForFunction(()=>document.querySelector('iframe')?.src.includes('/tv/'));
     for(const [id,name] of [['vidrock','VidRock'],['vidora','Vidora'],['embedwave','EmbedWave'],['autoembed','AutoEmbed']]){
       await page.getByRole('button',{name,exact:true}).click();
       await page.waitForFunction(expected=>document.querySelector('iframe')?.src===expected,playerUrl(id,'tv','299534',2,3));
+      await assertFramePolicy();
     }
     report.browser.scenarios.push({name:'TV watch page switches all four added providers and preserves season/episode',passed:true});
+    await page.evaluate(()=>{const prefs=JSON.parse(localStorage.getItem('flyflix-player-prefs')||'{}');localStorage.setItem('flyflix-player-prefs',JSON.stringify({...prefs,playerLayout:'fullscreen',noAds:false}));});
+    await page.goto(base+'/watch/299534',{waitUntil:'networkidle'});
+    await page.getByRole('button',{name:'Play',exact:true}).waitFor();
+    assert.equal(await page.locator('iframe').first().getAttribute('src'),'about:blank');
+    await page.getByRole('button',{name:'Play',exact:true}).click();
+    await page.waitForFunction(()=>document.querySelector('iframe')?.src.includes('299534'));
+    await assertFramePolicy();
+    const playerFrame=await (await page.locator('iframe').first().elementHandle()).contentFrame();
+    assert(playerFrame,'Fixture player frame did not load');
+    await playerFrame.waitForURL(url=>url.href.includes('299534'),{waitUntil:'domcontentloaded',timeout:10000});
+    const isolation=await playerFrame.evaluate(()=>{
+      const popupBlocked=window.open('https://ads.example.test/popup')===null;
+      let topNavigationBlocked=false;try{window.top.location.href='https://ads.example.test/redirect'}catch{topNavigationBlocked=true}
+      return {popupBlocked,topNavigationBlocked};
+    });
+    assert.equal(isolation.popupBlocked,true);assert.equal(isolation.topNavigationBlocked,true);
+    assert(page.url().startsWith(base));
+    report.browser.scenarios.push({name:'Fullscreen Play defers provider loading; player sandbox blocks popup and top navigation attempts',passed:true});
     assert.equal(errors.length,0,'Uncaught browser exceptions: '+errors.join('; '));
     report.browser.uncaughtErrors=errors;
     report.browser.blockedExternalOrigins=[...blockedOrigins].sort();

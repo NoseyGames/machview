@@ -21,8 +21,9 @@ Changes in the runnable copy are:
 3. Providing `placeholder.png` and `placeholder-poster.png` as copies of the captured `placeholder-image.png`, because the original paths returned HTML.
 4. Adding a static-host SPA fallback file and local packaging/verification tools.
 5. Adding VidRock, Vidora, EmbedWave, and AutoEmbed to both player lists and the URL builder using `provider-additions.json`; both lists now contain 27 providers.
+6. Removing the Play-triggered ad loader and Ads controls, forcing `noAds` on, defaulting new preferences to EmbedWave, deferring player requests until deliberate interaction, and isolating every player against popup/top-navigation attempts.
 
-Catalog, authentication, bookmark, and preference behavior remain as captured. The player URL builder includes the four documented additions. The original frontend's optional ad-script integration remains in the recovered code; local verification never presses play and blocks external navigation.
+Catalog, authentication, and bookmark behavior remain as captured. Player preferences include the ad-removal policy and the new default source. The player URL builder includes the four documented additions. Local verification presses Play against synthetic iframe documents, intercepting real provider requests before external playback content loads.
 
 ## Recovered browser service configuration
 
@@ -48,7 +49,7 @@ The bundle is a React application with React Router route elements, a query clie
 | `/collection/:slug` | `z7`, `kv` | Curated TMDB collection and watchlist import |
 | `/watch/:movieId` | `_7`, `E7`, `w7` | Metadata, seasons/episodes, external player iframe |
 | `/auth` | `U7` | Sign-in, sign-up, reset, password update |
-| `/settings` | `$7`, `_j` | Player layout, preferred server, ads toggle, auto-next preference |
+| `/settings` | `$7`, `_j` | Player layout, preferred server, auto-next preference; original Ads toggle removed |
 | `/dmca`, `/terms`, `/privacy`, `/install` | `T7`, `k7`, `j7`, `C7` | Legal/instructions pages |
 | `*` | `Tj` | Fallback route |
 
@@ -94,7 +95,7 @@ The client calls RPCs `increment_share_count({row_id})` and `increment_import_co
 | `flyflix-player-prefs` | Player preferences loaded/merged by `_j` |
 | `flyflix-prefs` | Preference-change event |
 
-Default preferences are `playerLayout: "default"`, `noAds: false`, `defaultServer: "cinesrc"`, `autoNextEpisode: true`. Watchlist imports accept an array or an object containing `bookmarks`/`watchlist`; history import accepts an array or `history`. Signed-in imports use the corresponding Supabase tables. Guest updates remain in local storage.
+The original captured defaults were `playerLayout: "default"`, `noAds: false`, `defaultServer: "cinesrc"`, `autoNextEpisode: true`. The runnable copy defaults to `noAds: true` and `defaultServer: "embedwave"`. Preference reads and updates force `noAds: true` even if old storage requests otherwise; explicit saved source choices are preserved. Watchlist imports accept an array or an object containing `bookmarks`/`watchlist`; history import accepts an array or `history`. Signed-in imports use the corresponding Supabase tables. Guest updates remain in local storage.
 
 ## Playback integration
 
@@ -118,7 +119,11 @@ The builder also has captured cases for `cinemaos`, `mapple`, `vidsuper`, and `v
 | `embedwave` | `/embed/movie/{id}` | `/embed/tv/{id}/{season}/{episode}` | https://embedwave.cc/docs |
 | `autoembed` | `/movie/tmdb/{id}` | `/tv/tmdb/{id}-{season}-{episode}` | https://autoembed.me/ |
 
-The four public documentation pages returned HTTP 200 during a temporary browser inspection; media requests were blocked. `provider-documentation.json` records URLs, patterns, and observation time. Existing provider availability was not comprehensively audited. All eight new movie/TV URL cases were checked against explicit expected URL fixtures. The full modified builder is readable in `application-analysis.js`. The iframe gets its `src` before the play overlay is pressed; opacity controls its visibility. Pressing the overlay can insert an external ad script unless the stored `noAds` preference suppresses it.
+The four public documentation pages returned HTTP 200 during a temporary browser inspection; media requests were blocked. `provider-documentation.json` records URLs, patterns, and observation time. Existing provider availability was not comprehensively audited. All eight new movie/TV URL cases were checked against explicit expected URL fixtures. The full modified builder is readable in `application-analysis.js`. The original capture loaded the iframe before Play and could inject an external ad script. The modified app initially uses `about:blank` and requests a provider only after deliberate Play or Download. Selecting a source before Play does not load it. The external ad loader is removed entirely.
+
+All player iframes now use a sandbox allowing scripts, same-origin, forms, pointer lock, and presentation, but no popups or top navigation. The VidVault view additionally permits downloads. Both layouts use `no-referrer`. A parent-page CSP with `script-src 'self'` blocks external script injection. The Ads settings section is removed, and legacy `noAds: false` cannot reactivate ads. EmbedWave is the new default based on its [published no-injected-ads claim](https://embedwave.cc/); that claim does not establish ad-free media playback across upstream services.
+
+These controls remove app-owned advertising and restrict popup/redirect behavior. They do not edit cross-origin provider DOMs, suppress server-inserted video advertising, or guarantee that every provider remains ad-free. Real playback was not tested in this investigation, and sandboxing may affect providers that require popup/top-navigation capabilities.
 
 Bounded inspection of the watch component found no player `postMessage` handler. The stored `autoNextEpisode` preference appears in defaults/settings but is not read by that component; the Videasy URL separately hardcodes auto-next options. These are static observations. Provider availability, media rights, stream extraction, and actual playback were not tested or recovered.
 
@@ -130,7 +135,7 @@ The complete original bundle parsed successfully with Babel: **1,356 top-level s
 
 Whole-bundle REA analysis **`ev_99d667ced4cf59e1ad8fbd755b79baabe2d4e5e8a422d6dc67673bc7342a3745`** exhausted its 1024 MiB analyzer heap. It does not provide complete semantic coverage. Focused analysis **`ev_c0685fd7c3ca289d1b0b5cceb34335d055d6dfea750ce924188eb5cc6f2ef750`** parsed the extracted declarations (2,039 AST nodes, zero parse failures). Their unresolved shared bindings leave semantic relationships partial; the route recognizer returned no route candidates for the minified alias. The explicit route table was instead inventoried from syntax and inspected directly. `rea-summary.json` preserves these limitations. Complete raw REA bundles stay local and ignored by Git because they include original script/configuration captures.
 
-`npm run verify` checked all 19 asset hashes, readable/runnable AST equivalence after coordinate/comment normalization and associative logical-chain flattening, absence of the original service credential formats in the committed bundles, matching 27-provider registries, all eight new movie/TV URL cases, all 16 explicit SPA deep links, and missing-asset 404 handling. The browser then exercised nine local scenarios:
+`npm run verify` checks all 19 asset hashes, readable/runnable AST equivalence after coordinate/comment normalization and associative logical-chain flattening, absence of the original service credential formats and ad-loader domain in the committed bundle, matching 27-provider registries, all eight new movie/TV URL cases, all 16 explicit SPA deep links, and missing-asset 404 handling. The browser scenarios cover:
 
 1. Home catalog rendering and navigation with synthetic TMDB metadata.
 2. Movies navigation and rendering.
@@ -141,5 +146,7 @@ Whole-bundle REA analysis **`ev_99d667ced4cf59e1ad8fbd755b79baabe2d4e5e8a422d6dc
 7. Watch metadata rendering and iframe URL construction, with external playback blocked.
 8. Movie-page switching across all four added providers.
 9. TV-page switching across all four added providers while preserving season/episode.
+10. Legacy ad preferences, no external script requests when Play is pressed, and CSP rejection of an injected external script.
+11. Fullscreen deferred Play and attempted popup/top navigation from a sandboxed fixture player.
 
-All nine passed with zero uncaught browser exceptions. The test server uses fixture service configuration even when recovered local values are present, and intercepts external providers before loading playback content. `verification.json` records the execution and `local-home.png` shows the fixture page. Actual Supabase authentication/persistence/community operations and actual video playback remain unverified. The original server source, original authored source maps/modules/types, original build pipeline, server-only service secrets, database implementation, and third-party player implementations remain outside the recovered artifact boundary.
+All 11 scenarios passed with zero uncaught browser exceptions. `verification.json` records the most recent run and `local-home.png` shows the fixture page. The test server uses fixture service configuration even when recovered local values are present, and intercepts external providers before loading playback content. Actual Supabase authentication/persistence/community operations and actual video playback remain unverified. The original server source, original authored source maps/modules/types, original build pipeline, server-only service secrets, database implementation, and third-party player implementations remain outside the recovered artifact boundary.

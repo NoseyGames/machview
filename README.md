@@ -34,6 +34,14 @@ Both the watch page and preferred-server Settings now contain **27 providers**, 
 
 `provider-additions.json` is the shared source for the added URL templates and list entries. `npm run recover` applies these additions to the captured bundle and regenerates the readable copies. The provider documentation pages returned HTTP 200 during inspection. URL assembly, movie/TV switching, and preference persistence passed local browser checks with external playback blocked; this does not establish stream availability.
 
+## Ads and player isolation
+
+The Play-triggered ad script is removed, and the Ads settings section is removed. `noAds` is always enabled, including when old saved preferences contain `noAds: false`. EmbedWave is the default for new preferences; explicit saved server choices remain available. [EmbedWave describes its embed shell as having no injected ads](https://embedwave.cc/), which is a provider claim rather than an independent playback guarantee.
+
+Both player layouts defer external player requests until a deliberate Play or Download action. Selecting a source before Play does not load it. Every player is sandboxed without popup or top-navigation permissions and uses `no-referrer`. The page's Content Security Policy permits only same-origin scripts, blocking external ad-script injection in the parent page. The VidVault download view retains its existing download permission.
+
+Ads rendered inside a cross-origin provider's own player, including video ads, remain controlled by that provider. The parent app cannot remove those elements or inspect their content. Actual remote playback has not been validated as ad-free.
+
 ```powershell
 npm run build
 npm run verify
@@ -60,7 +68,7 @@ For browser verification on another OS or browser installation, set `BROWSER_PAT
 | `analysis/service-inventory.json` | Recovered service field names, exposure classifications, and fingerprints; no literal values |
 | `analysis/service-validation.json` | Read-only TMDB token validation and untested-service status |
 | `analysis/provider-documentation.json` | Provider documentation inspection status and endpoint templates |
-| `analysis/verification.json` | Static integrity checks, eight new URL cases, and nine local browser scenarios |
+| `analysis/verification.json` | Static integrity checks, eight new URL cases, and local browser scenarios covering provider switching and ad removal |
 | `analysis/local-home.png` | Screenshot of the local frontend using clearly labeled synthetic metadata |
 | `scripts/` | Capture, recovery, build, local server, verification, and private-repository helper |
 
@@ -73,7 +81,7 @@ The full recovery process can be repeated with `npm run capture` followed by `np
 - The original and sanitized bundle parse successfully. The readable bundle matches the runnable sanitized bundle after AST normalization that ignores source coordinates/comments and flattens associative logical-expression grouping.
 - The local server served all 16 explicit route deep links and returned 404 for a missing static asset.
 - The watch/settings registries contain the same 27 unique provider IDs, and all eight added movie/TV URL cases match the documented patterns.
-- A temporary browser passed nine scenarios covering home rendering, Movies navigation, persisted settings/provider preference, guest bookmark loading, search, and movie/TV source switching with synthetic API fixtures. No uncaught browser exceptions occurred.
+- All 11 browser scenarios passed with zero uncaught exceptions. Checks cover home rendering, Movies navigation, persisted settings/provider preference, guest bookmarks, search, movie/TV source switching, both Play layouts, legacy ad preferences, blocked external script injection, and blocked player popup/top-navigation attempts. Provider documents and catalog data are fixtures during these checks.
 
 Live account registration/login, password reset, Supabase persistence/community features, and actual video playback were not exercised. Original service values are saved locally in ignored files; the Git repository contains no literal original service keys. The full REA semantic analysis hit its 1024 MiB worker limit; a focused analysis of extracted declarations completed, and complete-bundle syntax/provenance checks were performed separately. These limits are recorded in `analysis/rea-summary.json`.
 
