@@ -1,0 +1,30 @@
+[
+  {
+    "id": "vidrock",
+    "name": "VidRock",
+    "movie": "https://vidrock.net/movie/{id}",
+    "tv": "https://vidrock.net/tv/{id}/{season}/{episode}",
+    "documentation": "https://vidrock.net/"
+  },
+  {
+    "id": "vidora",
+    "name": "Vidora",
+    "movie": "https://vidora.ac/movie/{id}",
+    "tv": "https://vidora.ac/tv/{id}/{season}/{episode}",
+    "documentation": "https://vidora.ac/"
+  },
+  {
+    "id": "embedwave",
+    "name": "EmbedWave",
+    "movie": "https://embedwave.cc/embed/movie/{id}",
+    "tv": "https://embedwave.cc/embed/tv/{id}/{season}/{episode}",
+    "documentation": "https://embedwave.cc/docs"
+  },
+  {
+    "id": "autoembed",
+    "name": "AutoEmbed",
+    "movie": "https://autoembed.me/movie/tmdb/{id}",
+    "tv": "https://autoembed.me/tv/tmdb/{id}-{season}-{episode}",
+    "documentation": "https://autoembed.me/"
+  }
+]

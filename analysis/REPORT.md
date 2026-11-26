@@ -14,14 +14,23 @@ fbf25980abe438141e43104620d6c487805491ba41981ae8d23dccd51eeed3f1
 
 Exact URLs and per-file hashes are in `asset-manifest.json`. Its original hashes identify the browser-decoded response bodies returned by Playwright, not encrypted wire representations. The browser received HTTP 200 HTML responses for the adjacent JavaScript/CSS map URLs and two referenced placeholder paths. Those responses are recorded as unavailable files, not claimed as recovered code.
 
-Changes in the runnable copy are limited to:
+Changes in the runnable copy are:
 
 1. Replacing Supabase URL/key and TMDB bearer literals with `globalThis.FLYFLIX_CONFIG` fields. Original values are excluded from Git.
 2. Adding `/config.js` before the application module and removing the source site's Cloudflare analytics beacon from HTML.
 3. Providing `placeholder.png` and `placeholder-poster.png` as copies of the captured `placeholder-image.png`, because the original paths returned HTML.
 4. Adding a static-host SPA fallback file and local packaging/verification tools.
+5. Adding VidRock, Vidora, EmbedWave, and AutoEmbed to both player lists and the URL builder using `provider-additions.json`; both lists now contain 27 providers.
 
-No changes are made to catalog, authentication, bookmarks, player URL construction, or preference logic. The original frontend's optional ad-script integration remains in the recovered code; local verification never presses play and blocks external navigation.
+Catalog, authentication, bookmark, and preference behavior remain as captured. The player URL builder includes the four documented additions. The original frontend's optional ad-script integration remains in the recovered code; local verification never presses play and blocks external navigation.
+
+## Recovered browser service configuration
+
+`npm run config:recover` verifies the original bundle digest, parses its literal bindings, and recovers the TMDB bearer token (`r$`), Supabase public project URL (`FD`), Supabase publishable key (`qD`), and HTML Cloudflare analytics identifier. A scan of literal credential-shaped strings in the captured bundle found one JWT and one provider-key prefix; no 32–64 character hex-token literal matched that bounded scan. This does not inspect server-only configuration.
+
+The three application configuration fields are saved to ignored `config.local.json`, preserving existing caller values. All four fields are available in ignored `.capture/service-values.json`. Values are never printed by the recovery command and are absent from the committed bundles and reports. `service-inventory.json` records field classifications, byte lengths, and SHA-256 fingerprints. The analytics identifier is not injected into the local app.
+
+A read-only TMDB `GET /3/configuration` using the recovered token returned HTTP 200 and image configuration. `service-validation.json` records that result. Supabase project records were neither queried nor written; no claim is made that its database schema/policies support an independent deployment.
 
 ## Application structure
 
@@ -91,7 +100,7 @@ Default preferences are `playerLayout: "default"`, `noAds: false`, `defaultServe
 
 `E7` determines media type from the `-tv` suffix. TV season/episode initialize from `s`/`e` query parameters or history. It obtains metadata using `lj`, updates history, and builds an iframe URL through `w7(server,type,tmdbId,season,episode,progress)`. The sixth `progress` argument is unused in the builder.
 
-The visible provider IDs are:
+The original captured deployment's 23 visible provider IDs were:
 
 ```
 cinesrc, vidbolt, vidstuck, moonflix, vidrift, cinezo,
@@ -100,7 +109,16 @@ vidcore, vaplayer, vares, vidking, vixsrc, vidnest,
 vidgod, vidsrcsu, 1embed, vidsrcme, vidlink
 ```
 
-The builder also has cases for `cinemaos`, `mapple`, `vidsuper`, and `vidvault`, which are absent from the visible provider list. URLs are assembled from provider-specific movie/TV paths with TMDB ID, season, episode, and provider options. The full builder is readable in `application-analysis.js`. The iframe gets its `src` before the play overlay is pressed; opacity controls its visibility. Pressing the overlay can insert an external ad script unless the stored `noAds` preference suppresses it.
+The builder also has captured cases for `cinemaos`, `mapple`, `vidsuper`, and `vidvault`, which are absent from the original visible provider list. These were retained without newly enabling them. The modified lists additionally expose `vidrock`, `vidora`, `embedwave`, and `autoembed`, for 27 unique IDs in each list.
+
+| Added ID | Movie pattern | TV pattern | Official documentation |
+| --- | --- | --- | --- |
+| `vidrock` | `/movie/{id}` | `/tv/{id}/{season}/{episode}` | https://vidrock.net/ |
+| `vidora` | `/movie/{id}` | `/tv/{id}/{season}/{episode}` | https://vidora.ac/ |
+| `embedwave` | `/embed/movie/{id}` | `/embed/tv/{id}/{season}/{episode}` | https://embedwave.cc/docs |
+| `autoembed` | `/movie/tmdb/{id}` | `/tv/tmdb/{id}-{season}-{episode}` | https://autoembed.me/ |
+
+The four public documentation pages returned HTTP 200 during a temporary browser inspection; media requests were blocked. `provider-documentation.json` records URLs, patterns, and observation time. Existing provider availability was not comprehensively audited. All eight new movie/TV URL cases were checked against explicit expected URL fixtures. The full modified builder is readable in `application-analysis.js`. The iframe gets its `src` before the play overlay is pressed; opacity controls its visibility. Pressing the overlay can insert an external ad script unless the stored `noAds` preference suppresses it.
 
 Bounded inspection of the watch component found no player `postMessage` handler. The stored `autoNextEpisode` preference appears in defaults/settings but is not read by that component; the Videasy URL separately hardcodes auto-next options. These are static observations. Provider availability, media rights, stream extraction, and actual playback were not tested or recovered.
 
@@ -112,13 +130,16 @@ The complete original bundle parsed successfully with Babel: **1,356 top-level s
 
 Whole-bundle REA analysis **`ev_99d667ced4cf59e1ad8fbd755b79baabe2d4e5e8a422d6dc67673bc7342a3745`** exhausted its 1024 MiB analyzer heap. It does not provide complete semantic coverage. Focused analysis **`ev_c0685fd7c3ca289d1b0b5cceb34335d055d6dfea750ce924188eb5cc6f2ef750`** parsed the extracted declarations (2,039 AST nodes, zero parse failures). Their unresolved shared bindings leave semantic relationships partial; the route recognizer returned no route candidates for the minified alias. The explicit route table was instead inventoried from syntax and inspected directly. `rea-summary.json` preserves these limitations. Complete raw REA bundles stay local and ignored by Git because they include original script/configuration captures.
 
-`npm run verify` checked all 19 asset hashes, readable/runnable AST equivalence after coordinate/comment normalization and associative logical-chain flattening, absence of the original service credential formats in the committed bundles, all 16 explicit SPA deep links, and missing-asset 404 handling. The browser then exercised six local scenarios:
+`npm run verify` checked all 19 asset hashes, readable/runnable AST equivalence after coordinate/comment normalization and associative logical-chain flattening, absence of the original service credential formats in the committed bundles, matching 27-provider registries, all eight new movie/TV URL cases, all 16 explicit SPA deep links, and missing-asset 404 handling. The browser then exercised nine local scenarios:
 
 1. Home catalog rendering and navigation with synthetic TMDB metadata.
 2. Movies navigation and rendering.
 3. Player-setting change, storage persistence, and reload.
-4. Guest bookmark loading from local storage.
-5. Search result rendering.
-6. Watch metadata rendering and iframe URL construction, with external playback blocked.
+4. All added provider options appear in Settings and the preferred provider persists.
+5. Guest bookmark loading from local storage.
+6. Search result rendering.
+7. Watch metadata rendering and iframe URL construction, with external playback blocked.
+8. Movie-page switching across all four added providers.
+9. TV-page switching across all four added providers while preserving season/episode.
 
-All six passed with zero uncaught browser exceptions. `verification.json` records the execution and `local-home.png` shows the fixture page. Actual Supabase authentication/persistence/community operations and actual video playback remain unverified. The original server source, original authored source maps/modules/types, original build pipeline, service credentials, database implementation, and third-party player implementations remain outside the recovered artifact boundary.
+All nine passed with zero uncaught browser exceptions. The test server uses fixture service configuration even when recovered local values are present, and intercepts external providers before loading playback content. `verification.json` records the execution and `local-home.png` shows the fixture page. Actual Supabase authentication/persistence/community operations and actual video playback remain unverified. The original server source, original authored source maps/modules/types, original build pipeline, server-only service secrets, database implementation, and third-party player implementations remain outside the recovered artifact boundary.

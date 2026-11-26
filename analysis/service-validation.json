@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-11-26T20:25:13.927239+00:00",
+  "tmdb": {
+    "operation": "GET /3/configuration",
+    "tokenSha256": "40211cb9b29f573fed6fc27751556c857af1f83d5fc060dda5c8684a40b21c60",
+    "httpStatus": 200,
+    "imageConfigurationAvailable": true
+  },
+  "supabase": {
+    "status": "publishable format recovered; no project data queried or written"
+  },
+  "cloudflareAnalytics": {
+    "status": "public beacon identifier recovered; source-site analytics not activated"
+  }
+}

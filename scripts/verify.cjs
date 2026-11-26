@@ -5,6 +5,7 @@ const assert=require('node:assert/strict');
 const {spawn}=require('node:child_process');
 const {parse}=require('@babel/parser');
 const {chromium}=require('playwright-core');
+const vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
 const report={startedAt:new Date().toISOString(),checks:[],browser:{mode:'local frontend with synthetic API fixtures; external playback blocked',scenarios:[]}};
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
@@ -35,7 +36,20 @@ async function run(){
   const credentials=/eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{10,}|sb_publishable_[A-Za-z0-9_-]+|https:\/\/[A-Za-z0-9]+\.supabase\.co/;
   assert(!credentials.test(code));assert(!credentials.test(pretty));
   report.checks.push({name:'Original service credentials excluded from committed bundles',passed:true});
-  const child=spawn(process.execPath,[path.join(root,'scripts/serve.cjs')],{cwd:root,env:{...process.env,PORT:'4174'},stdio:'pipe',windowsHide:true});
+  const parsed=parse(code,{sourceType:'module'});
+  const declarations=parsed.program.body.filter(n=>n.type==='VariableDeclaration').flatMap(n=>n.declarations);
+  const watch=declarations.find(n=>n.id?.name==='Nd').init.callee.object.elements;
+  const settings=declarations.find(n=>n.id?.name==='B7').init.elements;
+  const ids=a=>a.map(o=>o.properties.find(p=>p.key?.name==='id').value.value);
+  assert.equal(watch.length,27);assert.equal(settings.length,27);
+  assert.equal(new Set(ids(watch)).size,27);assert.equal(new Set(ids(settings)).size,27);
+  assert.deepEqual([...ids(watch)].sort(),[...ids(settings)].sort());
+  const builder=parsed.program.body.find(n=>n.type==='FunctionDeclaration'&&n.id?.name==='w7');
+  const playerUrl=vm.runInNewContext('('+code.slice(builder.start,builder.end)+')',{}, {timeout:1000});
+  const expected={vidrock:['https://vidrock.net/movie/123','https://vidrock.net/tv/123/2/3'],vidora:['https://vidora.ac/movie/123','https://vidora.ac/tv/123/2/3'],embedwave:['https://embedwave.cc/embed/movie/123','https://embedwave.cc/embed/tv/123/2/3'],autoembed:['https://autoembed.me/movie/tmdb/123','https://autoembed.me/tv/tmdb/123-2-3']};
+  for(const [id,urls] of Object.entries(expected)){assert.equal(playerUrl(id,'movie','123',2,3),urls[0]);assert.equal(playerUrl(id,'tv','123',2,3),urls[1])}
+  report.checks.push({name:'Watch/settings registries contain the same 27 unique providers; four new movie and TV URL patterns match documentation',passed:true,addedProviders:Object.keys(expected),urlCases:8});
+  const child=spawn(process.execPath,[path.join(root,'scripts/serve.cjs')],{cwd:root,env:{...process.env,PORT:'4174',TMDB_READ_ACCESS_TOKEN:'verification-fixture-token',SUPABASE_URL:'http://127.0.0.1:4174/_unconfigured_supabase',SUPABASE_PUBLISHABLE_KEY:'verification-public-client'},stdio:'pipe',windowsHide:true});
   let logs='';child.stdout.on('data',b=>logs+=b);child.stderr.on('data',b=>logs+=b);
   const base='http://127.0.0.1:4174';
   let browser;
@@ -90,6 +104,12 @@ async function run(){
     await page.reload({waitUntil:'networkidle'});
     assert.notEqual(await page.getByRole('switch').first().getAttribute('aria-checked'),before);
     report.browser.scenarios.push({name:'Player setting changes and persists across reload',passed:true});
+    const select=page.locator('select');
+    for(const id of Object.keys(expected))assert.equal(await select.locator('option[value="'+id+'"]').count(),1);
+    await select.selectOption('vidrock');
+    await page.reload({waitUntil:'networkidle'});
+    assert.equal(await page.locator('select').inputValue(),'vidrock');
+    report.browser.scenarios.push({name:'All four added providers appear in Settings; preferred provider persists',passed:true});
     await page.evaluate(()=>localStorage.setItem('flyflix-local-bookmarks',JSON.stringify([{id:'299534',publicId:'299534',title:'Recovery Fixture',description:'Synthetic bookmark fixture',thumbnailUrl:'/placeholder-image.png',backdropUrl:'/placeholder-image.png',mediaType:'movie',releaseYear:2026}])));
     await page.goto(base+'/bookmarks',{waitUntil:'networkidle'});
     await page.getByRole('link',{name:'Recovery Fixture Recovery Fixture',exact:true}).first().waitFor();
@@ -103,6 +123,18 @@ async function run(){
     const playerSource=await page.locator('iframe').first().getAttribute('src');
     assert(playerSource&&playerSource.includes('299534'));
     report.browser.scenarios.push({name:'Watch page assembles external player URL; external playback blocked',passed:true,playerOrigin:new URL(playerSource).origin});
+    for(const [id,name] of [['vidrock','VidRock'],['vidora','Vidora'],['embedwave','EmbedWave'],['autoembed','AutoEmbed']]){
+      await page.getByRole('button',{name,exact:true}).click();
+      await page.waitForFunction(expected=>document.querySelector('iframe')?.src===expected,playerUrl(id,'movie','299534',1,1));
+    }
+    report.browser.scenarios.push({name:'Movie watch page switches each of the four added iframe providers',passed:true});
+    await page.goto(base+'/watch/299534-tv?s=2&e=3',{waitUntil:'networkidle'});
+    await page.getByRole('heading',{name:'Recovery Fixture',exact:true}).first().waitFor();
+    for(const [id,name] of [['vidrock','VidRock'],['vidora','Vidora'],['embedwave','EmbedWave'],['autoembed','AutoEmbed']]){
+      await page.getByRole('button',{name,exact:true}).click();
+      await page.waitForFunction(expected=>document.querySelector('iframe')?.src===expected,playerUrl(id,'tv','299534',2,3));
+    }
+    report.browser.scenarios.push({name:'TV watch page switches all four added providers and preserves season/episode',passed:true});
     assert.equal(errors.length,0,'Uncaught browser exceptions: '+errors.join('; '));
     report.browser.uncaughtErrors=errors;
     report.browser.blockedExternalOrigins=[...blockedOrigins].sort();

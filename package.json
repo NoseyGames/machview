@@ -8,6 +8,7 @@
     "build": "node scripts/build.cjs",
     "capture": "node scripts/capture.cjs",
     "recover": "node scripts/recover.cjs",
+    "config:recover": "node scripts/recover-config.cjs",
     "verify": "node scripts/verify.cjs"
   },
   "devDependencies": {

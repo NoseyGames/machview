@@ -18,6 +18,12 @@ const symbols = {
   $7:'Settings page', _7:'Watch route wrapper', U7:'Authentication page', I7:'Route configuration'
 };
 const configuration = {FD:'supabaseUrl',qD:'supabasePublishableKey',r$:'tmdbReadAccessToken'};
+const providers=JSON.parse(fs.readFileSync(out('provider-additions.json'),'utf8'));
+if(new Set(providers.map(p=>p.id)).size!==providers.length)throw new Error('Duplicate added provider IDs');
+for(const p of providers){
+  if(!/^[a-z0-9-]+$/.test(p.id)||!p.name||!p.movie.startsWith('https://')||!p.tv.startsWith('https://'))throw new Error('Invalid provider configuration');
+  for(const template of [p.movie,p.tv])if(/[`${}]/.test(template.replaceAll('{id}','').replaceAll('{season}','').replaceAll('{episode}','')))throw new Error('Invalid provider URL template');
+}
 (async () => {
   const manifest=JSON.parse(fs.readFileSync(out('.capture/manifest.json'),'utf8'));
   const files=[];
@@ -33,6 +39,8 @@ const configuration = {FD:'supabaseUrl',qD:'supabasePublishableKey',r$:'tmdbRead
       const original=bytes.toString('utf8');
       const ast=parse(original,{sourceType:'module'});
       const edits=[];
+      let serviceEdits=0;
+      const modifiedProviderBindings=[];
       moduleNodes=ast.program.body.length;
       const routes=[];
       const walk=node=>{
@@ -42,7 +50,31 @@ const configuration = {FD:'supabaseUrl',qD:'supabasePublishableKey',r$:'tmdbRead
           if(node.init?.type!=='StringLiteral') throw new Error('Configuration initializer changed: '+node.id.name);
           const field=configuration[node.id.name];
           edits.push({start:node.init.start,end:node.init.end,value:'globalThis.FLYFLIX_CONFIG.'+field});
+          serviceEdits++;
           patches.push({kind:'external-service-configuration',symbol:node.id.name,field,originalUtf8Start:Buffer.byteLength(original.slice(0,node.init.start)),originalUtf8End:Buffer.byteLength(original.slice(0,node.init.end)),originalValueSha256:sha(node.init.value)});
+        }
+        if(node.type==='VariableDeclarator'&&['Nd','B7'].includes(node.id?.name)) {
+          const array=node.id.name==='Nd'?node.init?.callee?.object:node.init;
+          if(array?.type!=='ArrayExpression')throw new Error('Provider list shape changed: '+node.id.name);
+          const ids=new Set(array.elements.map(e=>e.properties.find(p=>p.key?.name==='id')?.value?.value));
+          const missing=providers.filter(p=>!ids.has(p.id));
+          if(missing.length){
+            const elements=missing.map(p=>'{id:'+JSON.stringify(p.id)+','+(node.id.name==='Nd'?'label':'name')+':'+JSON.stringify(p.name)+'}');
+            const at=array.elements.length?array.elements.at(-1).end:array.start+1;
+            edits.push({start:at,end:at,value:(array.elements.length?',':'')+elements.join(',')});
+          }
+          modifiedProviderBindings.push({binding:node.id.name,original:ids.size,added:missing.map(p=>p.id),total:ids.size+missing.length});
+        }
+        if(node.type==='FunctionDeclaration'&&node.id?.name==='w7') {
+          const statement=node.body.body.find(n=>n.type==='SwitchStatement');
+          if(!statement)throw new Error('Player builder shape changed');
+          const ids=new Set(statement.cases.map(c=>c.test?.value));
+          const missing=providers.filter(p=>!ids.has(p.id));
+          const template=s=>'`'+s.replaceAll('{id}','${n}').replaceAll('{season}','${c}').replaceAll('{episode}','${d}')+'`';
+          const cases=missing.map(p=>'case '+JSON.stringify(p.id)+':return e==="movie"?'+template(p.movie)+':'+template(p.tv)+';').join('');
+          const defaultCase=statement.cases.find(c=>c.test===null);
+          if(!defaultCase)throw new Error('Missing player fallback');
+          if(cases)edits.push({start:defaultCase.start,end:defaultCase.start,value:cases});
         }
         if(node.type==='FunctionDeclaration'&&symbols[node.id?.name]) {
           const symbol=node.id.name;
@@ -52,10 +84,12 @@ const configuration = {FD:'supabaseUrl',qD:'supabasePublishableKey',r$:'tmdbRead
         for(const v of Object.values(node)) {if(Array.isArray(v)){for(const child of v)walk(child)}else if(v&&typeof v==='object')walk(v)}
       };
       walk(ast);
-      if(edits.length!==3) throw new Error('Expected exactly three service configuration replacements');
+      if(serviceEdits!==3) throw new Error('Expected exactly three service configuration replacements');
+      if(modifiedProviderBindings.length!==2)throw new Error('Expected watch and settings provider lists');
+      patches.push({kind:'additional-player-integrations',providers:providers.map(p=>({id:p.id,name:p.name,documentation:p.documentation})),lists:modifiedProviderBindings,details:'Added documented movie/TV URL cases and matching watch/settings entries.'});
       let sanitized=original;
       for(const edit of edits.sort((a,b)=>b.start-a.start))sanitized=sanitized.slice(0,edit.start)+edit.value+sanitized.slice(edit.end);
-      parse(sanitized,{sourceType:'module'});
+      const sanitizedAst=parse(sanitized,{sourceType:'module'});
       bytes=Buffer.from(sanitized);
       fs.mkdirSync(out('recovered'),{recursive:true});
       const pretty=await prettier.format(sanitized,{parser:'babel',printWidth:100});
@@ -66,7 +100,7 @@ const configuration = {FD:'supabaseUrl',qD:'supabasePublishableKey',r$:'tmdbRead
       }
       // These snippets are a static analysis aid, not independent modules.
       const snippetNames=['rs','Zh','oj','Wd','c$','kv','lj','w7','I7'];
-      const snippets=ast.program.body.filter(n=>n.type==='FunctionDeclaration'&&snippetNames.includes(n.id?.name)).map(n=>original.slice(n.start,n.end));
+      const snippets=sanitizedAst.program.body.filter(n=>n.type==='FunctionDeclaration'&&snippetNames.includes(n.id?.name)).map(n=>sanitized.slice(n.start,n.end));
       fs.writeFileSync(out('recovered/application-analysis.js'),await prettier.format('// Extracted declarations; references to shared bundle bindings remain unresolved here.\n'+snippets.join('\n'),{parser:'babel',printWidth:100}));
       fs.writeFileSync(out('analysis/routes.json'),JSON.stringify(routes,null,2)+'\n');
       const comments=(ast.comments||[]).filter(c=>/license|copyright|^!/i.test(c.value)).map(c=>original.slice(c.start,c.end));

@@ -1,0 +1,55 @@
+{
+  "capturedOrigin": "https://flyflix.app",
+  "capturedAt": "2026-11-26T20:02:37.325Z",
+  "inspectedAt": "2026-11-26T20:23:28.702Z",
+  "sourceBundleSha256": "fbf25980abe438141e43104620d6c487805491ba41981ae8d23dccd51eeed3f1",
+  "scope": "Literal credential-shaped strings in the captured application JavaScript and HTML analytics configuration; server-only secrets are outside this capture.",
+  "candidateScan": {
+    "jwt": 1,
+    "providerKey": 1,
+    "hexToken": 0,
+    "candidates": [
+      {
+        "type": "provider-key",
+        "bytes": 46,
+        "sha256": "9e760805b7fbd7622ded14c4b7ed1f5ebab298ebb223cdfd6ec652d5938b968e"
+      },
+      {
+        "type": "jwt",
+        "bytes": 239,
+        "sha256": "40211cb9b29f573fed6fc27751556c857af1f83d5fc060dda5c8684a40b21c60"
+      }
+    ]
+  },
+  "fields": [
+    {
+      "field": "supabaseUrl",
+      "bytes": 40,
+      "sha256": "ac14d385b5444b978c334391c6a6775d34a19ca2f34f8b76ccb36e8800739478",
+      "exposure": "public-project-url"
+    },
+    {
+      "field": "supabasePublishableKey",
+      "bytes": 46,
+      "sha256": "9e760805b7fbd7622ded14c4b7ed1f5ebab298ebb223cdfd6ec652d5938b968e",
+      "exposure": "browser-publishable-key"
+    },
+    {
+      "field": "tmdbReadAccessToken",
+      "bytes": 239,
+      "sha256": "40211cb9b29f573fed6fc27751556c857af1f83d5fc060dda5c8684a40b21c60",
+      "exposure": "browser-delivered-read-token"
+    },
+    {
+      "field": "cloudflareAnalyticsToken",
+      "bytes": 32,
+      "sha256": "df8c64edb8566ce12de904df3117bd732867694d6000046dbaeea2b58bc2beba",
+      "exposure": "public-analytics-identifier"
+    }
+  ],
+  "localFiles": [
+    "config.local.json",
+    ".capture/service-values.json"
+  ],
+  "valuesPrinted": false
+}

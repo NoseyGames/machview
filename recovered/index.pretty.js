@@ -41467,6 +41467,10 @@ const Nd = [
     { id: "1embed" },
     { id: "vidsrcme" },
     { id: "vidlink" },
+    { id: "vidrock", label: "VidRock" },
+    { id: "vidora", label: "Vidora" },
+    { id: "embedwave", label: "EmbedWave" },
+    { id: "autoembed", label: "AutoEmbed" },
   ].map((t, e) => ({ ...t, name: t.label ?? `Server ${e + 1}` })),
   x7 = { sandbox: !0 };
 function w7(t, e, n, r = 1, a = 1, l = 0) {
@@ -41575,6 +41579,20 @@ function w7(t, e, n, r = 1, a = 1, l = 0) {
       return e === "movie"
         ? `https://vidvault.to/movie/${n}`
         : `https://vidvault.to/tv/${n}/${c}/${d}`;
+    case "vidrock":
+      return e === "movie"
+        ? `https://vidrock.net/movie/${n}`
+        : `https://vidrock.net/tv/${n}/${c}/${d}`;
+    case "vidora":
+      return e === "movie" ? `https://vidora.ac/movie/${n}` : `https://vidora.ac/tv/${n}/${c}/${d}`;
+    case "embedwave":
+      return e === "movie"
+        ? `https://embedwave.cc/embed/movie/${n}`
+        : `https://embedwave.cc/embed/tv/${n}/${c}/${d}`;
+    case "autoembed":
+      return e === "movie"
+        ? `https://autoembed.me/movie/tmdb/${n}`
+        : `https://autoembed.me/tv/tmdb/${n}-${c}-${d}`;
     default:
       return `https://player.cinezo.live/embed/movie/${n}`;
   }
@@ -45635,6 +45653,10 @@ const B7 = [
   { id: "vidsrcme", name: "Server 21" },
   { id: "vidlink", name: "Server 22" },
   { id: "moonflix", name: "Server 23" },
+  { id: "vidrock", name: "VidRock" },
+  { id: "vidora", name: "Vidora" },
+  { id: "embedwave", name: "EmbedWave" },
+  { id: "autoembed", name: "AutoEmbed" },
 ];
 function $7() {
   const { prefs: t, update: e } = _j();

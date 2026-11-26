@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-11-26T20:22:19.645Z",
+  "scope": "Public provider documentation pages only; movie playback not exercised",
+  "providers": [
+    {
+      "id": "vidrock",
+      "name": "VidRock",
+      "movie": "https://vidrock.net/movie/{id}",
+      "tv": "https://vidrock.net/tv/{id}/{season}/{episode}",
+      "documentation": "https://vidrock.net/",
+      "documentationHttpStatus": 200,
+      "pageTitle": "vidrock",
+      "playbackVerified": false
+    },
+    {
+      "id": "vidora",
+      "name": "Vidora",
+      "movie": "https://vidora.ac/movie/{id}",
+      "tv": "https://vidora.ac/tv/{id}/{season}/{episode}",
+      "documentation": "https://vidora.ac/",
+      "documentationHttpStatus": 200,
+      "pageTitle": "Vidora | Biggest and Fastest Streaming API",
+      "playbackVerified": false
+    },
+    {
+      "id": "embedwave",
+      "name": "EmbedWave",
+      "movie": "https://embedwave.cc/embed/movie/{id}",
+      "tv": "https://embedwave.cc/embed/tv/{id}/{season}/{episode}",
+      "documentation": "https://embedwave.cc/docs",
+      "documentationHttpStatus": 200,
+      "pageTitle": "Embed API Docs — Movie & TV Iframe URLs, Parameters & Snippets · EmbedWave",
+      "playbackVerified": false
+    },
+    {
+      "id": "autoembed",
+      "name": "AutoEmbed",
+      "movie": "https://autoembed.me/movie/tmdb/{id}",
+      "tv": "https://autoembed.me/tv/tmdb/{id}-{season}-{episode}",
+      "documentation": "https://autoembed.me/",
+      "documentationHttpStatus": 200,
+      "pageTitle": "AutoEmbed — Free Movie & TV Show Embed API | Stream by IMDb / TMDB ID",
+      "playbackVerified": false
+    }
+  ]
+}
