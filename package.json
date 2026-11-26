@@ -1,0 +1,18 @@
+{
+  "name": "flyflix-recovered",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser-delivered Flyflix frontend recovery and documented static analysis",
+  "scripts": {
+    "start": "node scripts/serve.cjs",
+    "build": "node scripts/build.cjs",
+    "capture": "node scripts/capture.cjs",
+    "recover": "node scripts/recover.cjs",
+    "verify": "node scripts/verify.cjs"
+  },
+  "devDependencies": {
+    "@babel/parser": "8.0.4",
+    "playwright-core": "1.64.1",
+    "prettier": "3.6.2"
+  }
+}

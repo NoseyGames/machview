@@ -1,0 +1,8 @@
+node_modules/
+.capture/
+analysis/*evidence*.json
+analysis/*capture*.json
+.env
+config.local.json
+dist/
+.DS_Store

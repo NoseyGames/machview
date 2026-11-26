@@ -1,0 +1,70 @@
+[
+  {
+    "path": "/",
+    "originalUtf8Start": 918557
+  },
+  {
+    "path": "/movies",
+    "originalUtf8Start": 918599
+  },
+  {
+    "path": "/tv",
+    "originalUtf8Start": 918647
+  },
+  {
+    "path": "/bookmarks",
+    "originalUtf8Start": 918691
+  },
+  {
+    "path": "/history",
+    "originalUtf8Start": 918742
+  },
+  {
+    "path": "/discover",
+    "originalUtf8Start": 918791
+  },
+  {
+    "path": "/lists/:id",
+    "originalUtf8Start": 918841
+  },
+  {
+    "path": "/collection/:slug",
+    "originalUtf8Start": 918892
+  },
+  {
+    "path": "/search",
+    "originalUtf8Start": 918950
+  },
+  {
+    "path": "/dmca",
+    "originalUtf8Start": 918998
+  },
+  {
+    "path": "/terms",
+    "originalUtf8Start": 919044
+  },
+  {
+    "path": "/privacy",
+    "originalUtf8Start": 919091
+  },
+  {
+    "path": "/install",
+    "originalUtf8Start": 919140
+  },
+  {
+    "path": "/settings",
+    "originalUtf8Start": 919189
+  },
+  {
+    "path": "*",
+    "originalUtf8Start": 919239
+  },
+  {
+    "path": "/watch/:movieId",
+    "originalUtf8Start": 919284
+  },
+  {
+    "path": "/auth",
+    "originalUtf8Start": 919340
+  }
+]

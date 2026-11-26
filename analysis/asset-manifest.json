@@ -1,0 +1,302 @@
+{
+  "origin": "https://flyflix.app",
+  "capturedAt": "2026-11-26T20:02:37.325Z",
+  "files": [
+    {
+      "url": "https://flyflix.app/assets/index-Bk1pBf-N.css",
+      "path": "assets/index-Bk1pBf-N.css",
+      "bytes": 135531,
+      "sha256": "276f099fb8135a163ba918b725e769578b4ad4ed25b3d1839f1eccea3188f881",
+      "contentType": "text/css; charset=utf-8",
+      "status": 200,
+      "discovery": "browser-response",
+      "originalSha256": "276f099fb8135a163ba918b725e769578b4ad4ed25b3d1839f1eccea3188f881",
+      "repositorySha256": "276f099fb8135a163ba918b725e769578b4ad4ed25b3d1839f1eccea3188f881",
+      "modified": false
+    },
+    {
+      "url": "https://flyflix.app/assets/index-zgnjBjUh.js",
+      "path": "assets/index-zgnjBjUh.js",
+      "bytes": 919672,
+      "sha256": "fbf25980abe438141e43104620d6c487805491ba41981ae8d23dccd51eeed3f1",
+      "contentType": "application/javascript",
+      "status": 200,
+      "discovery": "browser-response",
+      "originalSha256": "fbf25980abe438141e43104620d6c487805491ba41981ae8d23dccd51eeed3f1",
+      "repositorySha256": "a0c3363824c899036f2ab242a815dec090a7b838c19ea84f530795a5171a0d49",
+      "modified": true
+    },
+    {
+      "url": "https://flyflix.app/discovery-image.jpg",
+      "path": "discovery-image.jpg",
+      "bytes": 187347,
+      "sha256": "a5593f51d43599491419e0077a8397e208b5c721b6b5670c0408412582651147",
+      "contentType": "image/jpeg",
+      "status": 200,
+      "discovery": "browser-response",
+      "originalSha256": "a5593f51d43599491419e0077a8397e208b5c721b6b5670c0408412582651147",
+      "repositorySha256": "a5593f51d43599491419e0077a8397e208b5c721b6b5670c0408412582651147",
+      "modified": false
+    },
+    {
+      "url": "https://flyflix.app/favicon.ico",
+      "path": "favicon.ico",
+      "bytes": 4286,
+      "sha256": "c3271e3cd742e685acb22191b7927ba1261faf0d6d0200a62e86065d3b12458e",
+      "contentType": "image/vnd.microsoft.icon",
+      "status": 200,
+      "discovery": "referenced-public-asset",
+      "originalSha256": "c3271e3cd742e685acb22191b7927ba1261faf0d6d0200a62e86065d3b12458e",
+      "repositorySha256": "c3271e3cd742e685acb22191b7927ba1261faf0d6d0200a62e86065d3b12458e",
+      "modified": false
+    },
+    {
+      "url": "https://flyflix.app/icon-192.png",
+      "path": "icon-192.png",
+      "bytes": 21713,
+      "sha256": "bb5f9ae706ae6d7d5481a976864a76f0145cfd0ff18defe4c20bd7e8ce4c0ab3",
+      "contentType": "image/png",
+      "status": 200,
+      "discovery": "browser-response",
+      "originalSha256": "bb5f9ae706ae6d7d5481a976864a76f0145cfd0ff18defe4c20bd7e8ce4c0ab3",
+      "repositorySha256": "bb5f9ae706ae6d7d5481a976864a76f0145cfd0ff18defe4c20bd7e8ce4c0ab3",
+      "modified": false
+    },
+    {
+      "url": "https://flyflix.app/icon-512.png",
+      "path": "icon-512.png",
+      "bytes": 236702,
+      "sha256": "86a068048cda37c3e05f9d425215f697bc3460b2c50fc1e9ae6784035df1cc4f",
+      "contentType": "image/png",
+      "status": 200,
+      "discovery": "browser-response",
+      "originalSha256": "86a068048cda37c3e05f9d425215f697bc3460b2c50fc1e9ae6784035df1cc4f",
+      "repositorySha256": "86a068048cda37c3e05f9d425215f697bc3460b2c50fc1e9ae6784035df1cc4f",
+      "modified": false
+    },
+    {
+      "url": "https://flyflix.app/icon-maskable.png",
+      "path": "icon-maskable.png",
+      "bytes": 189263,
+      "sha256": "cd52c4dd2d658fb6d4a2fff65da9823d02d3df88a45ecded74a6fe9d7e6cc10e",
+      "contentType": "image/png",
+      "status": 200,
+      "discovery": "browser-response",
+      "originalSha256": "cd52c4dd2d658fb6d4a2fff65da9823d02d3df88a45ecded74a6fe9d7e6cc10e",
+      "repositorySha256": "cd52c4dd2d658fb6d4a2fff65da9823d02d3df88a45ecded74a6fe9d7e6cc10e",
+      "modified": false
+    },
+    {
+      "url": "https://flyflix.app/",
+      "path": "index.html",
+      "bytes": 4131,
+      "sha256": "9f55f7b2bb5051854d4ea6a9a825910b9b1d0b638c132d1355ad9e2a3acf05eb",
+      "contentType": "text/html; charset=utf-8",
+      "status": 200,
+      "discovery": "browser-response",
+      "originalSha256": "9f55f7b2bb5051854d4ea6a9a825910b9b1d0b638c132d1355ad9e2a3acf05eb",
+      "repositorySha256": "8d67ff359fe15132960303af34a2f713fbbc2db9561e38b4834d7d25ecf847c5",
+      "modified": true
+    },
+    {
+      "url": "https://flyflix.app/install-assets/androidlogo.png",
+      "path": "install-assets/androidlogo.png",
+      "bytes": 95068,
+      "sha256": "b7d4ac491cbb612b4750237c32689af07a51a02095cb20a5a357cc76b9db1676",
+      "contentType": "image/png",
+      "status": 200,
+      "discovery": "browser-response",
+      "originalSha256": "b7d4ac491cbb612b4750237c32689af07a51a02095cb20a5a357cc76b9db1676",
+      "repositorySha256": "b7d4ac491cbb612b4750237c32689af07a51a02095cb20a5a357cc76b9db1676",
+      "modified": false
+    },
+    {
+      "url": "https://flyflix.app/install-assets/bravelogo.png",
+      "path": "install-assets/bravelogo.png",
+      "bytes": 39251,
+      "sha256": "94661a5b502c5a3b5dcc5ff2bb4647a202fa29a1bcad287fef9bb2150694f3c7",
+      "contentType": "image/png",
+      "status": 200,
+      "discovery": "browser-response",
+      "originalSha256": "94661a5b502c5a3b5dcc5ff2bb4647a202fa29a1bcad287fef9bb2150694f3c7",
+      "repositorySha256": "94661a5b502c5a3b5dcc5ff2bb4647a202fa29a1bcad287fef9bb2150694f3c7",
+      "modified": false
+    },
+    {
+      "url": "https://flyflix.app/install-assets/chromelogo.webp",
+      "path": "install-assets/chromelogo.webp",
+      "bytes": 152886,
+      "sha256": "5aa1df7189c6995d6d68e8a9f9234e93d2c9b39b97c71e7925d30ad16c7edf39",
+      "contentType": "image/webp",
+      "status": 200,
+      "discovery": "browser-response",
+      "originalSha256": "5aa1df7189c6995d6d68e8a9f9234e93d2c9b39b97c71e7925d30ad16c7edf39",
+      "repositorySha256": "5aa1df7189c6995d6d68e8a9f9234e93d2c9b39b97c71e7925d30ad16c7edf39",
+      "modified": false
+    },
+    {
+      "url": "https://flyflix.app/install-assets/edgelogo.png",
+      "path": "install-assets/edgelogo.png",
+      "bytes": 130135,
+      "sha256": "41a3680b5d44eb447450c4a7c85056319142a2d33ca675ecc3e2373070d08dca",
+      "contentType": "image/png",
+      "status": 200,
+      "discovery": "browser-response",
+      "originalSha256": "41a3680b5d44eb447450c4a7c85056319142a2d33ca675ecc3e2373070d08dca",
+      "repositorySha256": "41a3680b5d44eb447450c4a7c85056319142a2d33ca675ecc3e2373070d08dca",
+      "modified": false
+    },
+    {
+      "url": "https://flyflix.app/install-assets/firefoxlogo.webp",
+      "path": "install-assets/firefoxlogo.webp",
+      "bytes": 158866,
+      "sha256": "1c1fbd92771ddb9dfb560b2dc61e96ee3c6d29b63fa8a2b7d89755de688579e0",
+      "contentType": "image/webp",
+      "status": 200,
+      "discovery": "browser-response",
+      "originalSha256": "1c1fbd92771ddb9dfb560b2dc61e96ee3c6d29b63fa8a2b7d89755de688579e0",
+      "repositorySha256": "1c1fbd92771ddb9dfb560b2dc61e96ee3c6d29b63fa8a2b7d89755de688579e0",
+      "modified": false
+    },
+    {
+      "url": "https://flyflix.app/install-assets/iphonelogo.png",
+      "path": "install-assets/iphonelogo.png",
+      "bytes": 429965,
+      "sha256": "2b163617feb1b4ca733bfab4dd5d59815c58a3e185e7d829e0a53be9cfafa191",
+      "contentType": "image/png",
+      "status": 200,
+      "discovery": "browser-response",
+      "originalSha256": "2b163617feb1b4ca733bfab4dd5d59815c58a3e185e7d829e0a53be9cfafa191",
+      "repositorySha256": "2b163617feb1b4ca733bfab4dd5d59815c58a3e185e7d829e0a53be9cfafa191",
+      "modified": false
+    },
+    {
+      "url": "https://flyflix.app/install-assets/safarilogo.png",
+      "path": "install-assets/safarilogo.png",
+      "bytes": 332774,
+      "sha256": "37ed5b6ea56de47face6f2346e9eb4a8fc7d1a5423b41c984dca0aedf4cc324e",
+      "contentType": "image/png",
+      "status": 200,
+      "discovery": "browser-response",
+      "originalSha256": "37ed5b6ea56de47face6f2346e9eb4a8fc7d1a5423b41c984dca0aedf4cc324e",
+      "repositorySha256": "37ed5b6ea56de47face6f2346e9eb4a8fc7d1a5423b41c984dca0aedf4cc324e",
+      "modified": false
+    },
+    {
+      "url": "https://flyflix.app/logo.png",
+      "path": "logo.png",
+      "bytes": 11556,
+      "sha256": "173653db8afc2279df524567203b13446e921dd508acef1eb19a5c1d2316b38c",
+      "contentType": "image/png",
+      "status": 200,
+      "discovery": "browser-response",
+      "originalSha256": "173653db8afc2279df524567203b13446e921dd508acef1eb19a5c1d2316b38c",
+      "repositorySha256": "173653db8afc2279df524567203b13446e921dd508acef1eb19a5c1d2316b38c",
+      "modified": false
+    },
+    {
+      "url": "https://flyflix.app/nav-logo.png",
+      "path": "nav-logo.png",
+      "bytes": 13905,
+      "sha256": "bd5b80a13c5962a098fec5d9719a25e1a7768bb92568b55997bcc23e7d2c4430",
+      "contentType": "image/png",
+      "status": 200,
+      "discovery": "browser-response",
+      "originalSha256": "bd5b80a13c5962a098fec5d9719a25e1a7768bb92568b55997bcc23e7d2c4430",
+      "repositorySha256": "bd5b80a13c5962a098fec5d9719a25e1a7768bb92568b55997bcc23e7d2c4430",
+      "modified": false
+    },
+    {
+      "url": "https://flyflix.app/placeholder-image.png",
+      "path": "placeholder-image.png",
+      "bytes": 5019,
+      "sha256": "c81e3763a7b7b76d008ee3d0ea7586837167f23cbd2810f2195e3ecbdda6e3b7",
+      "contentType": "image/png",
+      "status": 200,
+      "discovery": "browser-response",
+      "originalSha256": "c81e3763a7b7b76d008ee3d0ea7586837167f23cbd2810f2195e3ecbdda6e3b7",
+      "repositorySha256": "c81e3763a7b7b76d008ee3d0ea7586837167f23cbd2810f2195e3ecbdda6e3b7",
+      "modified": false
+    },
+    {
+      "url": "https://flyflix.app/site.webmanifest",
+      "path": "site.webmanifest",
+      "bytes": 607,
+      "sha256": "b6568cab08df1cb74caae83c60c0a628f21f3540ff231227e6c3f6519a0dcbff",
+      "contentType": "application/manifest+json",
+      "status": 200,
+      "discovery": "browser-response",
+      "originalSha256": "b6568cab08df1cb74caae83c60c0a628f21f3540ff231227e6c3f6519a0dcbff",
+      "repositorySha256": "b6568cab08df1cb74caae83c60c0a628f21f3540ff231227e6c3f6519a0dcbff",
+      "modified": false
+    }
+  ],
+  "unavailable": [
+    {
+      "url": "https://flyflix.app/placeholder-poster.png",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "error": "not-the-requested-file-type"
+    },
+    {
+      "url": "https://flyflix.app/placeholder.png",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "error": "not-the-requested-file-type"
+    },
+    {
+      "url": "https://flyflix.app/assets/index-Bk1pBf-N.css.map",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "error": "not-the-requested-file-type"
+    },
+    {
+      "url": "https://flyflix.app/assets/index-zgnjBjUh.js.map",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "error": "not-the-requested-file-type"
+    }
+  ],
+  "patches": [
+    {
+      "kind": "external-service-configuration",
+      "symbol": "FD",
+      "field": "supabaseUrl",
+      "originalUtf8Start": 491656,
+      "originalUtf8End": 491698,
+      "originalValueSha256": "ac14d385b5444b978c334391c6a6775d34a19ca2f34f8b76ccb36e8800739478"
+    },
+    {
+      "kind": "external-service-configuration",
+      "symbol": "qD",
+      "field": "supabasePublishableKey",
+      "originalUtf8Start": 491702,
+      "originalUtf8End": 491750,
+      "originalValueSha256": "9e760805b7fbd7622ded14c4b7ed1f5ebab298ebb223cdfd6ec652d5938b968e"
+    },
+    {
+      "kind": "external-service-configuration",
+      "symbol": "r$",
+      "field": "tmdbReadAccessToken",
+      "originalUtf8Start": 767445,
+      "originalUtf8End": 767686,
+      "originalValueSha256": "40211cb9b29f573fed6fc27751556c857af1f83d5fc060dda5c8684a40b21c60"
+    },
+    {
+      "kind": "html-bootstrap",
+      "details": "Added local runtime configuration before the module; removed source-site Cloudflare analytics beacon."
+    },
+    {
+      "kind": "missing-asset-fallback",
+      "path": "placeholder.png",
+      "source": "placeholder-image.png",
+      "details": "Original requested path returned HTML; reused captured placeholder image."
+    },
+    {
+      "kind": "missing-asset-fallback",
+      "path": "placeholder-poster.png",
+      "source": "placeholder-image.png",
+      "details": "Original requested path returned HTML; reused captured placeholder image."
+    }
+  ]
+}

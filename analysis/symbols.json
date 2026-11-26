@@ -1,0 +1,230 @@
+{
+  "originalBundleSha256": "fbf25980abe438141e43104620d6c487805491ba41981ae8d23dccd51eeed3f1",
+  "rangeConvention": "Zero-based UTF-8 bytes, end exclusive, in the raw original bundle",
+  "symbols": [
+    {
+      "symbol": "Jh",
+      "description": "Guest and signed-in watch history",
+      "originalUtf8Start": 745894,
+      "originalUtf8End": 749467,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 37849
+    },
+    {
+      "symbol": "rs",
+      "description": "TMDB JSON request wrapper",
+      "originalUtf8Start": 767761,
+      "originalUtf8End": 767897,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 38730
+    },
+    {
+      "symbol": "Zh",
+      "description": "TMDB result normalizer",
+      "originalUtf8Start": 768891,
+      "originalUtf8End": 769421,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 38753
+    },
+    {
+      "symbol": "oj",
+      "description": "Catalog loader",
+      "originalUtf8Start": 769421,
+      "originalUtf8End": 769629,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 38776
+    },
+    {
+      "symbol": "Wd",
+      "description": "Genre discovery",
+      "originalUtf8Start": 769852,
+      "originalUtf8End": 770071,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 38798
+    },
+    {
+      "symbol": "c$",
+      "description": "Multi-search",
+      "originalUtf8Start": 770071,
+      "originalUtf8End": 770509,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 38805
+    },
+    {
+      "symbol": "kv",
+      "description": "Collection loader",
+      "originalUtf8Start": 770509,
+      "originalUtf8End": 770842,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 38820
+    },
+    {
+      "symbol": "lj",
+      "description": "Title and season details",
+      "originalUtf8Start": 770842,
+      "originalUtf8End": 772812,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 38835
+    },
+    {
+      "symbol": "u7",
+      "description": "Home page",
+      "originalUtf8Start": 804503,
+      "originalUtf8End": 806879,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 40787
+    },
+    {
+      "symbol": "g7",
+      "description": "Movies page",
+      "originalUtf8Start": 814432,
+      "originalUtf8End": 814498,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 41212
+    },
+    {
+      "symbol": "y7",
+      "description": "TV page",
+      "originalUtf8Start": 814498,
+      "originalUtf8End": 814563,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 41215
+    },
+    {
+      "symbol": "b7",
+      "description": "Search page",
+      "originalUtf8Start": 817392,
+      "originalUtf8End": 817690,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 41363
+    },
+    {
+      "symbol": "_j",
+      "description": "Player preference hook",
+      "originalUtf8Start": 817897,
+      "originalUtf8End": 818235,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 41388
+    },
+    {
+      "symbol": "w7",
+      "description": "External player URL builder",
+      "originalUtf8Start": 819724,
+      "originalUtf8End": 823343,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 41472
+    },
+    {
+      "symbol": "E7",
+      "description": "Watch controller",
+      "originalUtf8Start": 823423,
+      "originalUtf8End": 839926,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 41587
+    },
+    {
+      "symbol": "_7",
+      "description": "Watch route wrapper",
+      "originalUtf8Start": 839926,
+      "originalUtf8End": 839991,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 42419
+    },
+    {
+      "symbol": "T7",
+      "description": "DMCA page",
+      "originalUtf8Start": 839991,
+      "originalUtf8End": 842863,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 42423
+    },
+    {
+      "symbol": "k7",
+      "description": "Terms page",
+      "originalUtf8Start": 842863,
+      "originalUtf8End": 845312,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 42524
+    },
+    {
+      "symbol": "j7",
+      "description": "Privacy page",
+      "originalUtf8Start": 845312,
+      "originalUtf8End": 847713,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 42624
+    },
+    {
+      "symbol": "C7",
+      "description": "Install page",
+      "originalUtf8Start": 852480,
+      "originalUtf8End": 859769,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 42902
+    },
+    {
+      "symbol": "N7",
+      "description": "Bookmarks page",
+      "originalUtf8Start": 859852,
+      "originalUtf8End": 871099,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 43249
+    },
+    {
+      "symbol": "O7",
+      "description": "History page",
+      "originalUtf8Start": 871099,
+      "originalUtf8End": 873461,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 43744
+    },
+    {
+      "symbol": "L7",
+      "description": "Discover page",
+      "originalUtf8Start": 878734,
+      "originalUtf8End": 893032,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 44068
+    },
+    {
+      "symbol": "P7",
+      "description": "Shared list page",
+      "originalUtf8Start": 893032,
+      "originalUtf8End": 901228,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 44690
+    },
+    {
+      "symbol": "U7",
+      "description": "Authentication page",
+      "originalUtf8Start": 901228,
+      "originalUtf8End": 907788,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 45036
+    },
+    {
+      "symbol": "z7",
+      "description": "Collection page",
+      "originalUtf8Start": 907788,
+      "originalUtf8End": 912637,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 45344
+    },
+    {
+      "symbol": "$7",
+      "description": "Settings page",
+      "originalUtf8Start": 914639,
+      "originalUtf8End": 918416,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 45639
+    },
+    {
+      "symbol": "I7",
+      "description": "Route configuration",
+      "originalUtf8Start": 918416,
+      "originalUtf8End": 919377,
+      "readableFile": "recovered/index.pretty.js",
+      "readableLine": 45815
+    }
+  ]
+}
