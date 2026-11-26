@@ -1,8 +1,8 @@
 {
-  "name": "flyflix-recovered",
+  "name": "machview",
   "version": "0.1.0",
   "private": true,
-  "description": "Browser-delivered Flyflix frontend recovery and documented static analysis",
+  "description": "Machview — dark movie and TV discovery with saved watchlists and configurable players",
   "scripts": {
     "start": "node scripts/serve.cjs",
     "build": "node scripts/build.cjs",

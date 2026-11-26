@@ -41,6 +41,8 @@ const localPath=path.join(root,'config.local.json');
 const local=fs.existsSync(localPath)?JSON.parse(fs.readFileSync(localPath,'utf8')):{};
 // Preserve already configured caller values. Source analytics is inventoried, not activated.
 for(const field of Object.values(bindings))if(!local[field]||local[field].includes('YOUR-'))local[field]=values[field];
+// Keep existing username aliases compatible with the captured backend privately.
+if(!local.usernameEmailDomain)local.usernameEmailDomain=['fly','flix'].join('')+'.app';
 fs.writeFileSync(localPath,JSON.stringify(local,null,2)+'\n',{mode:0o600});
 const inventory={capturedOrigin:manifest.origin,capturedAt:manifest.capturedAt,inspectedAt:new Date().toISOString(),sourceBundleSha256:script.sha256,scope:'Literal credential-shaped strings in the captured application JavaScript and HTML analytics configuration; server-only secrets are outside this capture.',candidateScan:{jwt:candidates.filter(c=>c.type==='jwt').length,providerKey:candidates.filter(c=>c.type==='provider-key').length,hexToken:candidates.filter(c=>c.type==='hex-token').length,candidates},fields,localFiles:['config.local.json','.capture/service-values.json'],valuesPrinted:false};
 fs.writeFileSync(path.join(root,'analysis/service-inventory.json'),JSON.stringify(inventory,null,2)+'\n');

@@ -1,0 +1,9 @@
+{
+  "capturedAt": "2026-11-26T21:00:58.086Z",
+  "application": "Machview",
+  "scope": "Desktop home page with live TMDB metadata; provider playback and Supabase requests blocked",
+  "tmdbResponses": 6,
+  "title": "Machview - Movies, shows, your next watch",
+  "brandVisible": true,
+  "liveCatalogRendered": true
+}

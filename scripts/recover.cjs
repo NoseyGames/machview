@@ -4,6 +4,7 @@ const crypto = require('node:crypto');
 const prettier = require('prettier');
 const { parse } = require('@babel/parser');
 const adPolicy=require('./ad-policy.cjs');
+const brand=require('./brand.cjs');
 const root = path.resolve(__dirname, '..');
 const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 const out = p => path.join(root, p);
@@ -95,6 +96,9 @@ for(const p of providers){
       for(let i=1;i<ordered.length;i++)if(ordered[i].start<ordered[i-1].end)throw new Error('Overlapping recovery patches');
       let sanitized=original;
       for(const edit of edits.sort((a,b)=>b.start-a.start))sanitized=sanitized.slice(0,edit.start)+edit.value+sanitized.slice(edit.end);
+      const branded=brand.javascript(sanitized);
+      sanitized=branded.code;
+      patches.push(branded.patch);
       const sanitizedAst=parse(sanitized,{sourceType:'module'});
       bytes=Buffer.from(sanitized);
       fs.mkdirSync(out('recovered'),{recursive:true});
@@ -117,6 +121,7 @@ for(const p of providers){
       html=html.replace(/<!-- Cloudflare Pages Analytics -->[\s\S]*?<!-- Cloudflare Pages Analytics -->/g,'');
       html=html.replace(/(<script type="module"[^>]*>)/,'<script src="/config.js"></script>\n    $1');
       html=html.replace('<meta charset="UTF-8" />','<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="script-src \'self\'; object-src \'none\'; base-uri \'self\'" />');
+      html=brand.html(html);
       bytes=Buffer.from(html);
       patches.push({kind:'html-bootstrap',details:'Added local runtime configuration before the module; removed source-site Cloudflare analytics beacon; restricted parent scripts to the same origin with CSP.'});
     }
@@ -124,14 +129,29 @@ for(const p of providers){
       fs.mkdirSync(out('recovered'),{recursive:true});
       fs.writeFileSync(out('recovered/styles.pretty.css'),await prettier.format(bytes.toString('utf8'),{parser:'css',printWidth:100}));
     }
+    if(item.path==='site.webmanifest'){
+      const webmanifest=JSON.parse(bytes.toString('utf8'));
+      Object.assign(webmanifest,{id:'/',name:'Machview',short_name:'Machview',description:'Movies, shows, your next watch.',background_color:'#080a0c',theme_color:'#080a0c'});
+      bytes=Buffer.from(JSON.stringify(webmanifest,null,2)+'\n');
+    }
+    const brandedAsset=out('brand/generated/'+item.path);
+    if(fs.existsSync(brandedAsset)){
+      bytes=fs.readFileSync(brandedAsset);
+      patches.push({kind:'replacement-brand-asset',path:item.path,brand:'Machview'});
+    }
     const dest=out('public/'+item.path);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,bytes);
     files.push({...item,originalSha256:sha(rawBytes),repositorySha256:sha(bytes),modified:!bytes.equals(rawBytes)});
+  }
+  const generatedAssets=[];
+  for(const [source,dest] of [['brand/machview.css','machview.css'],['brand/storage-migration.js','storage-migration.js'],['brand/generated/favicon.svg','favicon.svg'],['brand/generated/machview-wordmark.svg','machview-wordmark.svg'],['brand/generated/og-image.png','og-image.png']]){
+    const bytes=fs.readFileSync(out(source));fs.writeFileSync(out('public/'+dest),bytes);
+    generatedAssets.push({path:dest,bytes:bytes.length,repositorySha256:sha(bytes),source});
   }
   for(const name of ['placeholder.png','placeholder-poster.png']) {
     fs.copyFileSync(out('public/placeholder-image.png'),out('public/'+name));
     patches.push({kind:'missing-asset-fallback',path:name,source:'placeholder-image.png',details:'Original requested path returned HTML; reused captured placeholder image.'});
   }
-  fs.writeFileSync(out('analysis/asset-manifest.json'),JSON.stringify({origin:manifest.origin,capturedAt:manifest.capturedAt,files,unavailable:manifest.failures,patches},null,2)+'\n');
+  fs.writeFileSync(out('analysis/asset-manifest.json'),JSON.stringify({origin:manifest.origin,capturedAt:manifest.capturedAt,files,generatedAssets,unavailable:manifest.failures,patches},null,2)+'\n');
   fs.writeFileSync(out('analysis/symbols.json'),JSON.stringify({originalBundleSha256:files.find(f=>f.path.endsWith('.js')).originalSha256,rangeConvention:'Zero-based UTF-8 bytes, end exclusive, in the raw original bundle',symbols:functionIndex},null,2)+'\n');
   fs.writeFileSync(out('analysis/recovery-checks.json'),JSON.stringify({parsedOriginalBundle:true,parsedSanitizedBundle:true,topLevelStatements:moduleNodes,visitedSyntaxNodes:syntaxNodes,serviceConfigurationReplacements:3,capturedFiles:files.length,sourceMapsRecovered:0},null,2)+'\n');
   console.log(JSON.stringify({capturedFiles:files.length,readableSymbols:functionIndex.length,visitedSyntaxNodes:syntaxNodes,serviceConfigurationReplacements:3},null,2));

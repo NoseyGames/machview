@@ -1,15 +1,20 @@
 {
-  "startedAt": "2026-11-26T20:35:53.788Z",
+  "startedAt": "2026-11-26T20:59:54.568Z",
   "checks": [
     {
-      "name": "Captured repository asset hashes",
+      "name": "Captured and generated repository asset hashes",
       "passed": true,
-      "files": 19
+      "capturedFiles": 19,
+      "generatedFiles": 5
     },
     {
       "name": "Readable bundle AST matches runnable sanitized bundle",
       "passed": true,
-      "normalizedAstSha256": "d9b2e7bf9efe56e35e5f6400218797c2704407ed4016170372e902d565d601dc"
+      "normalizedAstSha256": "c7b6928d8dca355e66655a0a80293b5d7fb628c102aa1ac3f12e6e57d48a6412"
+    },
+    {
+      "name": "Machview identity replaces source branding in application, metadata, and install manifest",
+      "passed": true
     },
     {
       "name": "Original service credentials excluded from committed bundles",
@@ -39,6 +44,10 @@
   "browser": {
     "mode": "local frontend with synthetic API fixtures; external playback blocked",
     "scenarios": [
+      {
+        "name": "Legacy saved watchlist migrates to Machview storage",
+        "passed": true
+      },
       {
         "name": "Home renders catalog fixture and navigation",
         "passed": true
@@ -83,6 +92,14 @@
       {
         "name": "Fullscreen Play defers provider loading; player sandbox blocks popup and top navigation attempts",
         "passed": true
+      },
+      {
+        "name": "Auth, installation, legal, and settings pages contain Machview identity with no legacy community/contact links",
+        "passed": true
+      },
+      {
+        "name": "Machview mobile home fits a 390px viewport",
+        "passed": true
       }
     ],
     "uncaughtErrors": [],
@@ -96,5 +113,5 @@
     "browserVersion": "158.0.4370.33"
   },
   "passed": true,
-  "finishedAt": "2026-11-26T20:36:03.067Z"
+  "finishedAt": "2026-11-26T21:00:11.007Z"
 }

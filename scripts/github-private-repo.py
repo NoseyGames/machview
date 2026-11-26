@@ -6,7 +6,7 @@ import sys
 import urllib.error
 import urllib.request
 
-REPOSITORY = "flyflix-recovered"
+REPOSITORY = "machview"
 EXPECTED_OWNER = "NoseyGames"
 
 def main():
@@ -19,7 +19,7 @@ def main():
 
     def request(method, endpoint, data=None):
         payload = None if data is None else json.dumps(data).encode()
-        req = urllib.request.Request("https://api.github.com" + endpoint, data=payload, method=method, headers={"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", "User-Agent": "flyflix-recovery", "Content-Type": "application/json"})
+        req = urllib.request.Request("https://api.github.com" + endpoint, data=payload, method=method, headers={"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", "User-Agent": "machview-reconstruction", "Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=30) as response:
             return json.load(response)
 
@@ -27,14 +27,31 @@ def main():
     print(json.dumps({"authenticatedLogin": profile["login"]}))
     if profile["login"] != EXPECTED_OWNER:
         raise RuntimeError("Configured Git credential belongs to a different GitHub account")
-    if "--create" not in sys.argv:
+    if "--create" not in sys.argv and "--rename" not in sys.argv:
+        return
+    if "--rename" in sys.argv:
+        legacy = request("GET", f"/repos/{EXPECTED_OWNER}/flyflix-recovered")
+        if legacy.get("private") is not True:
+            raise RuntimeError("Source repository is not private")
+        try:
+            existing = request("GET", f"/repos/{EXPECTED_OWNER}/{REPOSITORY}")
+        except urllib.error.HTTPError as exc:
+            if exc.code != 404:
+                raise
+            existing = None
+        if existing and existing["id"] != legacy["id"]:
+            raise RuntimeError("The Machview repository name is already used by a different repository")
+        repo = existing or request("PATCH", f"/repos/{EXPECTED_OWNER}/flyflix-recovered", {"name": REPOSITORY, "description": "Machview — dark movie and TV discovery interface"})
+        if repo.get("private") is not True or repo["id"] != legacy["id"]:
+            raise RuntimeError("Repository identity/privacy changed unexpectedly")
+        print(json.dumps({"repository": repo["full_name"], "private": repo["private"], "id": repo["id"], "url": repo["html_url"]}))
         return
     try:
         repo = request("GET", f"/repos/{EXPECTED_OWNER}/{REPOSITORY}")
     except urllib.error.HTTPError as exc:
         if exc.code != 404:
             raise
-        repo = request("POST", "/user/repos", {"name": REPOSITORY, "private": True, "description": "Recovered browser-delivered Flyflix frontend with readable code, configuration, and analysis", "auto_init": False})
+        repo = request("POST", "/user/repos", {"name": REPOSITORY, "private": True, "description": "Machview — dark movie and TV discovery interface", "auto_init": False})
     if repo.get("private") is not True:
         raise RuntimeError("Repository is not private; refusing upload")
     print(json.dumps({"repository": repo["full_name"], "private": repo["private"], "url": repo["html_url"], "cloneUrl": repo["clone_url"]}))

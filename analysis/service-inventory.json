@@ -1,7 +1,7 @@
 {
   "capturedOrigin": "https://flyflix.app",
   "capturedAt": "2026-11-26T20:02:37.325Z",
-  "inspectedAt": "2026-11-26T20:23:28.702Z",
+  "inspectedAt": "2026-11-26T20:58:35.896Z",
   "sourceBundleSha256": "fbf25980abe438141e43104620d6c487805491ba41981ae8d23dccd51eeed3f1",
   "scope": "Literal credential-shaped strings in the captured application JavaScript and HTML analytics configuration; server-only secrets are outside this capture.",
   "candidateScan": {

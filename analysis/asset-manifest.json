@@ -23,7 +23,7 @@
       "status": 200,
       "discovery": "browser-response",
       "originalSha256": "fbf25980abe438141e43104620d6c487805491ba41981ae8d23dccd51eeed3f1",
-      "repositorySha256": "410a38bbc581154911d48d9de4148c5f8bc09614ca03b1cded3a289693f66ece",
+      "repositorySha256": "4d4699d8a2e44963c0ac6d0e723775daddc852662218f4f8a665ac9c133c91a3",
       "modified": true
     },
     {
@@ -47,8 +47,8 @@
       "status": 200,
       "discovery": "referenced-public-asset",
       "originalSha256": "c3271e3cd742e685acb22191b7927ba1261faf0d6d0200a62e86065d3b12458e",
-      "repositorySha256": "c3271e3cd742e685acb22191b7927ba1261faf0d6d0200a62e86065d3b12458e",
-      "modified": false
+      "repositorySha256": "e70bdcf2bdfc6929cb6594306a32ec09469b725a6a8a05ec551cbd0ca6eafa7c",
+      "modified": true
     },
     {
       "url": "https://flyflix.app/icon-192.png",
@@ -59,8 +59,8 @@
       "status": 200,
       "discovery": "browser-response",
       "originalSha256": "bb5f9ae706ae6d7d5481a976864a76f0145cfd0ff18defe4c20bd7e8ce4c0ab3",
-      "repositorySha256": "bb5f9ae706ae6d7d5481a976864a76f0145cfd0ff18defe4c20bd7e8ce4c0ab3",
-      "modified": false
+      "repositorySha256": "bb66b721000a3b5b9e48d40aff9acb7c1807edf1f2d05d8271cdaae1e6193f97",
+      "modified": true
     },
     {
       "url": "https://flyflix.app/icon-512.png",
@@ -71,8 +71,8 @@
       "status": 200,
       "discovery": "browser-response",
       "originalSha256": "86a068048cda37c3e05f9d425215f697bc3460b2c50fc1e9ae6784035df1cc4f",
-      "repositorySha256": "86a068048cda37c3e05f9d425215f697bc3460b2c50fc1e9ae6784035df1cc4f",
-      "modified": false
+      "repositorySha256": "363f777d73bfecd26321c3db43f3f71fb65f7548fc4d62702c7c5649357968b4",
+      "modified": true
     },
     {
       "url": "https://flyflix.app/icon-maskable.png",
@@ -83,8 +83,8 @@
       "status": 200,
       "discovery": "browser-response",
       "originalSha256": "cd52c4dd2d658fb6d4a2fff65da9823d02d3df88a45ecded74a6fe9d7e6cc10e",
-      "repositorySha256": "cd52c4dd2d658fb6d4a2fff65da9823d02d3df88a45ecded74a6fe9d7e6cc10e",
-      "modified": false
+      "repositorySha256": "363f777d73bfecd26321c3db43f3f71fb65f7548fc4d62702c7c5649357968b4",
+      "modified": true
     },
     {
       "url": "https://flyflix.app/",
@@ -95,7 +95,7 @@
       "status": 200,
       "discovery": "browser-response",
       "originalSha256": "9f55f7b2bb5051854d4ea6a9a825910b9b1d0b638c132d1355ad9e2a3acf05eb",
-      "repositorySha256": "771580553a403212f4fb10ce1ee038cf81a0b4a036d5a1e6176c0c011c8284b9",
+      "repositorySha256": "9005531da1bb52d2256ea031202c32ee7693cf134dd669c75480350f7efb8f47",
       "modified": true
     },
     {
@@ -191,8 +191,8 @@
       "status": 200,
       "discovery": "browser-response",
       "originalSha256": "173653db8afc2279df524567203b13446e921dd508acef1eb19a5c1d2316b38c",
-      "repositorySha256": "173653db8afc2279df524567203b13446e921dd508acef1eb19a5c1d2316b38c",
-      "modified": false
+      "repositorySha256": "363f777d73bfecd26321c3db43f3f71fb65f7548fc4d62702c7c5649357968b4",
+      "modified": true
     },
     {
       "url": "https://flyflix.app/nav-logo.png",
@@ -203,8 +203,8 @@
       "status": 200,
       "discovery": "browser-response",
       "originalSha256": "bd5b80a13c5962a098fec5d9719a25e1a7768bb92568b55997bcc23e7d2c4430",
-      "repositorySha256": "bd5b80a13c5962a098fec5d9719a25e1a7768bb92568b55997bcc23e7d2c4430",
-      "modified": false
+      "repositorySha256": "bc62e349b0d9fb0fe3587e7f38588563406086dec78d2e55f287a278b3a4ec96",
+      "modified": true
     },
     {
       "url": "https://flyflix.app/placeholder-image.png",
@@ -215,8 +215,8 @@
       "status": 200,
       "discovery": "browser-response",
       "originalSha256": "c81e3763a7b7b76d008ee3d0ea7586837167f23cbd2810f2195e3ecbdda6e3b7",
-      "repositorySha256": "c81e3763a7b7b76d008ee3d0ea7586837167f23cbd2810f2195e3ecbdda6e3b7",
-      "modified": false
+      "repositorySha256": "6aee0f565dad7c9915e5d75db3b373264a1de8633908488a2c1b1a874076b424",
+      "modified": true
     },
     {
       "url": "https://flyflix.app/site.webmanifest",
@@ -227,8 +227,40 @@
       "status": 200,
       "discovery": "browser-response",
       "originalSha256": "b6568cab08df1cb74caae83c60c0a628f21f3540ff231227e6c3f6519a0dcbff",
-      "repositorySha256": "b6568cab08df1cb74caae83c60c0a628f21f3540ff231227e6c3f6519a0dcbff",
-      "modified": false
+      "repositorySha256": "0cec3659fdaf2dbd97118fe52fb2ef83d653ed9ca89a848c8f99ac7d54599be0",
+      "modified": true
+    }
+  ],
+  "generatedAssets": [
+    {
+      "path": "machview.css",
+      "bytes": 4244,
+      "repositorySha256": "e98954b01230b9b2164c1934e6255521bca516de9295f9c761297f1c57d2d83d",
+      "source": "brand/machview.css"
+    },
+    {
+      "path": "storage-migration.js",
+      "bytes": 477,
+      "repositorySha256": "c6ca75f6673cf95b10ccfd4ada428f8a2c7e7364775564712bfd4e85162ae67e",
+      "source": "brand/storage-migration.js"
+    },
+    {
+      "path": "favicon.svg",
+      "bytes": 265,
+      "repositorySha256": "37504a701edf41033ab9111b0482fc3fba684aefaaf8e24cf4be6bf23025a909",
+      "source": "brand/generated/favicon.svg"
+    },
+    {
+      "path": "machview-wordmark.svg",
+      "bytes": 2153,
+      "repositorySha256": "6ae1da47d643815725769a653de55c9d4bc24ae760cee569b692bbf214d02876",
+      "source": "brand/generated/machview-wordmark.svg"
+    },
+    {
+      "path": "og-image.png",
+      "bytes": 24453,
+      "repositorySha256": "7ffa6c7d3c996ae0d81c6493a2fbb5ca6ad2b2007384d1ac40400d56bdb35087",
+      "source": "brand/generated/og-image.png"
     }
   ],
   "unavailable": [
@@ -348,8 +380,54 @@
       "details": "Removed the Play-triggered ad script and Ads settings section; forced legacy noAds state on; deferred player requests until Play; sandboxed every player against popups/top navigation and set no-referrer. Parent CSP permits only same-origin scripts. Cross-origin in-player content remains provider-controlled."
     },
     {
+      "kind": "machview-branding",
+      "applicationName": "Machview",
+      "removedCommunityLinks": 4,
+      "configuredContactLinks": 1,
+      "relativeShareImage": true,
+      "usernameAliasConfigured": true,
+      "storagePrefix": "machview-",
+      "accent": "#9ce5d2",
+      "background": "#080a0c"
+    },
+    {
+      "kind": "replacement-brand-asset",
+      "path": "favicon.ico",
+      "brand": "Machview"
+    },
+    {
+      "kind": "replacement-brand-asset",
+      "path": "icon-192.png",
+      "brand": "Machview"
+    },
+    {
+      "kind": "replacement-brand-asset",
+      "path": "icon-512.png",
+      "brand": "Machview"
+    },
+    {
+      "kind": "replacement-brand-asset",
+      "path": "icon-maskable.png",
+      "brand": "Machview"
+    },
+    {
       "kind": "html-bootstrap",
       "details": "Added local runtime configuration before the module; removed source-site Cloudflare analytics beacon; restricted parent scripts to the same origin with CSP."
+    },
+    {
+      "kind": "replacement-brand-asset",
+      "path": "logo.png",
+      "brand": "Machview"
+    },
+    {
+      "kind": "replacement-brand-asset",
+      "path": "nav-logo.png",
+      "brand": "Machview"
+    },
+    {
+      "kind": "replacement-brand-asset",
+      "path": "placeholder-image.png",
+      "brand": "Machview"
     },
     {
       "kind": "missing-asset-fallback",

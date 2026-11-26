@@ -3,32 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'self'" />
+    <meta name="theme-color" content="#080a0c" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="application-name" content="Machview" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Primary Meta -->
-    <title>Flyflix - Watch Movies, TV Shows, Sports &amp; Play Games</title>
-    <meta name="description" content="Flyflix is your all-in-one entertainment hub. Stream movies and TV shows, watch live sports, and play browser games, all in one place." />
-    <meta name="keywords" content="flyflix, watch movies online, free movies, tv shows, live sports streaming, browser games, stream free, watch online" />
-    <meta name="author" content="Flyflix" />
+    <title>Machview - Movies, shows, your next watch</title>
+    <meta name="description" content="Find your next watch. Browse movies and shows, build your list, and settle in with Machview." />
+    <meta name="keywords" content="machview, movies, tv shows, watchlist, cinema" />
+    <meta name="author" content="Machview" />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://flyflix.app" />
+    <link rel="canonical" href="__MACHVIEW_SITE_URL__" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Flyflix" />
-    <meta property="og:title" content="Flyflix - Watch Movies, TV Shows, Sports &amp; Play Games" />
-    <meta property="og:description" content="Flyflix is your all-in-one entertainment hub. Stream movies and TV shows, watch live sports, and play browser games, all in one place." />
-    <meta property="og:url" content="https://flyflix.app" />
-    <meta property="og:image" content="https://flyflix.app/og-image.png" />
+    <meta property="og:site_name" content="Machview" />
+    <meta property="og:title" content="Machview - Movies, shows, your next watch" />
+    <meta property="og:description" content="Find your next watch. Browse movies and shows, build your list, and settle in with Machview." />
+    <meta property="og:url" content="__MACHVIEW_SITE_URL__" />
+    <meta property="og:image" content="__MACHVIEW_SITE_URL__/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Flyflix - Watch Movies, TV Shows, Sports &amp; Play Games" />
-    <meta name="twitter:description" content="Flyflix is your all-in-one entertainment hub. Stream movies and TV shows, watch live sports, and play browser games, all in one place." />
-    <meta name="twitter:image" content="https://flyflix.app/og-image.png" />
+    <meta name="twitter:title" content="Machview - Movies, shows, your next watch" />
+    <meta name="twitter:description" content="Find your next watch. Browse movies and shows, build your list, and settle in with Machview." />
+    <meta name="twitter:image" content="__MACHVIEW_SITE_URL__/og-image.png" />
 
     <!-- Geo -->
     <meta name="geo.region" content="US" />
@@ -47,7 +51,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -55,14 +59,14 @@
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": "Flyflix",
-        "url": "https://flyflix.app",
-        "description": "Flyflix is your all-in-one entertainment hub. Stream movies and TV shows, watch live sports, and play browser games, all in one place.",
+        "name": "Machview",
+        "url": "__MACHVIEW_SITE_URL__",
+        "description": "Find your next watch. Browse movies and shows, build your list, and settle in with Machview.",
         "potentialAction": {
           "@type": "SearchAction",
           "target": {
             "@type": "EntryPoint",
-            "urlTemplate": "https://flyflix.app/search?q={search_term_string}"
+            "urlTemplate": "__MACHVIEW_SITE_URL__/search?q={search_term_string}"
           },
           "query-input": "required name=search_term_string"
         }
@@ -70,16 +74,18 @@
       {
         "@context": "https://schema.org",
         "@type": "Organization",
-        "name": "Flyflix",
-        "url": "https://flyflix.app",
-        "logo": "https://flyflix.app/logo.png"
+        "name": "Machview",
+        "url": "__MACHVIEW_SITE_URL__",
+        "logo": "__MACHVIEW_SITE_URL__/logo.png"
       }
     ]
     </script>
 
     <script src="/config.js"></script>
+    <script src="/storage-migration.js"></script>
     <script type="module" crossorigin src="/assets/index-zgnjBjUh.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-Bk1pBf-N.css">
+      <link rel="stylesheet" href="/machview.css" />
   </head>
   <body>
     <div id="root"></div>

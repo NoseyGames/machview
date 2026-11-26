@@ -1,6 +1,8 @@
-# Flyflix browser artifact investigation
+# Machview reconstruction and verification record
 
-Target: https://flyflix.app/  
+Original captured deployment: https://flyflix.app/
+
+Current application identity: Machview
 Capture date: November 26, 2026  
 Evidence rungs: **read** for static implementation analysis; **loaded/exercised** for the original home page and the specified local fixture scenarios. These rungs do not cover live authentication or video playback.
 
@@ -16,12 +18,13 @@ Exact URLs and per-file hashes are in `asset-manifest.json`. Its original hashes
 
 Changes in the runnable copy are:
 
-1. Replacing Supabase URL/key and TMDB bearer literals with `globalThis.FLYFLIX_CONFIG` fields. Original values are excluded from Git.
+1. Replacing Supabase URL/key and TMDB bearer literals with `globalThis.MACHVIEW_CONFIG` fields. Original values are excluded from Git.
 2. Adding `/config.js` before the application module and removing the source site's Cloudflare analytics beacon from HTML.
 3. Providing `placeholder.png` and `placeholder-poster.png` as copies of the captured `placeholder-image.png`, because the original paths returned HTML.
 4. Adding a static-host SPA fallback file and local packaging/verification tools.
 5. Adding VidRock, Vidora, EmbedWave, and AutoEmbed to both player lists and the URL builder using `provider-additions.json`; both lists now contain 27 providers.
 6. Removing the Play-triggered ad loader and Ads controls, forcing `noAds` on, defaulting new preferences to EmbedWave, deferring player requests until deliberate interaction, and isolating every player against popup/top-navigation attempts.
+7. Replacing app branding with Machview throughout UI copy, titles, metadata, PWA manifest, export names, client state, logos, icons, placeholders, and sharing image. A graphite/teal theme fixes the inherited font-variable loop and unifies surfaces and controls. Four original community links are removed; contact and username-alias domains are configurable.
 
 Catalog, authentication, and bookmark behavior remain as captured. Player preferences include the ad-removal policy and the new default source. The player URL builder includes the four documented additions. Local verification presses Play against synthetic iframe documents, intercepting real provider requests before external playback content loads.
 
@@ -72,7 +75,7 @@ TV public IDs are suffixed `-tv`; movie public IDs are plain TMDB ID strings. Im
 
 ## Supabase client contract
 
-`FD` and `qD` configure the browser client `Ae=VD(FD,qD)`. `GD` subscribes to authentication changes; `gr` reads authentication state. `U7` implements password-based sign-in/sign-up, password recovery email and password update. A username without `@` is lowercased and suffixed with `@flyflix.app`. Recovery requires an actual email address.
+`FD` and `qD` configure the browser client `Ae=VD(FD,qD)`. `GD` subscribes to authentication changes; `gr` reads authentication state. `U7` implements password-based sign-in/sign-up, password recovery email and password update. The captured source suffixed usernames with its original domain. Machview uses a configurable `usernameEmailDomain`, with the previous backend namespace preserved only in ignored local configuration when recovering that capture. Recovery requires an actual email address.
 
 The following are **fields expected by the shipped client**, not a recovered or verified database schema:
 
@@ -90,10 +93,12 @@ The client calls RPCs `increment_share_count({row_id})` and `increment_import_co
 
 | Storage key / event | Behavior |
 | --- | --- |
-| `flyflix-local-bookmarks` | Guest watchlist; loader/saver bindings `Ul` and `M1`; synthetic `storage` event notifies consumers |
-| `flyflix-watch-history` | Guest history, deduplicated by `publicId`, newest first, maximum 20 entries |
-| `flyflix-player-prefs` | Player preferences loaded/merged by `_j` |
-| `flyflix-prefs` | Preference-change event |
+| `machview-local-bookmarks` | Guest watchlist; loader/saver bindings `Ul` and `M1`; synthetic `storage` event notifies consumers |
+| `machview-watch-history` | Guest history, deduplicated by `publicId`, newest first, maximum 20 entries |
+| `machview-player-prefs` | Player preferences loaded/merged by `_j` |
+| `machview-prefs` | Preference-change event |
+
+`storage-migration.js` imports the original three data keys when the corresponding Machview key is absent. It preserves current Machview values. Export filenames use `machview-*`. The migration helper is the only served compatibility file that retains the old storage-prefix literal; it is not displayed as app identity.
 
 The original captured defaults were `playerLayout: "default"`, `noAds: false`, `defaultServer: "cinesrc"`, `autoNextEpisode: true`. The runnable copy defaults to `noAds: true` and `defaultServer: "embedwave"`. Preference reads and updates force `noAds: true` even if old storage requests otherwise; explicit saved source choices are preserved. Watchlist imports accept an array or an object containing `bookmarks`/`watchlist`; history import accepts an array or `history`. Signed-in imports use the corresponding Supabase tables. Guest updates remain in local storage.
 
@@ -135,7 +140,7 @@ The complete original bundle parsed successfully with Babel: **1,356 top-level s
 
 Whole-bundle REA analysis **`ev_99d667ced4cf59e1ad8fbd755b79baabe2d4e5e8a422d6dc67673bc7342a3745`** exhausted its 1024 MiB analyzer heap. It does not provide complete semantic coverage. Focused analysis **`ev_c0685fd7c3ca289d1b0b5cceb34335d055d6dfea750ce924188eb5cc6f2ef750`** parsed the extracted declarations (2,039 AST nodes, zero parse failures). Their unresolved shared bindings leave semantic relationships partial; the route recognizer returned no route candidates for the minified alias. The explicit route table was instead inventoried from syntax and inspected directly. `rea-summary.json` preserves these limitations. Complete raw REA bundles stay local and ignored by Git because they include original script/configuration captures.
 
-`npm run verify` checks all 19 asset hashes, readable/runnable AST equivalence after coordinate/comment normalization and associative logical-chain flattening, absence of the original service credential formats and ad-loader domain in the committed bundle, matching 27-provider registries, all eight new movie/TV URL cases, all 16 explicit SPA deep links, and missing-asset 404 handling. The browser scenarios cover:
+`npm run verify` checks 19 capture-derived and five generated asset hashes, readable/runnable AST equivalence after coordinate/comment normalization and associative logical-chain flattening, absence of the original branding/service credential formats/ad-loader domain in the application bundle, Machview metadata/install identity, matching 27-provider registries, all eight new movie/TV URL cases, all 16 explicit SPA deep links, and missing-asset 404 handling. The browser scenarios cover:
 
 1. Home catalog rendering and navigation with synthetic TMDB metadata.
 2. Movies navigation and rendering.
@@ -148,5 +153,8 @@ Whole-bundle REA analysis **`ev_99d667ced4cf59e1ad8fbd755b79baabe2d4e5e8a422d6dc
 9. TV-page switching across all four added providers while preserving season/episode.
 10. Legacy ad preferences, no external script requests when Play is pressed, and CSP rejection of an injected external script.
 11. Fullscreen deferred Play and attempted popup/top navigation from a sandboxed fixture player.
+12. Importing a saved watchlist from the previous storage namespace.
+13. Machview branding and removal of old community/contact links across auth, installation, legal, and settings pages.
+14. Mobile home rendering without horizontal overflow at 390px.
 
-All 11 scenarios passed with zero uncaught browser exceptions. `verification.json` records the most recent run and `local-home.png` shows the fixture page. The test server uses fixture service configuration even when recovered local values are present, and intercepts external providers before loading playback content. Actual Supabase authentication/persistence/community operations and actual video playback remain unverified. The original server source, original authored source maps/modules/types, original build pipeline, server-only service secrets, database implementation, and third-party player implementations remain outside the recovered artifact boundary.
+All 14 scenarios passed with zero uncaught browser exceptions. `verification.json` records the most recent run, `local-home.png` shows the desktop fixture, and `machview-mobile.png` shows the mobile fixture. A separate live desktop preview (`machview-desktop.png`, `brand-preview.json`) rendered catalog artwork after six successful TMDB responses while blocking provider playback and backend records. The test server uses fixture service configuration even when recovered local values are present, and intercepts external providers before loading playback content. Actual Supabase authentication/persistence/community operations and actual video playback remain unverified. The original server source, original authored source maps/modules/types, original build pipeline, server-only service secrets, database implementation, and third-party player implementations remain outside the recovered artifact boundary.

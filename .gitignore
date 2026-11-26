@@ -6,3 +6,5 @@ analysis/*capture*.json
 config.local.json
 dist/
 .DS_Store
+__pycache__/
+*.pyc

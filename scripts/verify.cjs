@@ -25,7 +25,8 @@ const nap=ms=>new Promise(r=>setTimeout(r,ms));
 async function run(){
   const manifest=JSON.parse(fs.readFileSync(path.join(root,'analysis/asset-manifest.json'),'utf8'));
   for(const f of manifest.files)assert.equal(sha(fs.readFileSync(path.join(root,'public',f.path))),f.repositorySha256,f.path);
-  report.checks.push({name:'Captured repository asset hashes',passed:true,files:manifest.files.length});
+  for(const f of manifest.generatedAssets||[])assert.equal(sha(fs.readFileSync(path.join(root,'public',f.path))),f.repositorySha256,f.path);
+  report.checks.push({name:'Captured and generated repository asset hashes',passed:true,capturedFiles:manifest.files.length,generatedFiles:manifest.generatedAssets?.length||0});
   const js=manifest.files.find(f=>f.path.endsWith('.js'));
   const code=fs.readFileSync(path.join(root,'public',js.path),'utf8');
   const pretty=fs.readFileSync(path.join(root,'recovered/index.pretty.js'),'utf8');
@@ -35,6 +36,12 @@ async function run(){
   report.checks.push({name:'Readable bundle AST matches runnable sanitized bundle',passed:true,normalizedAstSha256:a});
   const credentials=/eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{10,}|sb_publishable_[A-Za-z0-9_-]+|https:\/\/[A-Za-z0-9]+\.supabase\.co/;
   assert(!credentials.test(code));assert(!credentials.test(pretty));
+  assert(!/flyflix/i.test(code));
+  const html=fs.readFileSync(path.join(root,'public/index.html'),'utf8');
+  assert(!/flyflix|discord\.gg/i.test(html));
+  const webmanifest=JSON.parse(fs.readFileSync(path.join(root,'public/site.webmanifest'),'utf8'));
+  assert.equal(webmanifest.name,'Machview');assert.equal(webmanifest.short_name,'Machview');assert.equal(webmanifest.theme_color,'#080a0c');
+  report.checks.push({name:'Machview identity replaces source branding in application, metadata, and install manifest',passed:true});
   report.checks.push({name:'Original service credentials excluded from committed bundles',passed:true});
   const parsed=parse(code,{sourceType:'module'});
   const declarations=parsed.program.body.filter(n=>n.type==='VariableDeclaration').flatMap(n=>n.declarations);
@@ -55,7 +62,7 @@ async function run(){
   const expected={vidrock:['https://vidrock.net/movie/123','https://vidrock.net/tv/123/2/3'],vidora:['https://vidora.ac/movie/123','https://vidora.ac/tv/123/2/3'],embedwave:['https://embedwave.cc/embed/movie/123','https://embedwave.cc/embed/tv/123/2/3'],autoembed:['https://autoembed.me/movie/tmdb/123','https://autoembed.me/tv/tmdb/123-2-3']};
   for(const [id,urls] of Object.entries(expected)){assert.equal(playerUrl(id,'movie','123',2,3),urls[0]);assert.equal(playerUrl(id,'tv','123',2,3),urls[1])}
   report.checks.push({name:'Watch/settings registries contain the same 27 unique providers; four new movie and TV URL patterns match documentation',passed:true,addedProviders:Object.keys(expected),urlCases:8});
-  const child=spawn(process.execPath,[path.join(root,'scripts/serve.cjs')],{cwd:root,env:{...process.env,PORT:'4174',TMDB_READ_ACCESS_TOKEN:'verification-fixture-token',SUPABASE_URL:'http://127.0.0.1:4174/_unconfigured_supabase',SUPABASE_PUBLISHABLE_KEY:'verification-public-client'},stdio:'pipe',windowsHide:true});
+  const child=spawn(process.execPath,[path.join(root,'scripts/serve.cjs')],{cwd:root,env:{...process.env,PORT:'4174',SITE_URL:'http://127.0.0.1:4174',USERNAME_EMAIL_DOMAIN:'users.machview.invalid',TMDB_READ_ACCESS_TOKEN:'verification-fixture-token',SUPABASE_URL:'http://127.0.0.1:4174/_unconfigured_supabase',SUPABASE_PUBLISHABLE_KEY:'verification-public-client'},stdio:'pipe',windowsHide:true});
   let logs='';child.stdout.on('data',b=>logs+=b);child.stderr.on('data',b=>logs+=b);
   const base='http://127.0.0.1:4174';
   let browser;
@@ -72,7 +79,7 @@ async function run(){
     const blockedOrigins=new Set();
     let externalAdScriptRequests=0;
     const movie={id:299534,title:'Recovery Fixture',name:'Recovery Fixture',original_title:'Recovery Fixture',overview:'Synthetic catalog metadata for local verification.',release_date:'2026-01-01',first_air_date:'2026-01-01',poster_path:'/fixture.svg',backdrop_path:'/fixture.svg',vote_average:8.1,vote_count:25,media_type:'movie',runtime:120,adult:false,genres:[{id:28,name:'Action'}],production_countries:[],spoken_languages:[],seasons:[{id:1,season_number:1,episode_count:2,name:'Season 1'}],number_of_seasons:1,number_of_episodes:2,status:'Released'};
-    const fixtureSvg='<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720"><rect width="1280" height="720" fill="#181818"/><text x="640" y="360" text-anchor="middle" fill="#e50914" font-family="sans-serif" font-size="48">RECOVERY FIXTURE</text></svg>';
+    const fixtureSvg='<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720"><rect width="1280" height="720" fill="#17252c"/><circle cx="960" cy="250" r="160" fill="#658e91"/><path d="M0 610 180 340 350 610 650 270 900 610 1100 380 1280 630V720H0Z" fill="#0c171d"/><path d="M0 665 320 535 600 670 840 510 1280 680V720H0Z" fill="#080e12"/></svg>';
     await context.route('**/*',async route=>{
       const u=new URL(route.request().url());
       if(u.hostname==='ads.example.test'){externalAdScriptRequests++;return route.fulfill({status:200,contentType:'text/javascript',body:'globalThis.unwantedAdLoaded=true;'});}
@@ -99,6 +106,16 @@ async function run(){
     const parentScriptRequests=[];
     page.on('request',request=>{if(request.resourceType()==='script'&&request.frame()===page.mainFrame())parentScriptRequests.push(request.url());});
     await page.goto(base,{waitUntil:'networkidle'});
+    await page.evaluate(()=>{localStorage.setItem('flyflix-local-bookmarks',JSON.stringify([{id:'legacy-fixture',publicId:'legacy-fixture',title:'Saved before Machview',mediaType:'movie'}]));localStorage.removeItem('machview-local-bookmarks');});
+    await page.reload({waitUntil:'networkidle'});
+    const migrated=await page.evaluate(()=>JSON.parse(localStorage.getItem('machview-local-bookmarks')||'[]'));
+    assert(migrated.some(item=>item.id==='legacy-fixture'));
+    report.browser.scenarios.push({name:'Legacy saved watchlist migrates to Machview storage',passed:true});
+    assert((await page.title()).includes('Machview'));
+    await page.getByRole('img',{name:'Machview',exact:true}).waitFor();
+    assert(!/flyflix/i.test(await page.locator('body').innerText()));
+    assert.equal(await page.locator('a[href*="discord.gg"]').count(),0);
+    assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(8, 10, 12)');
     await page.getByRole('heading',{name:'Trending This Week'}).waitFor();
     await page.getByRole('link',{name:'Recovery Fixture Recovery Fixture',exact:true}).first().waitFor();
     report.browser.scenarios.push({name:'Home renders catalog fixture and navigation',passed:true});
@@ -123,14 +140,14 @@ async function run(){
     await page.reload({waitUntil:'networkidle'});
     assert.equal(await page.locator('select').inputValue(),'vidrock');
     report.browser.scenarios.push({name:'All four added providers appear in Settings; preferred provider persists',passed:true});
-    await page.evaluate(()=>localStorage.setItem('flyflix-local-bookmarks',JSON.stringify([{id:'299534',publicId:'299534',title:'Recovery Fixture',description:'Synthetic bookmark fixture',thumbnailUrl:'/placeholder-image.png',backdropUrl:'/placeholder-image.png',mediaType:'movie',releaseYear:2026}])));
+    await page.evaluate(()=>localStorage.setItem('machview-local-bookmarks',JSON.stringify([{id:'299534',publicId:'299534',title:'Recovery Fixture',description:'Synthetic bookmark fixture',thumbnailUrl:'/placeholder-image.png',backdropUrl:'/placeholder-image.png',mediaType:'movie',releaseYear:2026}])));
     await page.goto(base+'/bookmarks',{waitUntil:'networkidle'});
     await page.getByRole('link',{name:'Recovery Fixture Recovery Fixture',exact:true}).first().waitFor();
     report.browser.scenarios.push({name:'Guest bookmarks load from local storage',passed:true});
     await page.goto(base+'/search?q=Recovery',{waitUntil:'networkidle'});
     await page.getByText('Recovery Fixture',{exact:true}).first().waitFor();
     report.browser.scenarios.push({name:'Search consumes fixture response',passed:true});
-    await page.evaluate(()=>{const prefs=JSON.parse(localStorage.getItem('flyflix-player-prefs')||'{}');localStorage.setItem('flyflix-player-prefs',JSON.stringify({...prefs,playerLayout:'default',noAds:false}));});
+    await page.evaluate(()=>{const prefs=JSON.parse(localStorage.getItem('machview-player-prefs')||'{}');localStorage.setItem('machview-player-prefs',JSON.stringify({...prefs,playerLayout:'default',noAds:false}));});
     await page.goto(base+'/watch/299534',{waitUntil:'networkidle'});
     await page.getByRole('heading',{name:'Recovery Fixture',exact:true}).first().waitFor();
     assert((await page.locator('iframe').count())>0);
@@ -169,7 +186,7 @@ async function run(){
       await assertFramePolicy();
     }
     report.browser.scenarios.push({name:'TV watch page switches all four added providers and preserves season/episode',passed:true});
-    await page.evaluate(()=>{const prefs=JSON.parse(localStorage.getItem('flyflix-player-prefs')||'{}');localStorage.setItem('flyflix-player-prefs',JSON.stringify({...prefs,playerLayout:'fullscreen',noAds:false}));});
+    await page.evaluate(()=>{const prefs=JSON.parse(localStorage.getItem('machview-player-prefs')||'{}');localStorage.setItem('machview-player-prefs',JSON.stringify({...prefs,playerLayout:'fullscreen',noAds:false}));});
     await page.goto(base+'/watch/299534',{waitUntil:'networkidle'});
     await page.getByRole('button',{name:'Play',exact:true}).waitFor();
     assert.equal(await page.locator('iframe').first().getAttribute('src'),'about:blank');
@@ -187,6 +204,19 @@ async function run(){
     assert.equal(isolation.popupBlocked,true);assert.equal(isolation.topNavigationBlocked,true);
     assert(page.url().startsWith(base));
     report.browser.scenarios.push({name:'Fullscreen Play defers provider loading; player sandbox blocks popup and top navigation attempts',passed:true});
+    for(const route of ['/auth','/install','/terms','/privacy','/dmca','/settings']){
+      await page.goto(base+route,{waitUntil:'networkidle'});
+      assert((await page.title()).includes('Machview'),route+' title');
+      assert(!/flyflix/i.test(await page.locator('body').innerText()),route+' body');
+      assert.equal(await page.locator('a[href*="flyflix"],a[href*="discord.gg"]').count(),0);
+    }
+    report.browser.scenarios.push({name:'Auth, installation, legal, and settings pages contain Machview identity with no legacy community/contact links',passed:true});
+    await page.setViewportSize({width:390,height:844});
+    await page.goto(base,{waitUntil:'networkidle'});
+    await page.getByRole('img',{name:'Machview',exact:true}).waitFor();
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Mobile page overflows horizontally');
+    await page.screenshot({path:path.join(root,'analysis/machview-mobile.png')});
+    report.browser.scenarios.push({name:'Machview mobile home fits a 390px viewport',passed:true});
     assert.equal(errors.length,0,'Uncaught browser exceptions: '+errors.join('; '));
     report.browser.uncaughtErrors=errors;
     report.browser.blockedExternalOrigins=[...blockedOrigins].sort();

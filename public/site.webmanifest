@@ -1,11 +1,11 @@
 {
-  "name": "Flyflix",
-  "short_name": "Flyflix",
-  "description": "Watch Movies, TV Shows, Sports & Play Games",
+  "name": "Machview",
+  "short_name": "Machview",
+  "description": "Movies, shows, your next watch.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#141414",
-  "theme_color": "#e50914",
+  "background_color": "#080a0c",
+  "theme_color": "#080a0c",
   "icons": [
     {
       "src": "/icon-192.png",
@@ -25,5 +25,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "/"
 }

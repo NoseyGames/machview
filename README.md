@@ -1,6 +1,8 @@
-# Flyflix recovered frontend
+# Machview
 
-Browser-delivered frontend recovered from **https://flyflix.app/** on **November 26, 2026**. This repository contains the complete JavaScript and CSS files captured from that deployment, with the three embedded service configuration literals replaced by local runtime configuration and four added player integrations. It also contains readable copies, supporting images/icons, an application map, and verification results.
+A dark movie and TV discovery interface with saved watchlists, 27 player sources, and app-owned ads removed. The Machview identity includes a new wordmark, M icon, install icons, placeholders, share image, and graphite/teal theme. Browser titles, legal copy, installation instructions, exports, and client storage use the Machview name.
+
+This project is based on a browser-delivered deployment captured on **November 26, 2026**. Original source provenance and limitations are recorded in `analysis/REPORT.md`. Service configuration is local, and the captured source's community/contact links have been removed.
 
 This is a recovery of a deployed browser artifact. The original authored React/TypeScript project, build configuration, Git history, server code, database policies/migrations, and streaming-provider implementations were not exposed by the site. Adjacent `.js.map` and `.css.map` requests returned HTML rather than source maps.
 
@@ -18,6 +20,10 @@ npm start
 Open **http://127.0.0.1:4173**. The local server binds only to the loopback interface and supports SPA deep links. Without service configuration, guest storage and settings remain available; catalog requests require a TMDB API read access token, and account/community features require a compatible Supabase project.
 
 Configuration can also be supplied through `TMDB_READ_ACCESS_TOKEN`, `SUPABASE_URL`, and `SUPABASE_PUBLISHABLE_KEY`. Only browser-facing public configuration belongs here. `config.local.json`, `.env`, and generated `dist/` are ignored by Git. A build writes these public values into `dist/config.js`, which the browser loads before the application bundle.
+
+Set `SITE_URL` (or `siteUrl` in local configuration) to your own deployed origin for canonical/share metadata. The local default is the active loopback server. Optional `CONTACT_EMAIL` supplies your own contact address; none is invented. `USERNAME_EMAIL_DOMAIN` controls username-based auth aliases; capture recovery preserves the original backend namespace privately for existing username compatibility, while a fresh configuration defaults to `users.machview.invalid`.
+
+Existing guest watchlists, history, and preferences are imported into `machview-*` storage keys on first load. Existing Machview values take precedence. The source namespace is retained only in the migration helper and provenance records.
 
 With the original ignored capture present, `npm run config:recover` recovers its TMDB bearer token, Supabase publishable key/project URL, and Cloudflare analytics identifier. The three application fields populate ignored `config.local.json` without overwriting existing caller values. All four fields are saved in ignored `.capture/service-values.json`; the Cloudflare identifier is inventoried without enabling the source site's analytics. The committed `analysis/service-inventory.json` contains field names and SHA-256 fingerprints only. The captured TMDB token returned HTTP 200 for a read-only `/3/configuration` request on November 26, 2026. Supabase records were not queried or written.
 
@@ -70,6 +76,9 @@ For browser verification on another OS or browser installation, set `BROWSER_PAT
 | `analysis/provider-documentation.json` | Provider documentation inspection status and endpoint templates |
 | `analysis/verification.json` | Static integrity checks, eight new URL cases, and local browser scenarios covering provider switching and ad removal |
 | `analysis/local-home.png` | Screenshot of the local frontend using clearly labeled synthetic metadata |
+| `analysis/machview-desktop.png` | Machview desktop preview with live TMDB artwork |
+| `analysis/machview-mobile.png` | Machview mobile layout with synthetic catalog data |
+| `brand/` | Brand direction, theme, migration helper, and newly authored assets |
 | `scripts/` | Capture, recovery, build, local server, verification, and private-repository helper |
 
 The full recovery process can be repeated with `npm run capture` followed by `npm run recover`. Captures are kept in the ignored `.capture/` directory because they preserve original service configuration. `npm run recover` needs that capture and is not required to run the already recovered frontend from a fresh clone. A later capture can represent a different deployment.
@@ -77,12 +86,13 @@ The full recovery process can be repeated with `npm run capture` followed by `np
 ## What was verified
 
 - The original public home page rendered and made 25 successful HTTP requests in one recorded browser session, including six TMDB requests.
-- All 19 committed capture-derived assets match their recorded repository hashes.
+- All 19 committed capture-derived assets and five added public assets match their recorded repository hashes.
 - The original and sanitized bundle parse successfully. The readable bundle matches the runnable sanitized bundle after AST normalization that ignores source coordinates/comments and flattens associative logical-expression grouping.
 - The local server served all 16 explicit route deep links and returned 404 for a missing static asset.
 - The watch/settings registries contain the same 27 unique provider IDs, and all eight added movie/TV URL cases match the documented patterns.
-- All 11 browser scenarios passed with zero uncaught exceptions. Checks cover home rendering, Movies navigation, persisted settings/provider preference, guest bookmarks, search, movie/TV source switching, both Play layouts, legacy ad preferences, blocked external script injection, and blocked player popup/top-navigation attempts. Provider documents and catalog data are fixtures during these checks.
+- All 14 browser scenarios passed with zero uncaught exceptions. Checks cover Machview branding across auth/install/legal/settings pages, legacy storage import, a 390px mobile viewport, home rendering, Movies navigation, persisted settings/provider preference, guest bookmarks, search, movie/TV source switching, both Play layouts, and the ad-removal controls. Provider documents and catalog data are fixtures during these checks.
+- A separate desktop preview rendered live catalog artwork with six successful TMDB responses; provider playback and backend records were blocked.
 
 Live account registration/login, password reset, Supabase persistence/community features, and actual video playback were not exercised. Original service values are saved locally in ignored files; the Git repository contains no literal original service keys. The full REA semantic analysis hit its 1024 MiB worker limit; a focused analysis of extracted declarations completed, and complete-bundle syntax/provenance checks were performed separately. These limits are recorded in `analysis/rea-summary.json`.
 
-Captured application content retains its original attribution. This repository does not assign a new blanket license to the recovered Flyflix application or its assets. Embedded dependency notices are preserved.
+Captured application content retains its original attribution. This repository does not assign a new blanket license to the captured application or its content. Embedded dependency notices and source provenance are preserved. Brand design notes and unslop design-review attribution are in `brand/BRAND.md`.

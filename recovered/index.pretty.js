@@ -25778,8 +25778,8 @@ HD() &&
   console.warn(
     "⚠️  Node.js 18 and below are deprecated and will no longer be supported in future versions of @supabase/supabase-js. Please upgrade to Node.js 20 or later. For more information, visit: https://github.com/orgs/supabase/discussions/37217",
   );
-const FD = globalThis.FLYFLIX_CONFIG.supabaseUrl,
-  qD = globalThis.FLYFLIX_CONFIG.supabasePublishableKey,
+const FD = globalThis.MACHVIEW_CONFIG.supabaseUrl,
+  qD = globalThis.MACHVIEW_CONFIG.supabasePublishableKey,
   Ae = VD(FD, qD),
   m2 = E.createContext({ user: null, loading: !0, signOut: async () => {} }),
   GD = ({ children: t }) => {
@@ -25812,7 +25812,7 @@ const FD = globalThis.FLYFLIX_CONFIG.supabaseUrl,
     exportBookmarks: async () => 0,
     importBookmarks: async () => 0,
   }),
-  g2 = "flyflix-local-bookmarks";
+  g2 = "machview-local-bookmarks";
 function Ul() {
   if (typeof window > "u") return [];
   try {
@@ -25910,7 +25910,7 @@ const KD = ({ children: t }) => {
           x = new Date().toISOString().split("T")[0];
         return (
           b.setAttribute("href", y),
-          b.setAttribute("download", `flyflix-watchlist-${x}.json`),
+          b.setAttribute("download", `machview-watchlist-${x}.json`),
           document.body.appendChild(b),
           b.click(),
           b.remove(),
@@ -29501,7 +29501,7 @@ function FL() {
       "px-8 py-4 text-white/20 text-xs text-center border-t border-white/5 flex items-center justify-center gap-4 flex-wrap",
     children: [
       m.jsxs("p", {
-        children: ["© ", new Date().getFullYear(), " Flyflix. All rights reserved."],
+        children: ["© ", new Date().getFullYear(), " Machview. All rights reserved."],
       }),
       m.jsx("span", { className: "text-white/10", children: "·" }),
       m.jsx(ot, {
@@ -30200,7 +30200,7 @@ function vP() {
     m.jsxs("div", {
       ref: h,
       className:
-        "absolute bottom-full mb-4 left-0 w-full bg-[#141414] border border-white/10 rounded-3xl p-6 shadow-2xl origin-bottom animate-in slide-in-from-bottom-4 fade-in duration-200",
+        "absolute bottom-full mb-4 left-0 w-full bg-[#080a0c] border border-white/10 rounded-3xl p-6 shadow-2xl origin-bottom animate-in slide-in-from-bottom-4 fade-in duration-200",
       children: [
         m.jsx("div", { className: "text-center font-bold text-white mb-6", children: "Browse" }),
         m.jsxs("div", {
@@ -30315,25 +30315,7 @@ function vP() {
                         }),
                       ],
                     }),
-                    m.jsxs("a", {
-                      href: "https://discord.gg/sssvheMsVT",
-                      target: "_blank",
-                      rel: "noopener noreferrer",
-                      onClick: () => r(!1),
-                      className:
-                        "flex flex-col items-center gap-2 p-2 rounded-xl hover:bg-white/5 transition-colors",
-                      children: [
-                        m.jsx("div", {
-                          className:
-                            "w-14 h-14 rounded-2xl border border-[#5865F2]/20 flex items-center justify-center text-[#5865F2] bg-transparent",
-                          children: m.jsx(yP, { size: 24 }),
-                        }),
-                        m.jsx("span", {
-                          className: "text-[11px] font-semibold text-white",
-                          children: "Discord",
-                        }),
-                      ],
-                    }),
+                    null,
                     m.jsxs(ot, {
                       to: "/settings",
                       onClick: () => r(!1),
@@ -30408,7 +30390,7 @@ function vP() {
         a &&
           m.jsx("div", {
             className:
-              "absolute bottom-full mb-4 left-0 w-full bg-[#141414] border border-white/10 rounded-2xl p-4 shadow-2xl origin-bottom animate-in slide-in-from-bottom-2 fade-in duration-200",
+              "absolute bottom-full mb-4 left-0 w-full bg-[#080a0c] border border-white/10 rounded-2xl p-4 shadow-2xl origin-bottom animate-in slide-in-from-bottom-2 fade-in duration-200",
             children: m.jsx("form", {
               onSubmit: (w) => {
                 (w.preventDefault(),
@@ -37694,7 +37676,7 @@ function JB({ isOpen: t, onClose: e, userEmail: n }) {
               animate: { opacity: 1, scale: 1, y: 0 },
               exit: { opacity: 0, scale: 0.95, y: 20 },
               className:
-                "relative w-full max-w-md bg-[#181818] border border-white/10 rounded-sm shadow-2xl overflow-hidden",
+                "relative w-full max-w-md bg-[#11151a] border border-white/10 rounded-sm shadow-2xl overflow-hidden",
               children: [
                 m.jsxs("div", {
                   className:
@@ -37831,7 +37813,7 @@ function JB({ isOpen: t, onClose: e, userEmail: n }) {
     })
   );
 }
-const Eh = "flyflix-watch-history",
+const Eh = "machview-watch-history",
   Yd = 20;
 function ql() {
   if (typeof window > "u") return [];
@@ -37939,7 +37921,7 @@ function Jh() {
         b = new Date().toISOString().split("T")[0];
       return (
         y.setAttribute("href", g),
-        y.setAttribute("download", `flyflix-watch-history-${b}.json`),
+        y.setAttribute("download", `machview-watch-history-${b}.json`),
         document.body.appendChild(y),
         y.click(),
         y.remove(),
@@ -38191,7 +38173,7 @@ function _h({
               a &&
                 m.jsx("div", {
                   className:
-                    "absolute right-0 mt-2 z-50 bg-[#181818] border border-white/15 rounded-xl shadow-2xl overflow-hidden backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-150 mr-0",
+                    "absolute right-0 mt-2 z-50 bg-[#11151a] border border-white/15 rounded-xl shadow-2xl overflow-hidden backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-150 mr-0",
                   children: T(),
                 }),
             ],
@@ -38263,7 +38245,7 @@ function xn() {
       }, 50));
   };
   return m.jsx("header", {
-    className: `relative md:sticky w-full top-0 z-50 transition-colors duration-300 ${r ? "md:bg-[#141414]" : "bg-gradient-to-b from-black/80 to-transparent"}`,
+    className: `relative md:sticky w-full top-0 z-50 transition-colors duration-300 ${r ? "md:bg-[#080a0c]" : "bg-gradient-to-b from-black/80 to-transparent"}`,
     children: m.jsxs("div", {
       className: "px-4 sm:px-8 md:px-14 h-16 flex items-center justify-between gap-6",
       children: [
@@ -38275,7 +38257,7 @@ function xn() {
               className: "shrink-0",
               children: m.jsx("img", {
                 src: "/nav-logo.png",
-                alt: "Flyflix",
+                alt: "Machview",
                 className: "h-8 w-auto object-contain",
               }),
             }),
@@ -38361,14 +38343,7 @@ function xn() {
                     children: m.jsx(vc, { size: 24 }),
                   }),
             }),
-            m.jsx("a", {
-              href: "https://discord.gg/sssvheMsVT",
-              target: "_blank",
-              rel: "noopener noreferrer",
-              className: `text-white/90 hover:text-white transition-colors p-1 ${l ? "max-md:hidden" : ""}`,
-              "aria-label": "Join our Discord",
-              children: m.jsx(tg, { size: 22 }),
-            }),
+            null,
             m.jsx("div", {
               className: l ? "max-md:hidden" : "",
               children: y
@@ -38393,7 +38368,7 @@ function xn() {
                       S &&
                         m.jsxs("div", {
                           className:
-                            "absolute right-0 mt-3 w-56 py-2 max-h-[calc(100vh-80px)] overflow-y-auto overflow-x-hidden overscroll-contain bg-[#141414] border border-white/10 rounded-sm shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200",
+                            "absolute right-0 mt-3 w-56 py-2 max-h-[calc(100vh-80px)] overflow-y-auto overflow-x-hidden overscroll-contain bg-[#080a0c] border border-white/10 rounded-sm shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200",
                           children: [
                             m.jsxs("div", {
                               className: "px-4 py-2 border-b border-white/10 mb-2",
@@ -38422,15 +38397,7 @@ function xn() {
                                 "flex items-center gap-3 px-4 py-2 text-sm text-white/90 hover:text-white hover:bg-white/5 transition-colors",
                               children: [m.jsx(gT, { size: 16 }), "History"],
                             }),
-                            m.jsxs("a", {
-                              href: "https://discord.gg/sssvheMsVT",
-                              target: "_blank",
-                              rel: "noopener noreferrer",
-                              onClick: () => k(!1),
-                              className:
-                                "flex items-center gap-3 px-4 py-2 text-sm text-[#5865F2] hover:text-[#7289da] hover:bg-white/5 transition-colors",
-                              children: [m.jsx(tg, { size: 16 }), "Join our Discord"],
-                            }),
+                            null,
                             m.jsxs(ot, {
                               to: "/install",
                               onClick: () => k(!1),
@@ -38454,7 +38421,7 @@ function xn() {
                                     m.jsx("line", { x1: "12", y1: "15", x2: "12", y2: "3" }),
                                   ],
                                 }),
-                                "Install Flyflix",
+                                "Install Machview",
                               ],
                             }),
                             m.jsxs("button", {
@@ -38536,7 +38503,7 @@ function xn() {
                       S &&
                         m.jsxs("div", {
                           className:
-                            "absolute right-0 mt-3 w-56 py-2 max-h-[calc(100vh-80px)] overflow-y-auto overflow-x-hidden overscroll-contain bg-[#141414] border border-white/10 rounded-sm shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200",
+                            "absolute right-0 mt-3 w-56 py-2 max-h-[calc(100vh-80px)] overflow-y-auto overflow-x-hidden overscroll-contain bg-[#080a0c] border border-white/10 rounded-sm shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200",
                           children: [
                             m.jsxs("div", {
                               className: "px-4 py-2 border-b border-white/10 mb-2",
@@ -38559,15 +38526,7 @@ function xn() {
                                 "w-full text-left flex items-center gap-3 px-4 py-2 text-sm text-white/90 hover:text-white hover:bg-white/5 transition-colors",
                               children: [m.jsx(cS, { size: 16 }), "Sign In"],
                             }),
-                            m.jsxs("a", {
-                              href: "https://discord.gg/sssvheMsVT",
-                              target: "_blank",
-                              rel: "noopener noreferrer",
-                              onClick: () => k(!1),
-                              className:
-                                "flex items-center gap-3 px-4 py-2 text-sm text-[#5865F2] hover:text-[#7289da] hover:bg-white/5 transition-colors",
-                              children: [m.jsx(tg, { size: 16 }), "Join our Discord"],
-                            }),
+                            null,
                             m.jsxs(ot, {
                               to: "/install",
                               onClick: () => k(!1),
@@ -38591,7 +38550,7 @@ function xn() {
                                     m.jsx("line", { x1: "12", y1: "15", x2: "12", y2: "3" }),
                                   ],
                                 }),
-                                "Install Flyflix",
+                                "Install Machview",
                               ],
                             }),
                             m.jsxs("button", {
@@ -38658,16 +38617,16 @@ function xn() {
 function $t({
   title: t,
   description: e,
-  image: n = "https://flyflix.app/og-image.png",
+  image: n = new URL("/og-image.png", window.location.origin).href,
   url: r = window.location.href,
   type: a = "website",
   noindex: l = !1,
 }) {
-  const c = "Flyflix",
-    d = t ? `${t} - ${c}` : `${c} - Watch Movies, TV Shows, Sports & Play Games`,
+  const c = "Machview",
+    d = t ? `${t} - ${c}` : `${c} - Movies, shows, your next watch`,
     h =
       e ||
-      "Flyflix is your all-in-one entertainment hub. Stream movies and TV shows, watch live sports, and play browser games, all in one place.";
+      "Find your next watch. Browse movies and shows, build your list, and settle in with Machview.";
   return (
     E.useEffect(() => {
       document.title = d;
@@ -38725,7 +38684,7 @@ const t$ = [
   PE = "https://image.tmdb.org/t/p/w500",
   Tv = "https://image.tmdb.org/t/p/w1280",
   s$ = "https://image.tmdb.org/t/p/w185",
-  r$ = globalThis.FLYFLIX_CONFIG.tmdbReadAccessToken,
+  r$ = globalThis.MACHVIEW_CONFIG.tmdbReadAccessToken,
   i$ = () => ({ Authorization: `Bearer ${r$}`, "Content-Type": "application/json" });
 async function rs(t) {
   const e = await fetch(`${n$}${t}`, { headers: i$() });
@@ -40415,7 +40374,7 @@ function Po({ movie: t }) {
         children: [
           m.jsxs(ot, {
             to: `/watch/${t.publicId}`,
-            className: "block relative rounded-sm overflow-hidden bg-[#181818] cursor-pointer",
+            className: "block relative rounded-sm overflow-hidden bg-[#11151a] cursor-pointer",
             children: [
               m.jsx("img", {
                 src: (t == null ? void 0 : t.thumbnailUrl) || "/placeholder-image.png",
@@ -40799,7 +40758,7 @@ function u7() {
       m.jsx(xn, {}),
       m.jsxs("div", {
         className:
-          "relative w-full -mt-16 overflow-hidden aspect-[4/5] sm:aspect-[3/2] md:h-svh md:aspect-auto bg-[#141414]",
+          "relative w-full -mt-16 overflow-hidden aspect-[4/5] sm:aspect-[3/2] md:h-svh md:aspect-auto bg-[#080a0c]",
         children: [
           (r == null ? void 0 : r.backdropUrl) &&
             m.jsxs("picture", {
@@ -40823,7 +40782,7 @@ function u7() {
           }),
           m.jsx("div", {
             className:
-              "absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[#141414] to-transparent pointer-events-none",
+              "absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[#080a0c] to-transparent pointer-events-none",
           }),
           m.jsxs("div", {
             className:
@@ -40868,7 +40827,7 @@ function u7() {
       }),
       m.jsxs("div", {
         className:
-          "overflow-x-clip -mt-16 pt-4 px-4 md:px-14 relative z-20 flex flex-col gap-10 bg-[#141414]",
+          "overflow-x-clip -mt-16 pt-4 px-4 md:px-14 relative z-20 flex flex-col gap-10 bg-[#080a0c]",
         children: [
           m.jsx(X$, {}),
           m.jsx($l, { title: "Trending This Week", type: "trending", priority: !0 }),
@@ -40973,10 +40932,10 @@ function f7({ children: t, className: e = "" }) {
         className: "relative flex-1 overflow-hidden",
         children: [
           m.jsx("div", {
-            className: `absolute left-0 top-0 bottom-0 w-6 bg-gradient-to-r from-[#141414] to-transparent pointer-events-none z-10 transition-opacity ${r ? "opacity-100" : "opacity-0"}`,
+            className: `absolute left-0 top-0 bottom-0 w-6 bg-gradient-to-r from-[#080a0c] to-transparent pointer-events-none z-10 transition-opacity ${r ? "opacity-100" : "opacity-0"}`,
           }),
           m.jsx("div", {
-            className: `absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-[#141414] to-transparent pointer-events-none z-10 transition-opacity ${l ? "opacity-100" : "opacity-0"}`,
+            className: `absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-[#080a0c] to-transparent pointer-events-none z-10 transition-opacity ${l ? "opacity-100" : "opacity-0"}`,
           }),
           m.jsx("div", {
             ref: n,
@@ -41141,11 +41100,11 @@ function Sj({ mediaType: t, title: e }) {
       z !== h && (f(z), z === null ? r.delete("genre") : r.set("genre", z.toString()), a(r));
     };
   return m.jsxs("div", {
-    className: "min-h-screen bg-[#141414] text-white",
+    className: "min-h-screen bg-[#080a0c] text-white",
     children: [
       m.jsx($t, {
         title: h ? `${(N = l.find((z) => z.id === h)) == null ? void 0 : N.label} ${e}` : e,
-        description: `Browse the best ${h ? (($ = l.find((z) => z.id === h)) == null ? void 0 : $.label) : ""} ${e.toLowerCase()} on Flyflix. Stream for free.`,
+        description: `Browse the best ${h ? (($ = l.find((z) => z.id === h)) == null ? void 0 : $.label) : ""} ${e.toLowerCase()} on Machview. Stream for free.`,
       }),
       m.jsx(xn, {}),
       m.jsxs("div", {
@@ -41362,7 +41321,7 @@ function v7() {
 }
 function b7() {
   return m.jsxs("div", {
-    className: "min-h-screen bg-[#141414] text-white",
+    className: "min-h-screen bg-[#080a0c] text-white",
     children: [
       m.jsx($t, { title: "Search" }),
       m.jsx(xn, {}),
@@ -41376,7 +41335,7 @@ function b7() {
     ],
   });
 }
-const Ej = "flyflix-player-prefs",
+const Ej = "machview-player-prefs",
   qE = { playerLayout: "default", noAds: !0, defaultServer: "embedwave", autoNextEpisode: !0 };
 function GE() {
   try {
@@ -41390,15 +41349,15 @@ function _j() {
   E.useEffect(() => {
     const r = () => e(GE());
     return (
-      window.addEventListener("flyflix-prefs", r),
-      () => window.removeEventListener("flyflix-prefs", r)
+      window.addEventListener("machview-prefs", r),
+      () => window.removeEventListener("machview-prefs", r)
     );
   }, []);
   function n(r) {
     const a = { ...t, ...r, noAds: !0 };
     (localStorage.setItem(Ej, JSON.stringify(a)),
       e(a),
-      window.dispatchEvent(new Event("flyflix-prefs")));
+      window.dispatchEvent(new Event("machview-prefs")));
   }
   return { prefs: t, update: n };
 }
@@ -41407,7 +41366,7 @@ function Tj() {
     e = en();
   return m.jsxs("div", {
     className:
-      "min-h-screen bg-[#141414] text-white flex flex-col items-center justify-center px-4 text-center",
+      "min-h-screen bg-[#080a0c] text-white flex flex-col items-center justify-center px-4 text-center",
     children: [
       m.jsx($t, { title: "Page Not Found", noindex: !0 }),
       m.jsx("p", {
@@ -41501,8 +41460,8 @@ function w7(t, e, n, r = 1, a = 1, l = 0) {
         : `https://vidfast.vc/tv/${n}/${c}/${d}`;
     case "cinesrc":
       return e === "movie"
-        ? `https://cinesrc.st/embed/movie/${n}?color=%23e50914`
-        : `https://cinesrc.st/embed/tv/${n}?s=${c}&e=${d}&color=%23e50914`;
+        ? `https://cinesrc.st/embed/movie/${n}?color=%239ce5d2`
+        : `https://cinesrc.st/embed/tv/${n}?s=${c}&e=${d}&color=%239ce5d2`;
     case "vidrift":
       return e === "movie"
         ? `https://embed.vidrift.net/embed/movie/${n}`
@@ -41528,13 +41487,13 @@ function w7(t, e, n, r = 1, a = 1, l = 0) {
     case "videasy":
       return e === "movie"
         ? `https://player.videasy.net/movie/${n}`
-        : `https://player.videasy.net/tv/${n}/${c}/${d}?nextEpisode=true&autoplayNextEpisode=true&episodeSelector=true&overlay=true&color=E50914`;
+        : `https://player.videasy.net/tv/${n}/${c}/${d}?nextEpisode=true&autoplayNextEpisode=true&episodeSelector=true&overlay=true&color=9ce5d2`;
     case "vidcore":
-      return `${e === "movie" ? `https://vidcore.net/movie/${n}` : `https://vidcore.net/tv/${n}/${c}/${d}`}?theme=%23E50914`;
+      return `${e === "movie" ? `https://vidcore.net/movie/${n}` : `https://vidcore.net/tv/${n}/${c}/${d}`}?theme=%239ce5d2`;
     case "cinemaos":
       return e === "movie"
-        ? `https://cinemaos.tech/player/${n}?theme=E50914`
-        : `https://cinemaos.tech/player/${n}/${c}/${d}?theme=E50914`;
+        ? `https://cinemaos.tech/player/${n}?theme=9ce5d2`
+        : `https://cinemaos.tech/player/${n}/${c}/${d}?theme=9ce5d2`;
     case "vidnest":
       return e === "movie"
         ? `https://vidnest.fun/movie/${n}`
@@ -41553,8 +41512,8 @@ function w7(t, e, n, r = 1, a = 1, l = 0) {
         : `https://www.vidking.net/embed/tv/${n}/${c}/${d}`;
     case "vidsrcsu":
       return e === "movie"
-        ? `https://vidsrc.su/movie/${n}?autoplay=true&colour=E50914&backbutton=https://vidsrc.su/&logo=https://vidsrc.su/logo.png`
-        : `https://vidsrc.su/tv/${n}/${c}/${d}?autoplay=true&colour=E50914&backbutton=https://vidsrc.su/&logo=https://vidsrc.su/logo.png`;
+        ? `https://vidsrc.su/movie/${n}?autoplay=true&colour=9ce5d2&backbutton=https://vidsrc.su/&logo=https://vidsrc.su/logo.png`
+        : `https://vidsrc.su/tv/${n}/${c}/${d}?autoplay=true&colour=9ce5d2&backbutton=https://vidsrc.su/&logo=https://vidsrc.su/logo.png`;
     case "vaplayer":
       return e === "movie"
         ? `https://vaplayer.ru/embed/movie/${n}?skin=netflix&color=ff0000`
@@ -41792,11 +41751,11 @@ function E7({ movieId: t }) {
     ? m.jsx(Tj, {})
     : C || !Q
       ? m.jsx("div", {
-          className: "min-h-screen bg-[#141414] flex items-center justify-center",
+          className: "min-h-screen bg-[#080a0c] flex items-center justify-center",
           children: m.jsx("span", { className: "loader" }),
         })
       : m.jsxs("div", {
-          className: "min-h-screen bg-[#141414] text-white",
+          className: "min-h-screen bg-[#080a0c] text-white",
           children: [
             m.jsx($t, {
               title: T != null && T.title ? `Watch ${T.title}` : "Watch",
@@ -42436,13 +42395,13 @@ function _7() {
 }
 function T7() {
   return m.jsxs("div", {
-    className: "min-h-screen bg-[#141414] text-white px-6 md:px-14 py-16 max-w-3xl mx-auto",
+    className: "min-h-screen bg-[#080a0c] text-white px-6 md:px-14 py-16 max-w-3xl mx-auto",
     children: [
-      m.jsx($t, { title: "DMCA Policy", description: "Flyflix DMCA and Copyright Policy." }),
+      m.jsx($t, { title: "DMCA Policy", description: "Machview DMCA and Copyright Policy." }),
       m.jsx(ot, {
         to: "/",
         className: "text-white/40 text-sm hover:text-white transition-colors mb-8 inline-block",
-        children: "← Back to Flyflix",
+        children: "← Back to Machview",
       }),
       m.jsx("h1", { className: "text-3xl font-bold mb-2", children: "DMCA Policy" }),
       m.jsxs("p", {
@@ -42460,7 +42419,7 @@ function T7() {
               }),
               m.jsx("p", {
                 children:
-                  "Flyflix does not host, store, or distribute any media content. All movies, TV shows, and streams displayed on this platform are sourced from third-party providers and publicly available APIs including The Movie Database (TMDB), Streamed, and various embed providers. Flyflix acts solely as an aggregator and interface layer.",
+                  "Machview does not host, store, or distribute any media content. All movies, TV shows, and streams displayed on this platform are sourced from third-party providers and publicly available APIs including The Movie Database (TMDB), Streamed, and various embed providers. Machview acts solely as an aggregator and interface layer.",
               }),
             ],
           }),
@@ -42472,7 +42431,7 @@ function T7() {
               }),
               m.jsx("p", {
                 children:
-                  "If you believe that content accessible through Flyflix infringes your copyright, please direct your DMCA takedown notice to the original content host or embed provider. Flyflix has no control over third-party content and cannot remove content that is not hosted on our servers.",
+                  "If you believe that content accessible through Machview infringes your copyright, please direct your DMCA takedown notice to the original content host or embed provider. Machview has no control over third-party content and cannot remove content that is not hosted on our servers.",
               }),
             ],
           }),
@@ -42493,7 +42452,7 @@ function T7() {
                     className: "text-white hover:underline",
                     children: "The Movie Database (TMDB)",
                   }),
-                  ". Flyflix is not endorsed or certified by TMDB. Stream embeds are sourced from independent third-party providers. We do not have affiliation with or control over these providers.",
+                  ". Machview is not endorsed or certified by TMDB. Stream embeds are sourced from independent third-party providers. We do not have affiliation with or control over these providers.",
                 ],
               }),
             ],
@@ -42508,11 +42467,13 @@ function T7() {
                 children: [
                   "For any copyright-related concerns or to report content, please contact us at",
                   " ",
-                  m.jsx("a", {
-                    href: "mailto:dmca@flyflix.app",
-                    className: "text-white hover:underline",
-                    children: "dmca@flyflix.app",
-                  }),
+                  globalThis.MACHVIEW_CONFIG.contactEmail
+                    ? m.jsx("a", {
+                        href: "mailto:" + globalThis.MACHVIEW_CONFIG.contactEmail,
+                        className: "text-white hover:underline",
+                        children: globalThis.MACHVIEW_CONFIG.contactEmail,
+                      })
+                    : m.jsx("span", { children: "the site administrator" }),
                   ". We will review all legitimate requests and respond in a timely manner.",
                 ],
               }),
@@ -42526,7 +42487,7 @@ function T7() {
               }),
               m.jsx("p", {
                 children:
-                  "Flyflix is intended for personal, non-commercial use. We do not profit from the distribution of copyrighted content. All trademarks, service marks, and trade names are the property of their respective owners.",
+                  "Machview is intended for personal, non-commercial use. We do not profit from the distribution of copyrighted content. All trademarks, service marks, and trade names are the property of their respective owners.",
               }),
             ],
           }),
@@ -42537,9 +42498,9 @@ function T7() {
 }
 function k7() {
   return m.jsxs("div", {
-    className: "min-h-screen bg-[#141414] text-white",
+    className: "min-h-screen bg-[#080a0c] text-white",
     children: [
-      m.jsx($t, { title: "Terms of Service", description: "Terms of Service for Flyflix" }),
+      m.jsx($t, { title: "Terms of Service", description: "Terms of Service for Machview" }),
       m.jsx(xn, {}),
       m.jsxs("div", {
         className: "px-4 md:px-14 py-8 max-w-4xl mx-auto",
@@ -42555,7 +42516,7 @@ function k7() {
           m.jsxs("div", {
             className: "space-y-6 text-white/80 leading-relaxed",
             children: [
-              m.jsx("p", { children: "By using Flyflix you agree to the following terms." }),
+              m.jsx("p", { children: "By using Machview you agree to the following terms." }),
               m.jsxs("section", {
                 children: [
                   m.jsx("h2", {
@@ -42564,7 +42525,7 @@ function k7() {
                   }),
                   m.jsx("p", {
                     children:
-                      "Flyflix is an index and discovery interface that aggregates publicly accessible third-party streaming embeds. Flyflix does not host, upload, store, or distribute any video content. All video playback is served directly by external providers. Flyflix has no control over the content, availability, or legality of any video provided by those third parties.",
+                      "Machview is an index and discovery interface that aggregates publicly accessible third-party streaming embeds. Machview does not host, upload, store, or distribute any video content. All video playback is served directly by external providers. Machview has no control over the content, availability, or legality of any video provided by those third parties.",
                   }),
                 ],
               }),
@@ -42576,7 +42537,7 @@ function k7() {
                   }),
                   m.jsx("p", {
                     children:
-                      "You are responsible for ensuring your use of Flyflix complies with the laws of your country or region.",
+                      "You are responsible for ensuring your use of Machview complies with the laws of your country or region.",
                   }),
                 ],
               }),
@@ -42588,7 +42549,7 @@ function k7() {
                   }),
                   m.jsx("p", {
                     children:
-                      'Flyflix is provided "as is" without warranties of any kind. Servers may go offline, content may be removed, and availability may vary.',
+                      'Machview is provided "as is" without warranties of any kind. Servers may go offline, content may be removed, and availability may vary.',
                   }),
                 ],
               }),
@@ -42600,7 +42561,7 @@ function k7() {
                   }),
                   m.jsx("p", {
                     children:
-                      "Metadata is provided by TMDB under their terms of use. Flyflix is not affiliated with TMDB or any video provider.",
+                      "Metadata is provided by TMDB under their terms of use. Machview is not affiliated with TMDB or any video provider.",
                   }),
                 ],
               }),
@@ -42637,9 +42598,9 @@ function k7() {
 }
 function j7() {
   return m.jsxs("div", {
-    className: "min-h-screen bg-[#141414] text-white",
+    className: "min-h-screen bg-[#080a0c] text-white",
     children: [
-      m.jsx($t, { title: "Privacy Policy", description: "Privacy Policy for Flyflix" }),
+      m.jsx($t, { title: "Privacy Policy", description: "Privacy Policy for Machview" }),
       m.jsx(xn, {}),
       m.jsxs("div", {
         className: "px-4 md:px-14 py-8 max-w-4xl mx-auto",
@@ -42730,7 +42691,7 @@ function j7() {
                             className: "text-white",
                             children: "Video embed providers",
                           }),
-                          " — Flyflix has no control over their data practices",
+                          " — Machview has no control over their data practices",
                         ],
                       }),
                     ],
@@ -42767,23 +42728,23 @@ const sg = {
 function A7(t, e) {
   return t === "ios" && e === "safari"
     ? {
-        title: "Install Flyflix on iPhone / iPad (Safari)",
+        title: "Install Machview on iPhone / iPad (Safari)",
         videoId: "rXzADglUEZA",
         steps: [
-          "Open Flyflix in Safari on your iPhone or iPad.",
+          "Open Machview in Safari on your iPhone or iPad.",
           "Tap the Share button (⬆ square with arrow) at the bottom of the screen.",
           'Scroll down and tap "Add to Home Screen".',
-          'Enter a name (or keep "Flyflix") and tap Add.',
-          "Flyflix will appear on your home screen like a native app.",
+          'Enter a name (or keep "Machview") and tap Add.',
+          "Machview will appear on your home screen like a native app.",
         ],
       }
     : t === "ios" && e === "chrome"
       ? {
-          title: "Install Flyflix on iPhone / iPad (Chrome)",
+          title: "Install Machview on iPhone / iPad (Chrome)",
           warning:
             "On iPhone and iPad, Apple only allows Safari to install true PWAs. Chrome on iOS will add a bookmark shortcut — not a full app. For the best experience, use Safari.",
           steps: [
-            "Open Flyflix in Chrome on your iPhone or iPad.",
+            "Open Machview in Chrome on your iPhone or iPad.",
             "Tap the Share button (⬆) at the bottom of the screen.",
             'Tap "Add to Home Screen".',
             'Tap "Add".',
@@ -42792,11 +42753,11 @@ function A7(t, e) {
         }
       : t === "ios" && e === "firefox"
         ? {
-            title: "Install Flyflix on iPhone / iPad (Firefox)",
+            title: "Install Machview on iPhone / iPad (Firefox)",
             warning:
               "Firefox on iOS cannot install true PWAs due to Apple restrictions. The steps below add a home screen shortcut only. For a full app experience, use Safari.",
             steps: [
-              "Open Flyflix in Firefox on your iPhone or iPad.",
+              "Open Machview in Firefox on your iPhone or iPad.",
               "Tap the menu button (☰ three lines) at the bottom.",
               'Tap "Share".',
               'Tap "Add to Home Screen".',
@@ -42806,11 +42767,11 @@ function A7(t, e) {
           }
         : t === "ios" && e === "brave"
           ? {
-              title: "Install Flyflix on iPhone / iPad (Brave)",
+              title: "Install Machview on iPhone / iPad (Brave)",
               warning:
                 "Brave on iOS cannot install true PWAs due to Apple restrictions. The steps below add a home screen shortcut only. For a full app experience, use Safari.",
               steps: [
-                "Open Flyflix in Brave on your iPhone or iPad.",
+                "Open Machview in Brave on your iPhone or iPad.",
                 "Tap the Share button (⬆) at the bottom of the screen.",
                 'Tap "Add to Home Screen".',
                 'Tap "Add".',
@@ -42819,95 +42780,95 @@ function A7(t, e) {
             }
           : t === "android" && e === "chrome"
             ? {
-                title: "Install Flyflix on Android (Chrome)",
+                title: "Install Machview on Android (Chrome)",
                 videoId: "iJteraObjgs",
                 steps: [
-                  "Open Flyflix in Chrome on your Android device.",
+                  "Open Machview in Chrome on your Android device.",
                   "Look for the install banner at the bottom of the screen — tap Install.",
                   "Or: tap the three-dot menu (⋮) in the top right corner.",
                   'Tap "Add to Home screen" or "Install app".',
                   "Tap Install in the dialog that appears.",
-                  "Flyflix will be added to your home screen and app drawer like a native app.",
+                  "Machview will be added to your home screen and app drawer like a native app.",
                 ],
               }
             : t === "android" && e === "firefox"
               ? {
-                  title: "Install Flyflix on Android (Firefox)",
+                  title: "Install Machview on Android (Firefox)",
                   steps: [
-                    "Open Flyflix in Firefox on your Android device.",
+                    "Open Machview in Firefox on your Android device.",
                     "Tap the three-dot menu (⋮) in the top right.",
                     'Tap "Install" or "Add to Home screen".',
-                    "Flyflix will be added to your home screen.",
+                    "Machview will be added to your home screen.",
                   ],
                 }
               : t === "android" && e === "brave"
                 ? {
-                    title: "Install Flyflix on Android (Brave)",
+                    title: "Install Machview on Android (Brave)",
                     steps: [
-                      "Open Flyflix in Brave on your Android device.",
+                      "Open Machview in Brave on your Android device.",
                       "Tap the three-dot menu (⋮) in the top right.",
                       'Tap "Add to Home screen".',
                       'Tap "Install" or "Add".',
-                      "Flyflix will appear on your home screen.",
+                      "Machview will appear on your home screen.",
                     ],
                   }
                 : t === "android" && e === "edge"
                   ? {
-                      title: "Install Flyflix on Android (Edge)",
+                      title: "Install Machview on Android (Edge)",
                       steps: [
-                        "Open Flyflix in Edge on your Android device.",
+                        "Open Machview in Edge on your Android device.",
                         "Tap the three-dot menu (⋮).",
                         'Tap "Add to phone" or "Install app".',
                         "Tap Install.",
-                        "Flyflix will be added to your home screen.",
+                        "Machview will be added to your home screen.",
                       ],
                     }
                   : t === "desktop" && e === "chrome"
                     ? {
-                        title: "Install Flyflix on Desktop (Chrome)",
+                        title: "Install Machview on Desktop (Chrome)",
                         videoId: "vaZCRZbV7Ok",
                         steps: [
-                          "Open Flyflix in Chrome on your computer.",
+                          "Open Machview in Chrome on your computer.",
                           "Look for the install icon (⊕) in the address bar on the right side.",
-                          "Or: click the three-dot menu (⋮) → Cast, save, and share → Install Flyflix.",
+                          "Or: click the three-dot menu (⋮) → Cast, save, and share → Install Machview.",
                           'Click "Install" in the popup dialog.',
-                          "Flyflix will open in its own window and be added to your applications.",
+                          "Machview will open in its own window and be added to your applications.",
                         ],
                       }
                     : t === "desktop" && e === "edge"
                       ? {
-                          title: "Install Flyflix on Desktop (Edge)",
+                          title: "Install Machview on Desktop (Edge)",
                           steps: [
-                            "Open Flyflix in Edge on your computer.",
+                            "Open Machview in Edge on your computer.",
                             "Look for the install icon in the address bar (App available indicator).",
-                            "Or: click the three-dot menu (⋯) → Apps → Install Flyflix.",
+                            "Or: click the three-dot menu (⋯) → Apps → Install Machview.",
                             'Click "Install".',
-                            "Flyflix will open in its own window and appear in your Start menu.",
+                            "Machview will open in its own window and appear in your Start menu.",
                           ],
                         }
                       : t === "desktop" && e === "brave"
                         ? {
-                            title: "Install Flyflix on Desktop (Brave)",
+                            title: "Install Machview on Desktop (Brave)",
                             steps: [
-                              "Open Flyflix in Brave on your computer.",
+                              "Open Machview in Brave on your computer.",
                               "Look for the install icon (⊕) in the address bar.",
-                              "Or: click the hamburger menu (☰) → Install Flyflix...",
+                              "Or: click the hamburger menu (☰) → Install Machview...",
                               'Click "Install" in the dialog.',
-                              "Flyflix will open as a standalone app.",
+                              "Machview will open as a standalone app.",
                             ],
                           }
                         : t === "desktop" && e === "safari"
                           ? {
-                              title: "Install Flyflix on Mac (Safari)",
+                              title: "Install Machview on Mac (Safari)",
                               steps: [
-                                "Open Flyflix in Safari on your Mac.",
+                                "Open Machview in Safari on your Mac.",
                                 'Click "File" in the menu bar at the top.',
                                 'Click "Add to Dock".',
-                                "Flyflix will be added to your Dock for quick access.",
+                                "Machview will be added to your Dock for quick access.",
                               ],
                             }
                           : {
-                              title: "Install Flyflix",
+                              title: "Install Machview",
                               steps: [
                                 "Please select your device and browser to see installation instructions.",
                               ],
@@ -43207,11 +43168,11 @@ function C7() {
       });
     };
   return m.jsxs("div", {
-    className: "min-h-screen bg-[#141414] text-white",
+    className: "min-h-screen bg-[#080a0c] text-white",
     children: [
       m.jsx($t, {
-        title: "Install Flyflix",
-        description: "Install Flyflix as a Progressive Web App on your device",
+        title: "Install Machview",
+        description: "Install Machview as a Progressive Web App on your device",
       }),
       m.jsx(xn, {}),
       m.jsx("div", {
@@ -43227,7 +43188,7 @@ function C7() {
                 }),
                 m.jsx("p", {
                   className: "text-white/60",
-                  children: "You're already running Flyflix as an installed app.",
+                  children: "You're already running Machview as an installed app.",
                 }),
               ],
             })
@@ -43238,7 +43199,7 @@ function C7() {
                   children: [
                     m.jsx("h1", {
                       className: "text-4xl md:text-5xl font-extrabold mb-4",
-                      children: "Install Flyflix",
+                      children: "Install Machview",
                     }),
                     m.jsx("p", {
                       className: "text-white/60 text-lg",
@@ -43276,7 +43237,7 @@ function N7() {
     if (t === void 0) return;
     (async () => {
       if ((l(!0), !t)) {
-        const z = "flyflix-local-bookmarks";
+        const z = "machview-local-bookmarks";
         try {
           const J = localStorage.getItem(z);
           if (J) {
@@ -43412,7 +43373,7 @@ function N7() {
     ? m.jsxs("div", {
         className: "min-h-screen bg-brand-background",
         children: [
-          m.jsx($t, { title: "My List", description: "Your saved movies and shows on Flyflix." }),
+          m.jsx($t, { title: "My List", description: "Your saved movies and shows on Machview." }),
           m.jsx(xn, {}),
           m.jsx("div", {
             className: "flex items-center justify-center py-32",
@@ -43423,7 +43384,7 @@ function N7() {
     : m.jsxs("div", {
         className: "min-h-screen bg-brand-background pb-20",
         children: [
-          m.jsx($t, { title: "My List", description: "Your saved movies and shows on Flyflix." }),
+          m.jsx($t, { title: "My List", description: "Your saved movies and shows on Machview." }),
           m.jsx(xn, {}),
           m.jsxs("main", {
             className: "px-4 sm:px-8 md:px-14 pt-16",
@@ -43565,7 +43526,7 @@ function N7() {
                               m.jsx("p", {
                                 className: "text-sm text-white/60",
                                 children:
-                                  "Give it a beautiful title and description, and let other Flyflix fans discover and like your curated lists.",
+                                  "Give it a beautiful title and description, and let other Machview fans discover and like your curated lists.",
                               }),
                             ],
                           }),
@@ -43646,7 +43607,7 @@ function N7() {
                   initial: { opacity: 0, scale: 0.95, y: 20 },
                   animate: { opacity: 1, scale: 1, y: 0 },
                   className:
-                    "relative w-full max-w-md bg-[#181818] border border-white/10 rounded-2xl p-6 shadow-2xl z-10 overflow-hidden",
+                    "relative w-full max-w-md bg-[#11151a] border border-white/10 rounded-2xl p-6 shadow-2xl z-10 overflow-hidden",
                   children: [
                     m.jsx("button", {
                       onClick: () => y(!1),
@@ -43764,7 +43725,7 @@ function O7() {
     children: [
       m.jsx($t, {
         title: "History",
-        description: "Your recently watched movies and shows on Flyflix.",
+        description: "Your recently watched movies and shows on Machview.",
       }),
       m.jsx(xn, {}),
       m.jsxs("main", {
@@ -43962,10 +43923,10 @@ const Qd = [
       transition: { delay: e * 0.06, duration: 0.4 },
       onClick: () => n(`/collection/${t.slug}`),
       className:
-        "group cursor-pointer shrink-0 w-56 sm:w-64 rounded-2xl overflow-hidden border border-white/10 hover:border-white/25 shadow-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-2xl bg-[#141414]",
+        "group cursor-pointer shrink-0 w-56 sm:w-64 rounded-2xl overflow-hidden border border-white/10 hover:border-white/25 shadow-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-2xl bg-[#080a0c]",
       children: [
         m.jsx("div", {
-          className: "h-36 sm:h-40 overflow-hidden bg-[#1a1a1a]",
+          className: "h-36 sm:h-40 overflow-hidden bg-[#151a20]",
           children: t.backdropUrl
             ? m.jsx("img", {
                 src: t.backdropUrl,
@@ -44026,7 +43987,7 @@ const Qd = [
             }),
             m.jsx("div", {
               className:
-                "absolute inset-0 bg-gradient-to-t from-[#181818] via-[#181818]/60 to-transparent opacity-90",
+                "absolute inset-0 bg-gradient-to-t from-[#11151a] via-[#11151a]/60 to-transparent opacity-90",
             }),
           ],
         }),
@@ -44271,7 +44232,7 @@ function L7() {
     children: [
       m.jsx($t, {
         title: "Discover",
-        description: "Discover highly rated and hand-curated watchlists by the Flyflix community.",
+        description: "Discover highly rated and hand-curated watchlists by the Machview community.",
       }),
       m.jsx(xn, {}),
       m.jsxs("div", {
@@ -44572,7 +44533,7 @@ function L7() {
                           exit: { opacity: 0, scale: 0.95 },
                           onClick: () => e(`/lists/${YE(C.title)}-${C.short_id}`),
                           className:
-                            "group relative bg-[#181818]/60 border border-white/10 hover:border-red-500/30 hover:bg-[#1a1313]/80 rounded-2xl p-5 cursor-pointer shadow-xl transition-all duration-300 flex flex-col justify-between",
+                            "group relative bg-[#11151a]/60 border border-white/10 hover:border-red-500/30 hover:bg-[#11191a]/80 rounded-2xl p-5 cursor-pointer shadow-xl transition-all duration-300 flex flex-col justify-between",
                           children: [
                             m.jsxs("div", {
                               children: [
@@ -44880,7 +44841,7 @@ function P7() {
     children: [
       m.jsx($t, {
         title: d.title,
-        description: d.description || "Browse this shared list on Flyflix.",
+        description: d.description || "Browse this shared list on Machview.",
       }),
       m.jsx(xn, {}),
       N &&
@@ -44913,7 +44874,7 @@ function P7() {
           }),
           m.jsxs("div", {
             className:
-              "bg-[#181818]/60 border border-white/10 backdrop-blur-md rounded-3xl p-6 md:p-8 mb-12 shadow-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6",
+              "bg-[#11151a]/60 border border-white/10 backdrop-blur-md rounded-3xl p-6 md:p-8 mb-12 shadow-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6",
             children: [
               m.jsxs("div", {
                 className: "space-y-4 max-w-3xl",
@@ -45071,7 +45032,11 @@ function U7() {
       try {
         let L = d.trim();
         const D = L.includes("@");
-        if ((D || (L = `${L.toLowerCase()}@flyflix.app`), r)) {
+        if (
+          (D ||
+            (L = `${L.toLowerCase()}@${globalThis.MACHVIEW_CONFIG.usernameEmailDomain || "users.machview.invalid"}`),
+          r)
+        ) {
           if (!D) throw new Error("Password reset requires an actual email address.");
           const { error: N } = await Ae.auth.resetPasswordForEmail(L, {
             redirectTo: `${window.location.origin}/auth`,
@@ -45115,17 +45080,17 @@ function U7() {
     };
   return m.jsxs("div", {
     className:
-      "min-h-screen bg-[#141414] flex items-center justify-center px-4 relative overflow-hidden",
+      "min-h-screen bg-[#080a0c] flex items-center justify-center px-4 relative overflow-hidden",
     children: [
       m.jsx($t, {
         title: l ? "Set New Password" : r ? "Reset Password" : e ? "Sign In" : "Sign Up",
         description: l
-          ? "Choose a new password for your Flyflix account"
+          ? "Choose a new password for your Machview account"
           : r
-            ? "Reset your Flyflix password"
+            ? "Reset your Machview password"
             : e
-              ? "Sign in to Flyflix"
-              : "Create your Flyflix account",
+              ? "Sign in to Machview"
+              : "Create your Machview account",
       }),
       m.jsxs("div", {
         className: "absolute inset-0 pointer-events-none select-none z-0",
@@ -45137,7 +45102,7 @@ function U7() {
           }),
           m.jsx("div", {
             className:
-              "absolute inset-0 bg-gradient-to-b from-[#141414]/50 via-[#141414]/80 to-[#141414]",
+              "absolute inset-0 bg-gradient-to-b from-[#080a0c]/50 via-[#080a0c]/80 to-[#080a0c]",
           }),
         ],
       }),
@@ -45154,7 +45119,7 @@ function U7() {
             ],
           }),
           m.jsx("div", {
-            className: "bg-[#181818] p-8 rounded-2xl border border-white/10 shadow-2xl",
+            className: "bg-[#11151a] p-8 rounded-2xl border border-white/10 shadow-2xl",
             children: l
               ? m.jsxs(m.Fragment, {
                   children: [
@@ -45343,7 +45308,7 @@ function U7() {
                             onClick: () => n(!e),
                             className: "text-sm text-white/60 hover:text-white transition-colors",
                             children: e
-                              ? "New to Flyflix? Sign up now."
+                              ? "New to Machview? Sign up now."
                               : "Already have an account? Sign in.",
                           }),
                     }),
@@ -45404,8 +45369,8 @@ function z7() {
           m.jsx($t, {
             title: `${n.name} Collection`,
             description: l
-              ? `Watch all ${l.movies.length} films in the ${n.name} collection on Flyflix. ${n.tagline}. ${l.overview ? l.overview.slice(0, 120) + "…" : ""}`.trim()
-              : `Browse the entire ${n.name} collection on Flyflix. ${n.tagline}.`,
+              ? `Watch all ${l.movies.length} films in the ${n.name} collection on Machview. ${n.tagline}. ${l.overview ? l.overview.slice(0, 120) + "…" : ""}`.trim()
+              : `Browse the entire ${n.name} collection on Machview. ${n.tagline}.`,
             image:
               (l == null ? void 0 : l.backdropUrl) ?? (l == null ? void 0 : l.posterUrl) ?? void 0,
             url: `${window.location.origin}/collection/${n.slug}`,
@@ -45463,7 +45428,7 @@ function z7() {
                           className: "mb-12",
                           children: m.jsxs("div", {
                             className:
-                              "bg-[#181818]/60 border border-white/10 backdrop-blur-md rounded-3xl p-6 md:p-10 flex flex-col md:flex-row items-start md:items-center gap-8 shadow-2xl",
+                              "bg-[#11151a]/60 border border-white/10 backdrop-blur-md rounded-3xl p-6 md:p-10 flex flex-col md:flex-row items-start md:items-center gap-8 shadow-2xl",
                             children: [
                               l.posterUrl &&
                                 m.jsx("img", {
@@ -45657,11 +45622,11 @@ const B7 = [
 function $7() {
   const { prefs: t, update: e } = _j();
   return m.jsxs("div", {
-    className: "min-h-screen bg-[#141414] text-white",
+    className: "min-h-screen bg-[#080a0c] text-white",
     children: [
       m.jsx($t, {
         title: "Settings",
-        description: "Customize your Flyflix experience.",
+        description: "Customize your Machview experience.",
         noindex: !0,
       }),
       m.jsx(xn, {}),
@@ -45793,7 +45758,7 @@ function $7() {
                   children: B7.map((n) =>
                     m.jsx(
                       "option",
-                      { value: n.id, className: "bg-[#1a1a1a]", children: n.name },
+                      { value: n.id, className: "bg-[#151a20]", children: n.name },
                       n.id,
                     ),
                   ),
