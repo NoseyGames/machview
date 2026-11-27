@@ -9,12 +9,13 @@ const homepage=require('./homepage.cjs');
 const accessibility=require('./home-accessibility.cjs');
 const playerFallback=require('./player-fallback.cjs');
 const seoPatch=require('./seo-patch.cjs');
+const localOnly=require('./local-only.cjs');
 const root = path.resolve(__dirname, '..');
 const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 const out = p => path.join(root, p);
 const symbols = {
-  GD:'Authentication context provider', gr:'Authentication context hook',
-  KD:'Guest and signed-in bookmark provider', Jh:'Guest and signed-in watch history',
+  GD:'Browser-only compatibility boundary', gr:'Browser-only compatibility hook',
+  KD:'Browser bookmark provider', Jh:'Browser watch history',
   rs:'TMDB JSON request wrapper', Zh:'TMDB result normalizer', oj:'Catalog loader',
   Wd:'Genre discovery', c$:'Multi-search', kv:'Collection loader', lj:'Title and season details',
   _j:'Player preference hook', w7:'External player URL builder', E7:'Watch controller',
@@ -23,7 +24,7 @@ const symbols = {
   T7:'DMCA page', k7:'Terms page', j7:'Privacy page', C7:'Install page',
   $7:'Settings page', _7:'Watch route wrapper', U7:'Authentication page', I7:'Route configuration'
 };
-const configuration = {FD:'supabaseUrl',qD:'supabasePublishableKey',r$:'tmdbReadAccessToken'};
+const configuration = {r$:'tmdbReadAccessToken'};
 const providers=JSON.parse(fs.readFileSync(out('provider-additions.json'),'utf8'));
 if(new Set(providers.map(p=>p.id)).size!==providers.length)throw new Error('Duplicate added provider IDs');
 for(const p of providers){
@@ -90,7 +91,7 @@ for(const p of providers){
         for(const v of Object.values(node)) {if(Array.isArray(v)){for(const child of v)walk(child)}else if(v&&typeof v==='object')walk(v)}
       };
       walk(ast);
-      if(serviceEdits!==3) throw new Error('Expected exactly three service configuration replacements');
+      if(serviceEdits!==1) throw new Error('Expected the TMDB service configuration replacement');
       if(modifiedProviderBindings.length!==2)throw new Error('Expected watch and settings provider lists');
       patches.push({kind:'additional-player-integrations',providers:providers.map(p=>({id:p.id,name:p.name,documentation:p.documentation})),lists:modifiedProviderBindings,details:'Added documented movie/TV URL cases and matching watch/settings entries.'});
       const policy=adPolicy(ast,original);
@@ -115,6 +116,9 @@ for(const p of providers){
       const seo=seoPatch(sanitized);
       sanitized=seo.code;
       patches.push(seo.patch);
+      const local=localOnly(sanitized);
+      sanitized=local.code;
+      patches.push(local.patch);
       const sanitizedAst=parse(sanitized,{sourceType:'module'});
       bytes=Buffer.from(sanitized);
       fs.mkdirSync(out('recovered'),{recursive:true});
@@ -169,6 +173,6 @@ for(const p of providers){
   }
   fs.writeFileSync(out('analysis/asset-manifest.json'),JSON.stringify({origin:manifest.origin,capturedAt:manifest.capturedAt,files,generatedAssets,unavailable:manifest.failures,patches},null,2)+'\n');
   fs.writeFileSync(out('analysis/symbols.json'),JSON.stringify({originalBundleSha256:files.find(f=>f.path.endsWith('.js')).originalSha256,rangeConvention:'Zero-based UTF-8 bytes, end exclusive, in the raw original bundle',symbols:functionIndex},null,2)+'\n');
-  fs.writeFileSync(out('analysis/recovery-checks.json'),JSON.stringify({parsedOriginalBundle:true,parsedSanitizedBundle:true,topLevelStatements:moduleNodes,visitedSyntaxNodes:syntaxNodes,serviceConfigurationReplacements:3,capturedFiles:files.length,sourceMapsRecovered:0},null,2)+'\n');
-  console.log(JSON.stringify({capturedFiles:files.length,readableSymbols:functionIndex.length,visitedSyntaxNodes:syntaxNodes,serviceConfigurationReplacements:3},null,2));
+  fs.writeFileSync(out('analysis/recovery-checks.json'),JSON.stringify({parsedOriginalBundle:true,parsedSanitizedBundle:true,topLevelStatements:moduleNodes,visitedSyntaxNodes:syntaxNodes,serviceConfigurationReplacements:1,capturedFiles:files.length,sourceMapsRecovered:0},null,2)+'\n');
+  console.log(JSON.stringify({capturedFiles:files.length,readableSymbols:functionIndex.length,visitedSyntaxNodes:syntaxNodes,serviceConfigurationReplacements:1},null,2));
 })().catch(error=>{console.error(error);process.exitCode=1});

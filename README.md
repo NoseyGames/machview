@@ -21,19 +21,25 @@ Use Node.js 24 or newer and npm:
 ```powershell
 npm ci
 Copy-Item config.example.json config.local.json
-# Edit config.local.json with your own TMDB read access token and Supabase public configuration.
+# Edit config.local.json with your TMDB read access token.
 npm start
 ```
 
-Open **http://127.0.0.1:4173**. The local server binds only to the loopback interface and supports SPA deep links. Without service configuration, guest storage and settings remain available; catalog requests require a TMDB API read access token, and account/community features require a compatible Supabase project.
+Open **http://127.0.0.1:4173**. The local server binds only to the loopback interface and supports SPA deep links. Watchlists, history, and preferences use browser storage. Catalog requests require a TMDB API read access token. There is no account, database, or cloud-sync service.
 
-Configuration can also be supplied through `TMDB_READ_ACCESS_TOKEN`, `SUPABASE_URL`, and `SUPABASE_PUBLISHABLE_KEY`. Only browser-facing public configuration belongs here. `config.local.json`, `.env`, and generated `dist/` are ignored by Git. A build writes these public values into `dist/config.js`, which the browser loads before the application bundle.
+Configuration can also be supplied through `TMDB_READ_ACCESS_TOKEN`. `config.local.json`, `.env`, and generated `dist/` are ignored by Git. A build writes the browser-facing configuration into `dist/config.js`, which loads before the application bundle. Supabase configuration and its bundled SDK have been removed.
 
-Set `SITE_URL` (or `siteUrl` in local configuration) to your own deployed origin for canonical/share metadata. The local default is the active loopback server. Optional `CONTACT_EMAIL` supplies your own contact address; none is invented. `USERNAME_EMAIL_DOMAIN` controls username-based auth aliases; capture recovery preserves the original backend namespace privately for existing username compatibility, while a fresh configuration defaults to `users.machview.invalid`.
+Set `SITE_URL` (or `siteUrl` in local configuration) to your deployed origin for canonical/share metadata. The local default is the active loopback server. Optional `CONTACT_EMAIL` supplies your contact address; none is invented.
 
 Existing guest watchlists, history, and preferences are imported into `machview-*` storage keys on first load. Existing Machview values take precedence. The source namespace is retained only in the migration helper and provenance records.
 
-With the original ignored capture present, `npm run config:recover` recovers its TMDB bearer token, Supabase publishable key/project URL, and Cloudflare analytics identifier. The three application fields populate ignored `config.local.json` without overwriting existing caller values. All four fields are saved in ignored `.capture/service-values.json`; the Cloudflare identifier is inventoried without enabling the source site's analytics. The committed `analysis/service-inventory.json` contains field names and SHA-256 fingerprints only. The captured TMDB token returned HTTP 200 for a read-only `/3/configuration` request on November 26, 2026. Supabase records were not queried or written.
+Capture-based credential recovery has been retired. The local TMDB configuration is preserved when removing the old backend. Historical investigation records contain field names and fingerprints, without literal credentials; the public build reads only its deployment environment.
+
+## Browser-only saves
+
+There are no sign-up, sign-in, password-reset, public list, profile, like, or cloud-sync features. Existing guest watchlists (`machview-local-bookmarks`), history (`machview-watch-history`), and player preferences keep their storage keys. The menu exposes My List, History, Settings, installation, and JSON import/export. Saving a full collection merges its titles into the local watchlist. The legacy `/auth` URL redirects to My List, and old public-list URLs show an explanatory page without contacting a backend.
+
+Browser saves are specific to the browser and site address. JSON export/import provides backups and transfer between browsers. `npm run test:storage` checks format compatibility, persistence helpers, deduplication, history limits, and removal of the account SDK. `npm run verify` also exercises bookmark add/remove/reload, JSON import/export, collection saving, the account-free menu, and zero backend requests with synthetic movie metadata.
 
 ## Added player sources
 
@@ -79,7 +85,7 @@ For browser verification on another OS or browser installation, set `BROWSER_PAT
 
 The Pages project uses the private `NoseyGames/machview` repository, production branch `main`, framework preset **None**, build command `npm run build:cloudflare`, and output directory `dist`. Node 24 is selected by `.node-version`. The intended canonical origin is `https://machview.pages.dev`; set `SITE_URL` when deploying to a different production origin.
 
-The production build deliberately ignores `config.local.json`. Configure your own `TMDB_READ_ACCESS_TOKEN`, `SUPABASE_URL`, and `SUPABASE_PUBLISHABLE_KEY` as Cloudflare production environment variables; optional `CONTACT_EMAIL` and `USERNAME_EMAIL_DOMAIN` configure your own contact/auth namespace. Account services require your own compatible Supabase schema and access policies. Without these values, guest browser storage remains available but the catalog/account services are unconfigured. No captured service credentials are committed or automatically published.
+The production build deliberately ignores `config.local.json`. Configure `TMDB_READ_ACCESS_TOKEN` in Cloudflare for the catalog and title metadata; optional `CONTACT_EMAIL` supplies a contact address. No Supabase project, database credentials, or account service is needed. Without a TMDB token, browser saves remain available but catalog metadata is unconfigured. No captured service credentials are committed or automatically published.
 
 SEO adds route-specific HTML titles/descriptions and social previews, one canonical URL per title (excluding tracking and season/episode queries), one robots directive, a canonical sitemap, crawlable navigation, proper unknown-route 404 responses, and noindex rules for search/private/shared-list pages and preview deployments. Pages advanced-mode code in `seo/worker.mjs` serves the same HTML to visitors and crawlers. Configured TMDB metadata enriches title pages and the sitemap at the edge. Structured data uses real title information and omits the captured invented review count. These are technical SEO improvements; search engines control crawling, indexing, and ranking.
 
@@ -124,6 +130,6 @@ The full recovery process can be repeated with `npm run capture` followed by `np
 - All 15 browser scenarios passed with zero uncaught exceptions. Checks cover contained feature/catalog geometry, homepage search/keyboard focus, motion lifecycle/reduced motion, Machview branding across auth/install/legal/settings pages, storage import, mobile layout, navigation, preferences, guest bookmarks, source switching and ad-removal controls. Provider documents and catalog data are fixtures during these checks.
 - Visual QA used live TMDB artwork on desktop, mobile and reduced-motion mobile; no horizontal overflow or automated WCAG-tagged accessibility violations were found. Unnamed inherited icon controls were fixed. This is an automated check and visual review, not a full accessibility certification or throttled performance benchmark.
 
-Live account registration/login, password reset, Supabase persistence/community features, and actual video playback were not exercised. Original service values are saved locally in ignored files; the Git repository contains no literal original service keys. The full REA semantic analysis hit its 1024 MiB worker limit; a focused analysis of extracted declarations completed, and complete-bundle syntax/provenance checks were performed separately. These limits are recorded in `analysis/rea-summary.json`.
+Account and cloud/community features have been removed. Actual third-party video playback has not been validated. The Git repository contains no literal original service keys. The original REA semantic analysis hit its 1024 MiB worker limit; a focused analysis of extracted declarations completed, and complete-bundle syntax/provenance checks were performed separately. These historical limits are recorded in `analysis/rea-summary.json`.
 
 Captured application content retains its original attribution. This repository does not assign a new blanket license to the captured application or its content. Embedded dependency notices and source provenance are preserved. Brand design notes and unslop design-review attribution are in `brand/BRAND.md`.

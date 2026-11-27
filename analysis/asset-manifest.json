@@ -23,7 +23,7 @@
       "status": 200,
       "discovery": "browser-response",
       "originalSha256": "fbf25980abe438141e43104620d6c487805491ba41981ae8d23dccd51eeed3f1",
-      "repositorySha256": "d26057f98cde433ac1b90a5bd94d14389145f2563b765885d50b25eaa84a5099",
+      "repositorySha256": "3dca790f8a2e9e976673fe7562b97e2ec3ac816345a6675b2de13f61a7de3ffc",
       "modified": true
     },
     {
@@ -240,8 +240,8 @@
     },
     {
       "path": "machview.css",
-      "bytes": 5560,
-      "repositorySha256": "6f3354f912a8c9c297fd205d9f1ccaaf658d45c3f2425242af33f883bd2b138f",
+      "bytes": 7359,
+      "repositorySha256": "d1c39854156ed5b96b42de186213533b74543b6787de2efd011e3b615ede4d3f",
       "source": "brand/machview.css"
     },
     {
@@ -326,22 +326,6 @@
     }
   ],
   "patches": [
-    {
-      "kind": "external-service-configuration",
-      "symbol": "FD",
-      "field": "supabaseUrl",
-      "originalUtf8Start": 491656,
-      "originalUtf8End": 491698,
-      "originalValueSha256": "ac14d385b5444b978c334391c6a6775d34a19ca2f34f8b76ccb36e8800739478"
-    },
-    {
-      "kind": "external-service-configuration",
-      "symbol": "qD",
-      "field": "supabasePublishableKey",
-      "originalUtf8Start": 491702,
-      "originalUtf8End": 491750,
-      "originalValueSha256": "9e760805b7fbd7622ded14c4b7ed1f5ebab298ebb223cdfd6ec652d5938b968e"
-    },
     {
       "kind": "external-service-configuration",
       "symbol": "r$",
@@ -460,6 +444,18 @@
     {
       "kind": "seo-canonical-metadata",
       "details": "Normalized one canonical and robots tag, excluded private/search pages from indexing, updated social previews, and removed the captured fabricated review count."
+    },
+    {
+      "kind": "browser-only-storage",
+      "counts": {
+        "functions": 10,
+        "provider": 1,
+        "authContext": 1,
+        "collectionSave": 1,
+        "accountTerms": 1
+      },
+      "removedSdkBytes": 207599,
+      "details": "Removed account SDK, login and cloud/community operations; retained watchlists, history, imports/exports, collection saving, and preferences in browser storage. TMDB integration unchanged."
     },
     {
       "kind": "replacement-brand-asset",

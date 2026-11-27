@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-11-27T20:48:59.570Z",
+  "startedAt": "2026-11-27T22:17:10.218Z",
   "checks": [
     {
       "name": "Captured and generated repository asset hashes",
@@ -10,7 +10,7 @@
     {
       "name": "Readable bundle AST matches runnable sanitized bundle",
       "passed": true,
-      "normalizedAstSha256": "b41acfedc8292d93fcfbe4fd209e0593e108cfe49767babbcbfab258cdb53cfd"
+      "normalizedAstSha256": "f2f62b84387387073cc078aa302c274040826a29027d80dd6b29e094e2ea0b72"
     },
     {
       "name": "Machview identity replaces source branding in application, metadata, and install manifest",
@@ -18,6 +18,10 @@
     },
     {
       "name": "Original service credentials excluded from committed bundles",
+      "passed": true
+    },
+    {
+      "name": "Browser-only application contains no account SDK, database client, or cloud list operations",
       "passed": true
     },
     {
@@ -76,6 +80,14 @@
         "passed": true
       },
       {
+        "name": "Browser-only watchlist adds/removes titles, persists after reload, exports JSON, and imports JSON",
+        "passed": true
+      },
+      {
+        "name": "Account-free menu, collection saving, Discover, and legacy auth redirect work without backend requests",
+        "passed": true
+      },
+      {
         "name": "Search consumes fixture response",
         "passed": true
       },
@@ -110,6 +122,7 @@
       }
     ],
     "uncaughtErrors": [],
+    "backendRequests": [],
     "blockedExternalOrigins": [
       "https://autoembed.me",
       "https://cinesrc.st",
@@ -121,5 +134,5 @@
     "browserVersion": "158.0.4370.45"
   },
   "passed": true,
-  "finishedAt": "2026-11-27T20:49:16.974Z"
+  "finishedAt": "2026-11-27T22:17:20.456Z"
 }

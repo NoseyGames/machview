@@ -19,8 +19,7 @@ http.createServer((req, res) => {
     const p = url.pathname;
     return json(res, p.endsWith('/credits') ? { cast: [], crew: [] } : p.endsWith('/images') ? { logos: [], backdrops: [], posters: [] } : p.endsWith('/videos') ? { results: [] } : p.includes('/season/') ? { episodes: [{ id: 1, episode_number: 3, name: 'Fixture episode', overview: '', runtime: 25, still_path: null }] } : /\/(movie|tv)\/\d+$/.test(p) ? movie : { page: 1, total_pages: 1, results: [movie] });
   }
-  if (url.pathname.startsWith('/_fixture/supabase')) return json(res, { error: 'Account services disabled in fixture.' }, 503);
-  if (url.pathname === '/config.js') { res.writeHead(200, { 'Content-Type': 'text/javascript' }); return res.end('globalThis.MACHVIEW_CONFIG={supabaseUrl:"http://127.0.0.1:4177/_fixture/supabase",supabasePublishableKey:"fixture",tmdbReadAccessToken:"fixture",usernameEmailDomain:"fixture.invalid"};'); }
+  if (url.pathname === '/config.js') { res.writeHead(200, { 'Content-Type': 'text/javascript' }); return res.end('globalThis.MACHVIEW_CONFIG={tmdbReadAccessToken:"fixture",contactEmail:""};'); }
   if (url.pathname === '/assets/' + bundle) { res.writeHead(200, { 'Content-Type': 'text/javascript', 'Cache-Control': 'no-store' }); return res.end(code); }
   let file = path.resolve(root, '.' + url.pathname);
   if (file !== root && !file.startsWith(root + path.sep)) { res.writeHead(403); return res.end(); }

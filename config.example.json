@@ -1,8 +1,5 @@
 {
-  "supabaseUrl": "https://YOUR-PROJECT.supabase.co",
-  "supabasePublishableKey": "YOUR-SUPABASE-PUBLISHABLE-KEY",
   "tmdbReadAccessToken": "YOUR-TMDB-API-READ-ACCESS-TOKEN",
-  "usernameEmailDomain": "users.machview.invalid",
   "contactEmail": "",
   "siteUrl": ""
 }

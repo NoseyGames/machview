@@ -29,7 +29,6 @@ export default {
     const url = new URL(request.url), origin = SEO_ORIGIN;
     const preview = url.hostname !== new URL(origin).hostname;
     const headers = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' };
-    if (url.pathname.startsWith('/_unconfigured_supabase')) return new Response(JSON.stringify({error:'Account services have not been configured for this deployment.'}), {status:503,headers:{...headers,'Content-Type':'application/json','Cache-Control':'no-store'}});
     if (!['GET', 'HEAD'].includes(request.method)) return new Response('Method not allowed', { status: 405, headers: { ...headers, Allow: 'GET, HEAD' } });
     if (url.pathname === '/robots.txt') return new Response(request.method === 'HEAD' ? null : `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`, { headers: { ...headers, 'Content-Type': 'text/plain; charset=utf-8' } });
     if (url.pathname === '/sitemap.xml') {

@@ -9,7 +9,6 @@ http.createServer((req,res)=>{
   let pathname;
   try{pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname)}catch{res.writeHead(400);res.end();return}
   if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405);res.end();return}
-  if(pathname.startsWith('/_unconfigured_supabase/')){res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'Configure your own Supabase project in config.local.json.'}));return}
   let file=path.resolve(root,'.'+pathname);
   if(file!==root&&!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return}
   if(file===root||!path.extname(pathname))file=path.join(root,'index.html');

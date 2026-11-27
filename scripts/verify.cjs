@@ -48,6 +48,9 @@ async function run(){
   assert.equal(webmanifest.name,'Machview');assert.equal(webmanifest.short_name,'Machview');assert.equal(webmanifest.theme_color,'#101010');
   report.checks.push({name:'Machview identity replaces source branding in application, metadata, and install manifest',passed:true});
   report.checks.push({name:'Original service credentials excluded from committed bundles',passed:true});
+  assert(!/supabase|PostgrestError|shared_lists|list_likes/i.test(code));
+  assert(!/\bAe\s*\./.test(code));
+  report.checks.push({name:'Browser-only application contains no account SDK, database client, or cloud list operations',passed:true});
   const parsed=parse(code,{sourceType:'module'});
   const declarations=parsed.program.body.filter(n=>n.type==='VariableDeclaration').flatMap(n=>n.declarations);
   const defaults=declarations.find(n=>n.id?.name==='qE').init;
@@ -67,7 +70,7 @@ async function run(){
   const expected={vidrock:['https://vidrock.net/movie/123','https://vidrock.net/tv/123/2/3'],vidora:['https://vidora.ac/movie/123','https://vidora.ac/tv/123/2/3'],embedwave:['https://embedwave.cc/embed/movie/123','https://embedwave.cc/embed/tv/123/2/3'],autoembed:['https://autoembed.me/movie/tmdb/123','https://autoembed.me/tv/tmdb/123-2-3']};
   for(const [id,urls] of Object.entries(expected)){assert.equal(playerUrl(id,'movie','123',2,3),urls[0]);assert.equal(playerUrl(id,'tv','123',2,3),urls[1])}
   report.checks.push({name:'Watch/settings registries contain the same 27 unique providers; four new movie and TV URL patterns match documentation',passed:true,addedProviders:Object.keys(expected),urlCases:8});
-  const child=spawn(process.execPath,[path.join(root,'scripts/serve.cjs')],{cwd:root,env:{...process.env,PORT:'4174',SITE_URL:'http://127.0.0.1:4174',USERNAME_EMAIL_DOMAIN:'users.machview.invalid',TMDB_READ_ACCESS_TOKEN:'verification-fixture-token',SUPABASE_URL:'http://127.0.0.1:4174/_unconfigured_supabase',SUPABASE_PUBLISHABLE_KEY:'verification-public-client'},stdio:'pipe',windowsHide:true});
+  const child=spawn(process.execPath,[path.join(root,'scripts/serve.cjs')],{cwd:root,env:{...process.env,PORT:'4174',SITE_URL:'http://127.0.0.1:4174',TMDB_READ_ACCESS_TOKEN:'verification-fixture-token'},stdio:'pipe',windowsHide:true});
   let logs='';child.stdout.on('data',b=>logs+=b);child.stderr.on('data',b=>logs+=b);
   const base='http://127.0.0.1:4174';
   let browser;
@@ -82,11 +85,13 @@ async function run(){
     browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_PATH||'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'});
     const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce',serviceWorkers:'block'});
     const blockedOrigins=new Set();
+    const backendRequests=[];
     let externalAdScriptRequests=0;
     const movie={id:299534,title:'Recovery Fixture',name:'Recovery Fixture',original_title:'Recovery Fixture',overview:'Synthetic catalog metadata for local verification.',release_date:'2026-01-01',first_air_date:'2026-01-01',poster_path:'/fixture.svg',backdrop_path:'/fixture.svg',vote_average:8.1,vote_count:25,media_type:'movie',runtime:120,adult:false,genres:[{id:28,name:'Action'}],production_countries:[],spoken_languages:[],seasons:[{id:1,season_number:1,episode_count:2,name:'Season 1'}],number_of_seasons:1,number_of_episodes:2,status:'Released'};
     const fixtureSvg='<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720"><rect width="1280" height="720" fill="#17252c"/><circle cx="960" cy="250" r="160" fill="#658e91"/><path d="M0 610 180 340 350 610 650 270 900 610 1100 380 1280 630V720H0Z" fill="#0c171d"/><path d="M0 665 320 535 600 670 840 510 1280 680V720H0Z" fill="#080e12"/></svg>';
     await context.route('**/*',async route=>{
       const u=new URL(route.request().url());
+      if(/supabase|\/auth\/v1|\/rest\/v1|\/realtime\/v1/.test(u.href))backendRequests.push(u.origin+u.pathname);
       if(u.hostname==='ads.example.test'){externalAdScriptRequests++;return route.fulfill({status:200,contentType:'text/javascript',body:'globalThis.unwantedAdLoaded=true;'});}
       if(u.origin===base)return route.continue();
       if(u.hostname==='api.themoviedb.org'){
@@ -107,12 +112,14 @@ async function run(){
       return route.abort();
     });
     const page=await context.newPage();
+    // Assert visible UI readiness; background catalog work is not a page-load boundary.
+    page.setDefaultNavigationTimeout(15000);
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     const parentScriptRequests=[];
     page.on('request',request=>{if(request.resourceType()==='script'&&request.frame()===page.mainFrame())parentScriptRequests.push(request.url());});
-    await page.goto(base,{waitUntil:'networkidle'});
+    await page.goto(base,{waitUntil:'domcontentloaded'});
     await page.evaluate(()=>{localStorage.setItem('flyflix-local-bookmarks',JSON.stringify([{id:'legacy-fixture',publicId:'legacy-fixture',title:'Saved before Machview',mediaType:'movie'}]));localStorage.removeItem('machview-local-bookmarks');});
-    await page.reload({waitUntil:'networkidle'});
+    await page.reload({waitUntil:'domcontentloaded'});
     const migrated=await page.evaluate(()=>JSON.parse(localStorage.getItem('machview-local-bookmarks')||'[]'));
     assert(migrated.some(item=>item.id==='legacy-fixture'));
     report.browser.scenarios.push({name:'Legacy saved watchlist migrates to Machview storage',passed:true});
@@ -138,7 +145,7 @@ async function run(){
     await page.getByRole('searchbox',{name:'Search movies and shows'}).fill('Recovery');
     await page.getByRole('searchbox',{name:'Search movies and shows'}).press('Enter');
     await page.waitForURL(base+'/search?q=Recovery');
-    await page.goto(base,{waitUntil:'networkidle'});
+    await page.goto(base,{waitUntil:'domcontentloaded'});
     await page.emulateMedia({reducedMotion:'no-preference'});
     await page.waitForFunction(()=>document.documentElement.classList.contains('lenis'));
     await page.locator('header nav').getByRole('link',{name:'Movies',exact:true}).click();
@@ -149,13 +156,13 @@ async function run(){
     report.browser.scenarios.push({name:'Contained desktop feature leaves the catalog in view; homepage search and keyboard shortcut work; motion respects preferences and cleans up on navigation',passed:true,featureHeight:featureBox.height,artworkWidth:artworkBox.width,catalogTop:catalogBox.y});
     await page.getByRole('heading',{name:'Movies',exact:true}).waitFor();
     report.browser.scenarios.push({name:'Movies navigation and catalog rendering',passed:true});
-    await page.goto(base+'/settings',{waitUntil:'networkidle'});
+    await page.goto(base+'/settings',{waitUntil:'domcontentloaded'});
     assert.equal(await page.getByText('Suppress Ads',{exact:true}).count(),0);
     assert.equal(await page.getByRole('switch').count(),2);
     const toggle=page.getByRole('switch').first();
     const before=await toggle.getAttribute('aria-checked');await toggle.click();
     assert.notEqual(await toggle.getAttribute('aria-checked'),before);
-    await page.reload({waitUntil:'networkidle'});
+    await page.reload({waitUntil:'domcontentloaded'});
     assert.notEqual(await page.getByRole('switch').first().getAttribute('aria-checked'),before);
     report.browser.scenarios.push({name:'Player setting changes and persists across reload',passed:true});
     await page.getByText('Server selection',{exact:true}).waitFor();
@@ -163,14 +170,55 @@ async function run(){
     assert.equal(await page.locator('select').count(),0);
     report.browser.scenarios.push({name:'Settings explains automatic ordered server selection instead of offering a conflicting preferred server',passed:true});
     await page.evaluate(()=>localStorage.setItem('machview-local-bookmarks',JSON.stringify([{id:'299534',publicId:'299534',title:'Recovery Fixture',description:'Synthetic bookmark fixture',thumbnailUrl:'/placeholder-image.png',backdropUrl:'/placeholder-image.png',mediaType:'movie',releaseYear:2026}])));
-    await page.goto(base+'/bookmarks',{waitUntil:'networkidle'});
+    await page.goto(base+'/bookmarks',{waitUntil:'domcontentloaded'});
     await page.getByRole('link',{name:'Recovery Fixture Recovery Fixture',exact:true}).first().waitFor();
     report.browser.scenarios.push({name:'Guest bookmarks load from local storage',passed:true});
-    await page.goto(base+'/search?q=Recovery',{waitUntil:'networkidle'});
+    await page.getByRole('button',{name:'Remove Recovery Fixture from watchlist',exact:true}).click();
+    await page.getByRole('heading',{name:'Your list is empty',exact:true}).waitFor();
+    await page.goto(base+'/movies',{waitUntil:'domcontentloaded'});
+    await page.getByRole('button',{name:'Save Recovery Fixture to watchlist',exact:true}).first().click();
+    await page.locator('header nav').getByRole('link',{name:'My List',exact:true}).click();
+    await page.getByRole('link',{name:'Recovery Fixture Recovery Fixture',exact:true}).first().waitFor();
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.getByRole('link',{name:'Recovery Fixture Recovery Fixture',exact:true}).first().waitFor();
+    await page.getByRole('button',{name:'Import / Export',exact:true}).click();
+    const exported=page.waitForEvent('download');
+    await page.getByRole('button',{name:'Export Watch List',exact:true}).click();
+    const download=await exported;
+    assert(JSON.parse(fs.readFileSync(await download.path(),'utf8')).some(item=>item.title==='Recovery Fixture'));
+    await page.getByRole('button',{name:'Import / Export',exact:true}).click();
+    const chooserOpened=page.waitForEvent('filechooser');
+    await page.getByRole('button',{name:'Import Watch List',exact:true}).click();
+    await (await chooserOpened).setFiles({name:'watchlist.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify([{id:'777',publicId:'777',title:'Imported local title',mediaType:'movie'}]))});
+    await page.getByRole('link',{name:'Imported local title Imported local title',exact:true}).waitFor();
+    report.browser.scenarios.push({name:'Browser-only watchlist adds/removes titles, persists after reload, exports JSON, and imports JSON',passed:true});
+    await page.getByRole('button',{name:'Menu',exact:true}).click();
+    assert.equal(await page.getByRole('button',{name:'Sign In',exact:true}).count(),0);
+    await page.getByRole('link',{name:'History',exact:true}).click();
+    await page.getByRole('heading',{name:'Watch History',exact:true}).waitFor();
+    await page.evaluate(()=>{localStorage.setItem('machview-watch-history',JSON.stringify([{publicId:'299534',title:'History fixture',mediaType:'movie',watchedAt:Date.now()}]));window.dispatchEvent(new Event('storage'));});
+    await page.getByRole('button',{name:'Import / Export',exact:true}).click();
+    const historyExported=page.waitForEvent('download');
+    await page.getByRole('button',{name:'Export History',exact:true}).click();
+    const historyDownload=await historyExported;
+    assert.equal(JSON.parse(fs.readFileSync(await historyDownload.path(),'utf8'))[0].title,'History fixture');
+    await page.getByText('Exported 1 watch history item!',{exact:true}).waitFor();
+    await page.goto(base+'/discover',{waitUntil:'domcontentloaded'});
+    await page.getByRole('heading',{name:'Discover collections',exact:true}).waitFor();
+    assert.equal(await page.getByText('Community Lists',{exact:true}).count(),0);
+    const collection=declarations.find(item=>item.id?.name==='Qd').init;
+    const collectionList=vm.runInNewContext('('+code.slice(collection.start,collection.end)+')',{}, {timeout:1000});
+    await page.goto(base+'/collection/'+collectionList[0].slug,{waitUntil:'domcontentloaded'});
+    await page.getByRole('button',{name:'Save All to Watchlist',exact:true}).click();
+    await page.getByRole('button',{name:'Saved to Watchlist',exact:true}).waitFor();
+    await page.goto(base+'/auth',{waitUntil:'domcontentloaded'});await page.waitForURL(base+'/bookmarks');
+    assert.equal(backendRequests.length,0,'Unexpected account/database request');
+    report.browser.scenarios.push({name:'Account-free menu, collection saving, Discover, and legacy auth redirect work without backend requests',passed:true});
+    await page.goto(base+'/search?q=Recovery',{waitUntil:'domcontentloaded'});
     await page.getByText('Recovery Fixture',{exact:true}).first().waitFor();
     report.browser.scenarios.push({name:'Search consumes fixture response',passed:true});
     await page.evaluate(()=>{const prefs=JSON.parse(localStorage.getItem('machview-player-prefs')||'{}');localStorage.setItem('machview-player-prefs',JSON.stringify({...prefs,playerLayout:'default',noAds:false}));});
-    await page.goto(base+'/watch/299534',{waitUntil:'networkidle'});
+    await page.goto(base+'/watch/299534',{waitUntil:'domcontentloaded'});
     await page.getByRole('heading',{name:'Recovery Fixture',exact:true}).first().waitFor();
     assert((await page.locator('iframe').count())>0);
     assert.equal(await page.locator('iframe').first().getAttribute('src'),'about:blank');
@@ -198,7 +246,7 @@ async function run(){
       await assertFramePolicy();
     }
     report.browser.scenarios.push({name:'Movie watch page switches each of the four added iframe providers',passed:true});
-    await page.goto(base+'/watch/299534-tv?s=2&e=3',{waitUntil:'networkidle'});
+    await page.goto(base+'/watch/299534-tv?s=2&e=3',{waitUntil:'domcontentloaded'});
     await page.getByRole('heading',{name:'Recovery Fixture',exact:true}).first().waitFor();
     assert.equal(await page.locator('iframe').first().getAttribute('src'),'about:blank');
     await page.getByRole('button',{name:'Play',exact:true}).click();
@@ -210,7 +258,7 @@ async function run(){
     }
     report.browser.scenarios.push({name:'TV watch page switches all four added providers and preserves season/episode',passed:true});
     await page.evaluate(()=>{const prefs=JSON.parse(localStorage.getItem('machview-player-prefs')||'{}');localStorage.setItem('machview-player-prefs',JSON.stringify({...prefs,playerLayout:'fullscreen',noAds:false}));});
-    await page.goto(base+'/watch/299534',{waitUntil:'networkidle'});
+    await page.goto(base+'/watch/299534',{waitUntil:'domcontentloaded'});
     await page.getByRole('button',{name:'Play',exact:true}).waitFor();
     assert.equal(await page.locator('iframe').first().getAttribute('src'),'about:blank');
     await page.getByRole('button',{name:'Play',exact:true}).click();
@@ -228,20 +276,22 @@ async function run(){
     assert(page.url().startsWith(base));
     report.browser.scenarios.push({name:'Fullscreen Play defers provider loading; player sandbox blocks popup and top navigation attempts',passed:true});
     for(const route of ['/auth','/install','/terms','/privacy','/dmca','/settings']){
-      await page.goto(base+route,{waitUntil:'networkidle'});
+      await page.goto(base+route,{waitUntil:'domcontentloaded'});
       assert((await page.title()).includes('Machview'),route+' title');
       assert(!/flyflix/i.test(await page.locator('body').innerText()),route+' body');
       assert.equal(await page.locator('a[href*="flyflix"],a[href*="discord.gg"]').count(),0);
     }
     report.browser.scenarios.push({name:'Auth, installation, legal, and settings pages contain Machview identity with no legacy community/contact links',passed:true});
     await page.setViewportSize({width:390,height:844});
-    await page.goto(base,{waitUntil:'networkidle'});
+    await page.goto(base,{waitUntil:'domcontentloaded'});
     await page.getByRole('img',{name:'Machview',exact:true}).waitFor();
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Mobile page overflows horizontally');
     await page.screenshot({path:path.join(root,'analysis/machview-mobile.png')});
     report.browser.scenarios.push({name:'Machview mobile home fits a 390px viewport',passed:true});
     assert.equal(errors.length,0,'Uncaught browser exceptions: '+errors.join('; '));
     report.browser.uncaughtErrors=errors;
+    assert.equal(backendRequests.length,0,'Unexpected account/database request');
+    report.browser.backendRequests=backendRequests;
     report.browser.blockedExternalOrigins=[...blockedOrigins].sort();
     report.browser.browserVersion=browser.version();
   } finally {

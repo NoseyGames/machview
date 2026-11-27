@@ -1,5 +1,7 @@
 # Machview reconstruction and verification record
 
+Current runtime update: Supabase, its bundled SDK, authentication, and cloud/community operations have been removed. Watchlists, history, collection saving, imports/exports, and player preferences now use browser storage. The Supabase contracts below describe the original captured application for historical reference; they are not deployment requirements. TMDB remains the catalog integration.
+
 Original captured deployment: https://flyflix.app/
 
 Current application identity: Machview

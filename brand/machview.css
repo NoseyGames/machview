@@ -85,6 +85,22 @@ button[class*="bg-red-600/90"] { color: var(--primary-foreground); background-co
 [class*="hover:scale"]:hover { scale: 1; }
 footer { border-top: 1px solid var(--mv-border); background: var(--mv-background); color: var(--mv-muted); }
 footer a:hover { color: var(--mv-accent); }
+.mv-menu-trigger { display:grid;place-items:center;width:36px;height:36px;color:var(--mv-text);background:var(--mv-raised);border:1px solid var(--mv-border); }
+.mv-local-menu { position:absolute;right:0;top:48px;width:244px;padding:8px;border:1px solid var(--mv-border);border-radius:12px;background:var(--mv-surface); }
+.mv-local-menu > a { display:block;padding:10px 12px;border-radius:6px;font-size:14px;color:var(--mv-text); }
+.mv-local-menu > a:hover { background:var(--mv-raised); }
+.mv-local-menu-note { margin:0 0 8px;padding:8px 12px 12px;border-bottom:1px solid var(--mv-border);font-size:13px;color:var(--mv-text); }
+.mv-local-menu-note span { display:block;margin-top:4px;color:var(--mv-secondary);font-size:12px; }
+.mv-menu-exports { margin-top:8px;padding-top:8px;border-top:1px solid var(--mv-border); }
+.mv-library-main { max-width:1440px;margin:0 auto;padding:48px 56px 80px; }
+.mv-library-heading { display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:32px; }
+.mv-library-heading p { margin-top:8px;color:var(--mv-secondary);font-size:13px; }
+.mv-library-main h1 { font-size:clamp(28px,3.3vw,44px);line-height:1.15; }
+.mv-library-empty { display:flex;flex-direction:column;align-items:center;gap:20px;padding:80px 0;text-align:center;color:var(--mv-secondary); }
+.mv-library-empty h2 { font-size:24px; }
+.mv-collection-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:32px; }
+.mv-privacy { max-width:860px; }.mv-privacy h2 { margin:32px 0 12px;font-size:20px; }.mv-privacy p { margin-top:20px;color:var(--mv-secondary); }
+@media(max-width:700px) { .mv-library-main { padding:32px 16px 80px; }.mv-library-heading { align-items:flex-start;gap:16px; }.mv-collection-grid { grid-template-columns:1fr; } }
 .mv-player-status { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-basis: 100%; padding: 12px 0; color: var(--mv-secondary); font-size: 13px; }
 .mv-player-status p { margin: 0; }
 .mv-player-status button { flex-shrink: 0; padding: 8px 12px; border: 1px solid var(--mv-border); background: var(--mv-raised); color: var(--mv-text); font-size: 12px; }

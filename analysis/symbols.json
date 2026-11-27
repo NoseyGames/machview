@@ -4,11 +4,11 @@
   "symbols": [
     {
       "symbol": "Jh",
-      "description": "Guest and signed-in watch history",
+      "description": "Browser watch history",
       "originalUtf8Start": 745894,
       "originalUtf8End": 749467,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 38002
+      "readableLine": 28583
     },
     {
       "symbol": "rs",
@@ -16,7 +16,7 @@
       "originalUtf8Start": 767761,
       "originalUtf8End": 767897,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 38941
+      "readableLine": 29106
     },
     {
       "symbol": "Zh",
@@ -24,7 +24,7 @@
       "originalUtf8Start": 768891,
       "originalUtf8End": 769421,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 38964
+      "readableLine": 29129
     },
     {
       "symbol": "oj",
@@ -32,7 +32,7 @@
       "originalUtf8Start": 769421,
       "originalUtf8End": 769629,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 38987
+      "readableLine": 29152
     },
     {
       "symbol": "Wd",
@@ -40,7 +40,7 @@
       "originalUtf8Start": 769852,
       "originalUtf8End": 770071,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 39009
+      "readableLine": 29174
     },
     {
       "symbol": "c$",
@@ -48,7 +48,7 @@
       "originalUtf8Start": 770071,
       "originalUtf8End": 770509,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 39016
+      "readableLine": 29181
     },
     {
       "symbol": "kv",
@@ -56,7 +56,7 @@
       "originalUtf8Start": 770509,
       "originalUtf8End": 770842,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 39031
+      "readableLine": 29196
     },
     {
       "symbol": "lj",
@@ -64,7 +64,7 @@
       "originalUtf8Start": 770842,
       "originalUtf8End": 772812,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 39046
+      "readableLine": 29211
     },
     {
       "symbol": "u7",
@@ -72,7 +72,7 @@
       "originalUtf8Start": 804503,
       "originalUtf8End": 806879,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 41000
+      "readableLine": 31165
     },
     {
       "symbol": "g7",
@@ -80,7 +80,7 @@
       "originalUtf8Start": 814432,
       "originalUtf8End": 814498,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 41576
+      "readableLine": 31741
     },
     {
       "symbol": "y7",
@@ -88,7 +88,7 @@
       "originalUtf8Start": 814498,
       "originalUtf8End": 814563,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 41579
+      "readableLine": 31744
     },
     {
       "symbol": "b7",
@@ -96,7 +96,7 @@
       "originalUtf8Start": 817392,
       "originalUtf8End": 817690,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 41731
+      "readableLine": 31896
     },
     {
       "symbol": "_j",
@@ -104,7 +104,7 @@
       "originalUtf8Start": 817897,
       "originalUtf8End": 818235,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 41756
+      "readableLine": 31921
     },
     {
       "symbol": "w7",
@@ -112,7 +112,7 @@
       "originalUtf8Start": 819724,
       "originalUtf8End": 823343,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 41844
+      "readableLine": 32009
     },
     {
       "symbol": "E7",
@@ -120,7 +120,7 @@
       "originalUtf8Start": 823423,
       "originalUtf8End": 839926,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 41973
+      "readableLine": 32138
     },
     {
       "symbol": "_7",
@@ -128,7 +128,7 @@
       "originalUtf8Start": 839926,
       "originalUtf8End": 839991,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 42815
+      "readableLine": 32980
     },
     {
       "symbol": "T7",
@@ -136,7 +136,7 @@
       "originalUtf8Start": 839991,
       "originalUtf8End": 842863,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 42819
+      "readableLine": 32984
     },
     {
       "symbol": "k7",
@@ -144,7 +144,7 @@
       "originalUtf8Start": 842863,
       "originalUtf8End": 845312,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 42922
+      "readableLine": 33087
     },
     {
       "symbol": "j7",
@@ -152,7 +152,7 @@
       "originalUtf8Start": 845312,
       "originalUtf8End": 847713,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 43022
+      "readableLine": 33187
     },
     {
       "symbol": "C7",
@@ -160,7 +160,7 @@
       "originalUtf8Start": 852480,
       "originalUtf8End": 859769,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 43300
+      "readableLine": 33378
     },
     {
       "symbol": "N7",
@@ -168,7 +168,7 @@
       "originalUtf8Start": 859852,
       "originalUtf8End": 871099,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 43647
+      "readableLine": 33725
     },
     {
       "symbol": "O7",
@@ -176,7 +176,7 @@
       "originalUtf8Start": 871099,
       "originalUtf8End": 873461,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 44142
+      "readableLine": 33778
     },
     {
       "symbol": "L7",
@@ -184,7 +184,7 @@
       "originalUtf8Start": 878734,
       "originalUtf8End": 893032,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 44466
+      "readableLine": 34102
     },
     {
       "symbol": "P7",
@@ -192,7 +192,7 @@
       "originalUtf8Start": 893032,
       "originalUtf8End": 901228,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 45088
+      "readableLine": 34158
     },
     {
       "symbol": "U7",
@@ -200,7 +200,7 @@
       "originalUtf8Start": 901228,
       "originalUtf8End": 907788,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 45434
+      "readableLine": 34183
     },
     {
       "symbol": "z7",
@@ -208,7 +208,7 @@
       "originalUtf8Start": 907788,
       "originalUtf8End": 912637,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 45746
+      "readableLine": 34190
     },
     {
       "symbol": "$7",
@@ -216,7 +216,7 @@
       "originalUtf8Start": 914639,
       "originalUtf8End": 918416,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 46045
+      "readableLine": 34479
     },
     {
       "symbol": "I7",
@@ -224,7 +224,7 @@
       "originalUtf8Start": 918416,
       "originalUtf8End": 919377,
       "readableFile": "recovered/index.pretty.js",
-      "readableLine": 46202
+      "readableLine": 34636
     }
   ]
 }
