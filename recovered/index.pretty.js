@@ -227,6 +227,50 @@ function machviewNextServer(servers, current, failed) {
   return servers.slice(index + 1).find((server) => !failed.has(server.id)) ?? null;
 }
 
+function machviewPlayerSources({ servers, selected, choose, active, fallback }) {
+  const primary = servers.filter((item) => !item.backup),
+    backups = servers.filter((item) => item.backup);
+  const button = (item) =>
+    m.jsx(
+      "button",
+      {
+        type: "button",
+        className: "mv-server-button",
+        "aria-pressed": selected === item.id,
+        onClick: () => choose(item.id),
+        children: item.name,
+      },
+      item.id,
+    );
+  return m.jsxs("div", {
+    className: "mv-player-source-controls",
+    children: [
+      m.jsxs("div", {
+        className: "mv-player-status",
+        children: [
+          m.jsx("p", { role: "status", "aria-live": "polite", children: fallback.text }),
+          active &&
+            m.jsx("button", {
+              type: "button",
+              onClick: fallback.exhausted ? fallback.retry : fallback.next,
+              children: fallback.exhausted ? "Try again" : "Try next server",
+            }),
+        ],
+      }),
+      m.jsx("div", { className: "mv-player-primary", children: primary.map(button) }),
+      backups.length > 0 &&
+        m.jsxs("details", {
+          className: "mv-player-backups",
+          open: backups.some((item) => item.id === selected),
+          children: [
+            m.jsx("summary", { children: `Backup sources (${backups.length})` }),
+            m.jsx("div", { className: "mv-player-backup-buttons", children: backups.map(button) }),
+          ],
+        }),
+    ],
+  });
+}
+
 function machviewUsePlayerFallback({
   servers,
   server,
@@ -32004,6 +32048,26 @@ const Nd = [
     { id: "vidora", label: "Vidora" },
     { id: "embedwave", label: "EmbedWave" },
     { id: "autoembed", label: "AutoEmbed" },
+    { id: "bingeapi", label: "BingeAPI", backup: !0 },
+    { id: "screenscape", label: "ScreenScape", backup: !0 },
+    { id: "pstream", label: "PStream", backup: !0 },
+    { id: "viduki1", label: "Viduki 1", backup: !0 },
+    { id: "viduki2", label: "Viduki 2", backup: !0 },
+    { id: "viduki3", label: "Viduki 3", backup: !0 },
+    { id: "vidyst", label: "Vidy", backup: !0 },
+    { id: "vidzee", label: "VidZee", backup: !0 },
+    { id: "vidspark", label: "VidSpark", backup: !0 },
+    { id: "vidlux", label: "VidLux", backup: !0 },
+    { id: "vidflixclub", label: "VidFlix Club", backup: !0 },
+    { id: "superembed", label: "SuperEmbed", backup: !0 },
+    { id: "vidsrc", label: "VidSrc.to", backup: !0 },
+    { id: "cinemaos", label: "CinemaOS", backup: !0 },
+    { id: "mapple", label: "Mapple", backup: !0 },
+    { id: "vidsuper", label: "VidSuper", backup: !0 },
+    { id: "primesrc", label: "PrimeSrc", backup: !0 },
+    { id: "vidrock-mirror", label: "VidRock mirror", backup: !0 },
+    { id: "vidbolt-mirror", label: "VidBolt mirror", backup: !0 },
+    { id: "vidsrcme-mirror", label: "VidSrc mirror", backup: !0 },
   ].map((t, e) => ({ ...t, name: t.label ?? `Server ${e + 1}` })),
   x7 = { sandbox: !0 };
 function w7(t, e, n, r = 1, a = 1, l = 0) {
@@ -32126,6 +32190,72 @@ function w7(t, e, n, r = 1, a = 1, l = 0) {
       return e === "movie"
         ? `https://autoembed.me/movie/tmdb/${n}`
         : `https://autoembed.me/tv/tmdb/${n}-${c}-${d}`;
+    case "bingeapi":
+      return e === "movie"
+        ? `https://bingeapi.st/embed/movie/${n}?theme=dark&color=e5e1d8`
+        : `https://bingeapi.st/embed/tv/${n}/${c}/${d}?theme=dark&color=e5e1d8`;
+    case "screenscape":
+      return e === "movie"
+        ? `https://nxsha.screenscape.me/embed?tmdb=${n}&type=movie&lan=eng`
+        : `https://nxsha.screenscape.me/embed?tmdb=${n}&type=tv&s=${c}&e=${d}&lan=eng`;
+    case "pstream":
+      return e === "movie"
+        ? `https://embed.pstream.cfd/movie/${n}`
+        : `https://embed.pstream.cfd/tv/${n}/${c}/${d}`;
+    case "viduki1":
+      return e === "movie"
+        ? `https://viduki.net/1/movie/${n}?color=e5e1d8`
+        : `https://viduki.net/1/tv/${n}/${c}/${d}?color=e5e1d8`;
+    case "viduki2":
+      return e === "movie"
+        ? `https://viduki.net/2/movie/${n}?color=e5e1d8`
+        : `https://viduki.net/2/tv/${n}/${c}/${d}?color=e5e1d8`;
+    case "viduki3":
+      return e === "movie"
+        ? `https://viduki.net/3/movie/${n}?color=e5e1d8`
+        : `https://viduki.net/3/tv/${n}/${c}/${d}?color=e5e1d8`;
+    case "vidyst":
+      return e === "movie" ? `https://vidy.st/movie/${n}` : `https://vidy.st/tv/${n}/${c}/${d}`;
+    case "vidzee":
+      return e === "movie"
+        ? `https://player.vidzee.wtf/embed/movie/${n}`
+        : `https://player.vidzee.wtf/embed/tv/${n}/${c}/${d}`;
+    case "vidspark":
+      return e === "movie"
+        ? `https://vidspark.to/movie/${n}`
+        : `https://vidspark.to/tv/${n}/${c}/${d}`;
+    case "vidlux":
+      return e === "movie"
+        ? `https://vidlux.site/embed/movie/${n}`
+        : `https://vidlux.site/embed/tv/${n}/${c}/${d}`;
+    case "vidflixclub":
+      return e === "movie"
+        ? `https://vidflix.club/movie/${n}`
+        : `https://vidflix.club/tv/${n}/${c}/${d}`;
+    case "superembed":
+      return e === "movie"
+        ? `https://multiembed.mov/?video_id=${n}&tmdb=1`
+        : `https://multiembed.mov/?video_id=${n}&tmdb=1&s=${c}&e=${d}`;
+    case "vidsrc":
+      return e === "movie"
+        ? `https://vidsrc.to/embed/movie/${n}`
+        : `https://vidsrc.to/tv/${n}/${c}/${d}`;
+    case "primesrc":
+      return e === "movie"
+        ? `https://primesrc.me/embed/movie?tmdb=${n}`
+        : `https://primesrc.me/embed/tv?tmdb=${n}&season=${c}&episode=${d}`;
+    case "vidrock-mirror":
+      return e === "movie"
+        ? `https://vidrock.to/movie/${n}`
+        : `https://vidrock.to/tv/${n}/${c}/${d}`;
+    case "vidbolt-mirror":
+      return e === "movie"
+        ? `https://vidbolt.xyz/movie/${n}`
+        : `https://vidbolt.xyz/tv/${n}/${c}/${d}`;
+    case "vidsrcme-mirror":
+      return e === "movie"
+        ? `https://vidsrcme.ru/embed/movie?tmdb=${n}`
+        : `https://vidsrcme.ru/embed/tv?tmdb=${n}&season=${c}&episode=${d}`;
     default:
       return `https://player.cinezo.live/embed/movie/${n}`;
   }
@@ -32532,36 +32662,13 @@ function E7({ movieId: t }) {
               children: [
                 m.jsx("div", {
                   className: "flex flex-wrap gap-2 mb-4",
-                  children: [
-                    m.jsxs("div", {
-                      className: "mv-player-status",
-                      children: [
-                        m.jsx("p", {
-                          role: "status",
-                          "aria-live": "polite",
-                          children: mvFallback.text,
-                        }),
-                        V &&
-                          m.jsx("button", {
-                            type: "button",
-                            onClick: mvFallback.exhausted ? mvFallback.retry : mvFallback.next,
-                            children: mvFallback.exhausted ? "Try again" : "Try next server",
-                          }),
-                      ],
-                    }),
-                    ...Nd.map((ee) =>
-                      m.jsx(
-                        "button",
-                        {
-                          onClick: () => mvFallback.choose(ee.id),
-                          className: `px-4 py-1.5 text-xs font-semibold rounded-sm border transition-colors ${L === ee.id ? "bg-red-600 text-white border-red-600" : "bg-white/5 text-white/50 border-white/10 hover:bg-white/10 hover:text-white"}`,
-                          children: ee.name,
-                          "aria-pressed": L === ee.id,
-                        },
-                        ee.id,
-                      ),
-                    ),
-                  ],
+                  children: m.jsx(machviewPlayerSources, {
+                    servers: Nd,
+                    selected: L,
+                    choose: mvFallback.choose,
+                    active: V,
+                    fallback: mvFallback,
+                  }),
                 }),
                 k === "tv" &&
                   (T == null ? void 0 : T.episodes) &&
@@ -34475,6 +34582,26 @@ const B7 = [
   { id: "vidora", name: "Vidora" },
   { id: "embedwave", name: "EmbedWave" },
   { id: "autoembed", name: "AutoEmbed" },
+  { id: "bingeapi", name: "BingeAPI", backup: !0 },
+  { id: "screenscape", name: "ScreenScape", backup: !0 },
+  { id: "pstream", name: "PStream", backup: !0 },
+  { id: "viduki1", name: "Viduki 1", backup: !0 },
+  { id: "viduki2", name: "Viduki 2", backup: !0 },
+  { id: "viduki3", name: "Viduki 3", backup: !0 },
+  { id: "vidyst", name: "Vidy", backup: !0 },
+  { id: "vidzee", name: "VidZee", backup: !0 },
+  { id: "vidspark", name: "VidSpark", backup: !0 },
+  { id: "vidlux", name: "VidLux", backup: !0 },
+  { id: "vidflixclub", name: "VidFlix Club", backup: !0 },
+  { id: "superembed", name: "SuperEmbed", backup: !0 },
+  { id: "vidsrc", name: "VidSrc.to", backup: !0 },
+  { id: "cinemaos", name: "CinemaOS", backup: !0 },
+  { id: "mapple", name: "Mapple", backup: !0 },
+  { id: "vidsuper", name: "VidSuper", backup: !0 },
+  { id: "primesrc", name: "PrimeSrc", backup: !0 },
+  { id: "vidrock-mirror", name: "VidRock mirror", backup: !0 },
+  { id: "vidbolt-mirror", name: "VidBolt mirror", backup: !0 },
+  { id: "vidsrcme-mirror", name: "VidSrc mirror", backup: !0 },
 ];
 function $7() {
   const { prefs: t, update: e } = _j();

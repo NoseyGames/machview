@@ -66,7 +66,7 @@ for(const p of providers){
           const ids=new Set(array.elements.map(e=>e.properties.find(p=>p.key?.name==='id')?.value?.value));
           const missing=providers.filter(p=>!ids.has(p.id));
           if(missing.length){
-            const elements=missing.map(p=>'{id:'+JSON.stringify(p.id)+','+(node.id.name==='Nd'?'label':'name')+':'+JSON.stringify(p.name)+'}');
+            const elements=missing.map(p=>'{id:'+JSON.stringify(p.id)+','+(node.id.name==='Nd'?'label':'name')+':'+JSON.stringify(p.name)+(p.group==='backup'?',backup:!0':'')+'}');
             const at=array.elements.length?array.elements.at(-1).end:array.start+1;
             edits.push({start:at,end:at,value:(array.elements.length?',':'')+elements.join(',')});
           }
@@ -93,7 +93,7 @@ for(const p of providers){
       walk(ast);
       if(serviceEdits!==1) throw new Error('Expected the TMDB service configuration replacement');
       if(modifiedProviderBindings.length!==2)throw new Error('Expected watch and settings provider lists');
-      patches.push({kind:'additional-player-integrations',providers:providers.map(p=>({id:p.id,name:p.name,documentation:p.documentation})),lists:modifiedProviderBindings,details:'Added documented movie/TV URL cases and matching watch/settings entries.'});
+      patches.push({kind:'additional-player-integrations',providers:providers.map(p=>({id:p.id,name:p.name,documentation:p.documentation,evidence:p.evidence||'provider documentation',group:p.group||'original addition'})),lists:modifiedProviderBindings,details:'Appended public movie/TV embed templates and matching source entries. Backup entries follow the original 27 sources. Documented and source-observed endpoints are distinguished; playback availability is not established.'});
       const policy=adPolicy(ast,original);
       edits.push(...policy.edits);
       patches.push(policy.patch);

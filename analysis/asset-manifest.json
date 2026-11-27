@@ -23,7 +23,7 @@
       "status": 200,
       "discovery": "browser-response",
       "originalSha256": "fbf25980abe438141e43104620d6c487805491ba41981ae8d23dccd51eeed3f1",
-      "repositorySha256": "3dca790f8a2e9e976673fe7562b97e2ec3ac816345a6675b2de13f61a7de3ffc",
+      "repositorySha256": "d9e3c2f05914f3f0d55665f8c8fe04495c4cf9b92a6b3b27d46301bec6885d43",
       "modified": true
     },
     {
@@ -240,8 +240,8 @@
     },
     {
       "path": "machview.css",
-      "bytes": 7359,
-      "repositorySha256": "d1c39854156ed5b96b42de186213533b74543b6787de2efd011e3b615ede4d3f",
+      "bytes": 8245,
+      "repositorySha256": "ecc07b592a4f06da09cf1c32b6f257f69c31aa51ca4c739fa00ab5233ca7ec57",
       "source": "brand/machview.css"
     },
     {
@@ -340,22 +340,170 @@
         {
           "id": "vidrock",
           "name": "VidRock",
-          "documentation": "https://vidrock.net/"
+          "documentation": "https://vidrock.net/",
+          "evidence": "provider documentation",
+          "group": "original addition"
         },
         {
           "id": "vidora",
           "name": "Vidora",
-          "documentation": "https://vidora.ac/"
+          "documentation": "https://vidora.ac/",
+          "evidence": "provider documentation",
+          "group": "original addition"
         },
         {
           "id": "embedwave",
           "name": "EmbedWave",
-          "documentation": "https://embedwave.cc/docs"
+          "documentation": "https://embedwave.cc/docs",
+          "evidence": "provider documentation",
+          "group": "original addition"
         },
         {
           "id": "autoembed",
           "name": "AutoEmbed",
-          "documentation": "https://autoembed.me/"
+          "documentation": "https://autoembed.me/",
+          "evidence": "provider documentation",
+          "group": "original addition"
+        },
+        {
+          "id": "bingeapi",
+          "name": "BingeAPI",
+          "documentation": "https://bingeapi.com/docs/",
+          "evidence": "provider documentation",
+          "group": "backup"
+        },
+        {
+          "id": "screenscape",
+          "name": "ScreenScape",
+          "documentation": "https://cineshine.org/",
+          "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+          "group": "backup"
+        },
+        {
+          "id": "pstream",
+          "name": "PStream",
+          "documentation": "https://cineshine.org/",
+          "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+          "group": "backup"
+        },
+        {
+          "id": "viduki1",
+          "name": "Viduki 1",
+          "documentation": "https://cineshine.org/",
+          "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+          "group": "backup"
+        },
+        {
+          "id": "viduki2",
+          "name": "Viduki 2",
+          "documentation": "https://cineshine.org/",
+          "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+          "group": "backup"
+        },
+        {
+          "id": "viduki3",
+          "name": "Viduki 3",
+          "documentation": "https://cineshine.org/",
+          "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+          "group": "backup"
+        },
+        {
+          "id": "vidyst",
+          "name": "Vidy",
+          "documentation": "https://cineshine.org/",
+          "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+          "group": "backup"
+        },
+        {
+          "id": "vidzee",
+          "name": "VidZee",
+          "documentation": "https://cineshine.org/",
+          "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+          "group": "backup"
+        },
+        {
+          "id": "vidspark",
+          "name": "VidSpark",
+          "documentation": "https://cineshine.org/",
+          "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+          "group": "backup"
+        },
+        {
+          "id": "vidlux",
+          "name": "VidLux",
+          "documentation": "https://cineshine.org/",
+          "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+          "group": "backup"
+        },
+        {
+          "id": "vidflixclub",
+          "name": "VidFlix Club",
+          "documentation": "https://cineshine.org/",
+          "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+          "group": "backup"
+        },
+        {
+          "id": "superembed",
+          "name": "SuperEmbed",
+          "documentation": "https://cineshine.org/",
+          "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+          "group": "backup"
+        },
+        {
+          "id": "vidsrc",
+          "name": "VidSrc.to",
+          "documentation": "https://cineshine.org/",
+          "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+          "group": "backup"
+        },
+        {
+          "id": "cinemaos",
+          "name": "CinemaOS",
+          "documentation": "https://cineshine.org/",
+          "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+          "group": "backup"
+        },
+        {
+          "id": "mapple",
+          "name": "Mapple",
+          "documentation": "https://cineshine.org/",
+          "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+          "group": "backup"
+        },
+        {
+          "id": "vidsuper",
+          "name": "VidSuper",
+          "documentation": "https://cineshine.org/",
+          "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+          "group": "backup"
+        },
+        {
+          "id": "primesrc",
+          "name": "PrimeSrc",
+          "documentation": "https://primesrc.me/",
+          "evidence": "provider documentation; TVMaze episode numbering may differ from TMDB",
+          "group": "backup"
+        },
+        {
+          "id": "vidrock-mirror",
+          "name": "VidRock mirror",
+          "documentation": "https://cineshine.org/",
+          "evidence": "alternate host from the user-supplied provider directory; playback unverified",
+          "group": "backup"
+        },
+        {
+          "id": "vidbolt-mirror",
+          "name": "VidBolt mirror",
+          "documentation": "https://cineshine.org/",
+          "evidence": "alternate host from the user-supplied provider directory; playback unverified",
+          "group": "backup"
+        },
+        {
+          "id": "vidsrcme-mirror",
+          "name": "VidSrc mirror",
+          "documentation": "https://vidsrc.sh/",
+          "evidence": "alternate domain listed by VidSrc and movie endpoint observed in the user-supplied MovieOrca report; playback unverified",
+          "group": "backup"
         }
       ],
       "lists": [
@@ -366,9 +514,29 @@
             "vidrock",
             "vidora",
             "embedwave",
-            "autoembed"
+            "autoembed",
+            "bingeapi",
+            "screenscape",
+            "pstream",
+            "viduki1",
+            "viduki2",
+            "viduki3",
+            "vidyst",
+            "vidzee",
+            "vidspark",
+            "vidlux",
+            "vidflixclub",
+            "superembed",
+            "vidsrc",
+            "cinemaos",
+            "mapple",
+            "vidsuper",
+            "primesrc",
+            "vidrock-mirror",
+            "vidbolt-mirror",
+            "vidsrcme-mirror"
           ],
-          "total": 27
+          "total": 47
         },
         {
           "binding": "B7",
@@ -377,12 +545,32 @@
             "vidrock",
             "vidora",
             "embedwave",
-            "autoembed"
+            "autoembed",
+            "bingeapi",
+            "screenscape",
+            "pstream",
+            "viduki1",
+            "viduki2",
+            "viduki3",
+            "vidyst",
+            "vidzee",
+            "vidspark",
+            "vidlux",
+            "vidflixclub",
+            "superembed",
+            "vidsrc",
+            "cinemaos",
+            "mapple",
+            "vidsuper",
+            "primesrc",
+            "vidrock-mirror",
+            "vidbolt-mirror",
+            "vidsrcme-mirror"
           ],
-          "total": 27
+          "total": 47
         }
       ],
-      "details": "Added documented movie/TV URL cases and matching watch/settings entries."
+      "details": "Appended public movie/TV embed templates and matching source entries. Backup entries follow the original 27 sources. Documented and source-observed endpoints are distinguished; playback availability is not established."
     },
     {
       "kind": "ad-removal",
@@ -433,7 +621,6 @@
       "counts": {
         "selection": 1,
         "frames": 2,
-        "buttons": 1,
         "serverList": 1,
         "settings": 1
       },

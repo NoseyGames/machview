@@ -9,7 +9,8 @@ const servers = [
   { id: 'vidstuck', name: 'Server 3' }
 ];
 
-function harness() {
+function harness(serverList = servers) {
+  const servers = serverList;
   const listeners = new Set(), slots = [], effects = [];
   let cursor = 0, current, frame, loading = true, server = servers[0].id, attempt = 0, sessionKey = 'movie:1', active = true;
   const same = (a, b) => a && b && a.length === b.length && a.every((value, i) => value === b[i]);
@@ -125,6 +126,36 @@ test('inactive players ignore errors and effect cleanup removes all listeners', 
   h.inactive(); h.emit({ type: 'cinesrc:error' });
   assert.equal(h.listenerCount(), 0); assert.equal(h.state.server, 'cinesrc');
   h.dispose(); assert.equal(h.listenerCount(), 0);
+});
+
+test('BingeAPI player errors advance once; server changes and buffering do not', () => {
+  const h=harness([{id:'bingeapi',name:'BingeAPI'},{id:'screenscape',name:'ScreenScape'}]);
+  for(const event of ['serverchange','buffering','pause'])h.emit({source:'bingeapi_player',event,info:'Fixture server'});
+  assert.equal(h.state.server,'bingeapi');
+  h.emit({source:'bingeapi_player',event:'play',info:null});h.render();
+  assert.equal(h.state.text,'Playing on BingeAPI');
+  h.emit({source:'bingeapi_player',event:'error',info:'No sources for this title'});
+  h.emit({source:'bingeapi_player',event:'error',info:'Duplicate'});
+  assert.equal(h.state.server,'screenscape');assert.equal(h.state.attempt,1);
+  h.dispose();
+});
+
+test('the actual 47-source chain reaches all 20 backups in order and never wraps', () => {
+  const {parse}=require('@babel/parser');
+  const code=fs.readFileSync(require('node:path').join(__dirname,'../public/assets/index-zgnjBjUh.js'),'utf8');
+  const bindings=parse(code,{sourceType:'module'}).program.body.filter(node=>node.type==='VariableDeclaration').flatMap(node=>node.declarations);
+  const registry=bindings.find(item=>item.id?.name==='Nd').init;
+  const actual=vm.runInNewContext('('+code.slice(registry.start,registry.end)+')');
+  assert.equal(actual.length,47);assert.equal(actual.filter(item=>item.backup).length,20);
+  const h=harness(actual);
+  for(const server of actual){
+    assert.equal(h.state.server,server.id);
+    h.emit(server.id==='cinesrc'?{type:'cinesrc:error'}:{type:'PLAYER_EVENT',data:{event:'not_found'}});
+    h.render();
+  }
+  assert.equal(h.state.server,actual.at(-1).id);assert.equal(h.state.exhausted,true);
+  h.state.retry();h.render();assert.equal(h.state.server,'cinesrc');assert.equal(h.state.exhausted,false);
+  h.dispose();
 });
 
 test('provider-specific messages do not impersonate another provider and payload size is bounded', () => {

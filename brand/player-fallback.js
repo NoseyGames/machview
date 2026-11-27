@@ -27,6 +27,16 @@ function machviewNextServer(servers, current, failed) {
   return servers.slice(index + 1).find(server => !failed.has(server.id)) ?? null;
 }
 
+function machviewPlayerSources({servers, selected, choose, active, fallback}) {
+  const primary=servers.filter(item=>!item.backup), backups=servers.filter(item=>item.backup);
+  const button=item=>m.jsx("button",{type:"button",className:"mv-server-button","aria-pressed":selected===item.id,onClick:()=>choose(item.id),children:item.name},item.id);
+  return m.jsxs("div",{className:"mv-player-source-controls",children:[
+    m.jsxs("div",{className:"mv-player-status",children:[m.jsx("p",{role:"status","aria-live":"polite",children:fallback.text}),active&&m.jsx("button",{type:"button",onClick:fallback.exhausted?fallback.retry:fallback.next,children:fallback.exhausted?"Try again":"Try next server"})]}),
+    m.jsx("div",{className:"mv-player-primary",children:primary.map(button)}),
+    backups.length>0&&m.jsxs("details",{className:"mv-player-backups",open:backups.some(item=>item.id===selected),children:[m.jsx("summary",{children:`Backup sources (${backups.length})`}),m.jsx("div",{className:"mv-player-backup-buttons",children:backups.map(button)})]})
+  ]});
+}
+
 function machviewUsePlayerFallback({ servers, server, selectServer, active, source, sessionKey, attempt, setLoading }) {
   const frameRef = E.useRef(null);
   const failures = E.useRef({ sessionKey, ids: new Set() });

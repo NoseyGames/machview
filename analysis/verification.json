@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-11-27T22:17:10.218Z",
+  "startedAt": "2026-11-27T23:21:34.156Z",
   "checks": [
     {
       "name": "Captured and generated repository asset hashes",
@@ -10,7 +10,7 @@
     {
       "name": "Readable bundle AST matches runnable sanitized bundle",
       "passed": true,
-      "normalizedAstSha256": "f2f62b84387387073cc078aa302c274040826a29027d80dd6b29e094e2ea0b72"
+      "normalizedAstSha256": "9eb49d3feb8dd9403583c67d7aa0494fc497b71a7eee8c672f9b7767899af76b"
     },
     {
       "name": "Machview identity replaces source branding in application, metadata, and install manifest",
@@ -29,15 +29,31 @@
       "passed": true
     },
     {
-      "name": "Watch/settings registries contain the same 27 unique providers; four new movie and TV URL patterns match documentation",
+      "name": "47 unique sources retain the original 27 in order and append 20 backups; every added movie/TV URL matches its template",
       "passed": true,
-      "addedProviders": [
-        "vidrock",
-        "vidora",
-        "embedwave",
-        "autoembed"
+      "backupProviders": [
+        "bingeapi",
+        "screenscape",
+        "pstream",
+        "viduki1",
+        "viduki2",
+        "viduki3",
+        "vidyst",
+        "vidzee",
+        "vidspark",
+        "vidlux",
+        "vidflixclub",
+        "superembed",
+        "vidsrc",
+        "cinemaos",
+        "mapple",
+        "vidsuper",
+        "primesrc",
+        "vidrock-mirror",
+        "vidbolt-mirror",
+        "vidsrcme-mirror"
       ],
-      "urlCases": 8
+      "urlCases": 48
     },
     {
       "name": "SPA deep links and missing-asset handling",
@@ -101,11 +117,15 @@
         "passed": true
       },
       {
-        "name": "Movie watch page switches each of the four added iframe providers",
+        "name": "Movie watch page selects all 24 added sources, with 20 backups in an expandable group",
         "passed": true
       },
       {
-        "name": "TV watch page switches all four added providers and preserves season/episode",
+        "name": "Player errors advance through every appended backup, open the group automatically, stop at the end, and retry Server 1",
+        "passed": true
+      },
+      {
+        "name": "TV watch page selects all 24 added sources and retains season/episode in every URL",
         "passed": true
       },
       {
@@ -117,6 +137,10 @@
         "passed": true
       },
       {
+        "name": "Mobile backup group expands within 390px and does not load a player before Play",
+        "passed": true
+      },
+      {
         "name": "Machview mobile home fits a 390px viewport",
         "passed": true
       }
@@ -125,14 +149,32 @@
     "backendRequests": [],
     "blockedExternalOrigins": [
       "https://autoembed.me",
+      "https://bingeapi.st",
+      "https://cinemaos.tech",
       "https://cinesrc.st",
+      "https://embed.pstream.cfd",
       "https://embedwave.cc",
       "https://fonts.googleapis.com",
+      "https://mapple.uk",
+      "https://multiembed.mov",
+      "https://nxsha.screenscape.me",
+      "https://player.vidzee.wtf",
+      "https://primesrc.me",
+      "https://vidbolt.xyz",
+      "https://vidflix.club",
+      "https://vidlux.site",
       "https://vidora.ac",
-      "https://vidrock.net"
+      "https://vidrock.net",
+      "https://vidrock.to",
+      "https://vidspark.to",
+      "https://vidsrc.to",
+      "https://vidsrcme.ru",
+      "https://vidsuper.net",
+      "https://viduki.net",
+      "https://vidy.st"
     ],
     "browserVersion": "158.0.4370.45"
   },
   "passed": true,
-  "finishedAt": "2026-11-27T22:17:20.456Z"
+  "finishedAt": "2026-11-27T23:21:50.310Z"
 }

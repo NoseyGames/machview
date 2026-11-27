@@ -26,5 +26,185 @@
     "movie": "https://autoembed.me/movie/tmdb/{id}",
     "tv": "https://autoembed.me/tv/tmdb/{id}-{season}-{episode}",
     "documentation": "https://autoembed.me/"
+  },
+  {
+    "id": "bingeapi",
+    "name": "BingeAPI",
+    "movie": "https://bingeapi.st/embed/movie/{id}?theme=dark&color=e5e1d8",
+    "tv": "https://bingeapi.st/embed/tv/{id}/{season}/{episode}?theme=dark&color=e5e1d8",
+    "documentation": "https://bingeapi.com/docs/",
+    "evidence": "provider documentation",
+    "group": "backup"
+  },
+  {
+    "id": "screenscape",
+    "name": "ScreenScape",
+    "movie": "https://nxsha.screenscape.me/embed?tmdb={id}&type=movie&lan=eng",
+    "tv": "https://nxsha.screenscape.me/embed?tmdb={id}&type=tv&s={season}&e={episode}&lan=eng",
+    "documentation": "https://cineshine.org/",
+    "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+    "group": "backup"
+  },
+  {
+    "id": "pstream",
+    "name": "PStream",
+    "movie": "https://embed.pstream.cfd/movie/{id}",
+    "tv": "https://embed.pstream.cfd/tv/{id}/{season}/{episode}",
+    "documentation": "https://cineshine.org/",
+    "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+    "group": "backup"
+  },
+  {
+    "id": "viduki1",
+    "name": "Viduki 1",
+    "movie": "https://viduki.net/1/movie/{id}?color=e5e1d8",
+    "tv": "https://viduki.net/1/tv/{id}/{season}/{episode}?color=e5e1d8",
+    "documentation": "https://cineshine.org/",
+    "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+    "group": "backup"
+  },
+  {
+    "id": "viduki2",
+    "name": "Viduki 2",
+    "movie": "https://viduki.net/2/movie/{id}?color=e5e1d8",
+    "tv": "https://viduki.net/2/tv/{id}/{season}/{episode}?color=e5e1d8",
+    "documentation": "https://cineshine.org/",
+    "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+    "group": "backup"
+  },
+  {
+    "id": "viduki3",
+    "name": "Viduki 3",
+    "movie": "https://viduki.net/3/movie/{id}?color=e5e1d8",
+    "tv": "https://viduki.net/3/tv/{id}/{season}/{episode}?color=e5e1d8",
+    "documentation": "https://cineshine.org/",
+    "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+    "group": "backup"
+  },
+  {
+    "id": "vidyst",
+    "name": "Vidy",
+    "movie": "https://vidy.st/movie/{id}",
+    "tv": "https://vidy.st/tv/{id}/{season}/{episode}",
+    "documentation": "https://cineshine.org/",
+    "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+    "group": "backup"
+  },
+  {
+    "id": "vidzee",
+    "name": "VidZee",
+    "movie": "https://player.vidzee.wtf/embed/movie/{id}",
+    "tv": "https://player.vidzee.wtf/embed/tv/{id}/{season}/{episode}",
+    "documentation": "https://cineshine.org/",
+    "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+    "group": "backup"
+  },
+  {
+    "id": "vidspark",
+    "name": "VidSpark",
+    "movie": "https://vidspark.to/movie/{id}",
+    "tv": "https://vidspark.to/tv/{id}/{season}/{episode}",
+    "documentation": "https://cineshine.org/",
+    "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+    "group": "backup"
+  },
+  {
+    "id": "vidlux",
+    "name": "VidLux",
+    "movie": "https://vidlux.site/embed/movie/{id}",
+    "tv": "https://vidlux.site/embed/tv/{id}/{season}/{episode}",
+    "documentation": "https://cineshine.org/",
+    "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+    "group": "backup"
+  },
+  {
+    "id": "vidflixclub",
+    "name": "VidFlix Club",
+    "movie": "https://vidflix.club/movie/{id}",
+    "tv": "https://vidflix.club/tv/{id}/{season}/{episode}",
+    "documentation": "https://cineshine.org/",
+    "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+    "group": "backup"
+  },
+  {
+    "id": "superembed",
+    "name": "SuperEmbed",
+    "movie": "https://multiembed.mov/?video_id={id}&tmdb=1",
+    "tv": "https://multiembed.mov/?video_id={id}&tmdb=1&s={season}&e={episode}",
+    "documentation": "https://cineshine.org/",
+    "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+    "group": "backup"
+  },
+  {
+    "id": "vidsrc",
+    "name": "VidSrc.to",
+    "movie": "https://vidsrc.to/embed/movie/{id}",
+    "tv": "https://vidsrc.to/tv/{id}/{season}/{episode}",
+    "documentation": "https://cineshine.org/",
+    "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+    "group": "backup"
+  },
+  {
+    "id": "cinemaos",
+    "name": "CinemaOS",
+    "movie": "https://cinemaos.tech/player/{id}?theme=e5e1d8",
+    "tv": "https://cinemaos.tech/player/{id}/{season}/{episode}?theme=e5e1d8",
+    "documentation": "https://cineshine.org/",
+    "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+    "group": "backup"
+  },
+  {
+    "id": "mapple",
+    "name": "Mapple",
+    "movie": "https://mapple.uk/watch/movie/{id}",
+    "tv": "https://mapple.uk/watch/tv/{id}-{season}-{episode}",
+    "documentation": "https://cineshine.org/",
+    "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+    "group": "backup"
+  },
+  {
+    "id": "vidsuper",
+    "name": "VidSuper",
+    "movie": "https://vidsuper.net/movie/{id}",
+    "tv": "https://vidsuper.net/tv/{id}/{season}/{episode}",
+    "documentation": "https://cineshine.org/",
+    "evidence": "URL templates in the user-supplied provider directory; playback unverified",
+    "group": "backup"
+  },
+  {
+    "id": "primesrc",
+    "name": "PrimeSrc",
+    "movie": "https://primesrc.me/embed/movie?tmdb={id}",
+    "tv": "https://primesrc.me/embed/tv?tmdb={id}&season={season}&episode={episode}",
+    "documentation": "https://primesrc.me/",
+    "evidence": "provider documentation; TVMaze episode numbering may differ from TMDB",
+    "group": "backup"
+  },
+  {
+    "id": "vidrock-mirror",
+    "name": "VidRock mirror",
+    "movie": "https://vidrock.to/movie/{id}",
+    "tv": "https://vidrock.to/tv/{id}/{season}/{episode}",
+    "documentation": "https://cineshine.org/",
+    "evidence": "alternate host from the user-supplied provider directory; playback unverified",
+    "group": "backup"
+  },
+  {
+    "id": "vidbolt-mirror",
+    "name": "VidBolt mirror",
+    "movie": "https://vidbolt.xyz/movie/{id}",
+    "tv": "https://vidbolt.xyz/tv/{id}/{season}/{episode}",
+    "documentation": "https://cineshine.org/",
+    "evidence": "alternate host from the user-supplied provider directory; playback unverified",
+    "group": "backup"
+  },
+  {
+    "id": "vidsrcme-mirror",
+    "name": "VidSrc mirror",
+    "movie": "https://vidsrcme.ru/embed/movie?tmdb={id}",
+    "tv": "https://vidsrcme.ru/embed/tv?tmdb={id}&season={season}&episode={episode}",
+    "documentation": "https://vidsrc.sh/",
+    "evidence": "alternate domain listed by VidSrc and movie endpoint observed in the user-supplied MovieOrca report; playback unverified",
+    "group": "backup"
   }
 ]

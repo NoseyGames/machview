@@ -114,3 +114,12 @@ footer a:hover { color: var(--mv-accent); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+.mv-player-source-controls{width:100%;min-width:0}
+.mv-player-primary,.mv-player-backup-buttons{display:flex;flex-wrap:wrap;gap:8px}
+.mv-server-button{padding:6px 14px;border:1px solid #ffffff18;border-radius:4px;background:#ffffff09;color:#b8b7b1;font-family:inherit;font-size:12px;font-weight:600;line-height:1.5;transition:background .15s,color .15s,border-color .15s}
+.mv-server-button:hover{background:#ffffff12;color:#f0efeb}
+.mv-server-button[aria-pressed=true]{background:#e5e1d8;border-color:#e5e1d8;color:#101010}
+.mv-server-button:focus-visible,.mv-player-backups summary:focus-visible{outline:2px solid #e5e1d8;outline-offset:3px}
+.mv-player-backups{margin-top:16px;padding-top:14px;border-top:1px solid #ffffff12}
+.mv-player-backups summary{width:fit-content;color:#b8b7b1;cursor:pointer;font-size:12px;line-height:1.6}
+.mv-player-backups[open] summary{margin-bottom:12px}

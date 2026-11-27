@@ -1,6 +1,6 @@
 # Machview
 
-A dark movie and TV discovery interface with saved watchlists, 27 player sources, and app-owned ads removed. The Machview identity includes a new wordmark, M icon, install icons, placeholders, share image, and a charcoal/off-white theme. Browser titles, legal copy, installation instructions, exports, and client storage use the Machview name.
+A dark movie and TV discovery interface with saved watchlists, 47 player sources, and app-owned ads removed. The Machview identity includes a new wordmark, M icon, install icons, placeholders, share image, and a charcoal/off-white theme. Browser titles, legal copy, installation instructions, exports, and client storage use the Machview name.
 
 ## Homepage
 
@@ -43,7 +43,7 @@ Browser saves are specific to the browser and site address. JSON export/import p
 
 ## Added player sources
 
-Both the watch page and preferred-server Settings now contain **27 providers**, increased from 23. Four added integrations support movies and TV season/episode addressing using documented TMDB URL formats:
+The watch registry contains **47 sources**. The original 27 retain their order, starting with Server 1. Twenty appended entries form an expandable **Backup sources** group, which opens automatically when fallback reaches a backup. The full list is still manually selectable. The Settings registry contains the same IDs; playback always starts at Server 1.
 
 | Provider | Official endpoint documentation |
 | --- | --- |
@@ -52,7 +52,11 @@ Both the watch page and preferred-server Settings now contain **27 providers**, 
 | EmbedWave | https://embedwave.cc/docs |
 | AutoEmbed | https://autoembed.me/ |
 
-`provider-additions.json` is the shared source for the added URL templates and list entries. `npm run recover` applies these additions to the captured bundle and regenerates the readable copies. The provider documentation pages returned HTTP 200 during inspection. URL assembly, movie/TV switching, and preference persistence passed local browser checks with external playback blocked; this does not establish stream availability.
+The 20 backups are BingeAPI, ScreenScape, PStream, Viduki 1–3, Vidy, VidZee, VidSpark, VidLux, VidFlix Club, SuperEmbed, VidSrc.to, CinemaOS, Mapple, VidSuper, PrimeSrc, and alternate VidRock, VidBolt, and VidSrc hosts. Existing provider IDs are deduplicated; alternate domains remain separate named mirror entries. BingeAPI's internal servers are handled inside its own player, rather than being duplicated as individual Machview sources.
+
+`provider-additions.json` contains 24 additions: the four previous integrations above and the 20 backups. It records movie/TV templates, names, source links, evidence, and grouping. [BingeAPI](https://bingeapi.com/docs/) and [PrimeSrc](https://primesrc.me/) document their public embed routes. The remaining new templates come from the November 27 user-supplied directory of public CineShine/MovieOrca observations. Source-observed templates are labeled separately from provider documentation. PrimeSrc uses TVMaze episode numbering, which can differ from TMDB.
+
+No recovered TMDB keys, session-ticket APIs, blocked internal APIs, opaque delivery URLs, or site-specific scraper routes were added. The existing configured TMDB credential supplies catalog data. `npm run recover` applies source additions to the captured bundle and regenerates readable copies. Fixture checks cover URL assembly, movie/TV selection, and ordered fallback through every appended backup. These checks do not establish upstream playback availability or ads inside third-party players. The sandbox remains enabled; a provider may reject that restriction.
 
 ## Ads and player isolation
 
@@ -104,11 +108,11 @@ SEO adds route-specific HTML titles/descriptions and social previews, one canoni
 | `analysis/symbols.json` | Exact original UTF-8 byte ranges and readable line numbers for 28 named functions |
 | `analysis/routes.json` | 16 explicit routes and the wildcard fallback recovered from the route table |
 | `analysis/asset-manifest.json` | Original/committed SHA-256 identities, captured URLs, unavailable files, and modifications |
-| `provider-additions.json` | Four additional provider definitions, labels, URL templates, and documentation links |
+| `provider-additions.json` | 24 added source definitions, including 20 grouped backups, URL templates, and evidence links |
 | `analysis/service-inventory.json` | Recovered service field names, exposure classifications, and fingerprints; no literal values |
 | `analysis/service-validation.json` | Read-only TMDB token validation and untested-service status |
 | `analysis/provider-documentation.json` | Provider documentation inspection status and endpoint templates |
-| `analysis/verification.json` | Static integrity checks, eight new URL cases, and local browser scenarios covering provider switching and ad removal |
+| `analysis/verification.json` | Static integrity checks, 48 added movie/TV URL cases, and fixture browser scenarios covering selection, automatic fallback, storage, and ad removal |
 | `analysis/local-home.png` | Screenshot of the local frontend using clearly labeled synthetic metadata |
 | `analysis/machview-desktop.png` | Machview desktop preview with live TMDB artwork |
 | `analysis/machview-mobile.png` | Machview mobile layout with live TMDB artwork |
@@ -126,8 +130,8 @@ The full recovery process can be repeated with `npm run capture` followed by `np
 - All 19 committed capture-derived assets and 11 added public assets match their recorded repository hashes.
 - The original and sanitized bundle parse successfully. The readable bundle matches the runnable sanitized bundle after AST normalization that ignores source coordinates/comments and flattens associative logical-expression grouping.
 - The local server served all 16 explicit route deep links and returned 404 for a missing static asset.
-- The watch/settings registries contain the same 27 unique provider IDs, and all eight added movie/TV URL cases match the documented patterns.
-- All 15 browser scenarios passed with zero uncaught exceptions. Checks cover contained feature/catalog geometry, homepage search/keyboard focus, motion lifecycle/reduced motion, Machview branding across auth/install/legal/settings pages, storage import, mobile layout, navigation, preferences, guest bookmarks, source switching and ad-removal controls. Provider documents and catalog data are fixtures during these checks.
+- The watch/settings registries contain the same 47 unique source IDs. The original 27 remain in order, and all 48 added movie/TV URL cases match their configured templates.
+- The browser report records passing checks for contained feature/catalog geometry, homepage search/keyboard focus, motion lifecycle/reduced motion, branding, browser storage and JSON transfer, navigation, preferences, movie/TV source selection, automatic fallback through all 20 backups, and ad-removal controls. Catalog responses and player pages use fixtures; external video playback is blocked during these checks.
 - Visual QA used live TMDB artwork on desktop, mobile and reduced-motion mobile; no horizontal overflow or automated WCAG-tagged accessibility violations were found. Unnamed inherited icon controls were fixed. This is an automated check and visual review, not a full accessibility certification or throttled performance benchmark.
 
 Account and cloud/community features have been removed. Actual third-party video playback has not been validated. The Git repository contains no literal original service keys. The original REA semantic analysis hit its 1024 MiB worker limit; a focused analysis of extracted declarations completed, and complete-bundle syntax/provenance checks were performed separately. These historical limits are recorded in `analysis/rea-summary.json`.

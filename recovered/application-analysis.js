@@ -274,6 +274,72 @@ function w7(t, e, n, r = 1, a = 1, l = 0) {
       return e === "movie"
         ? `https://autoembed.me/movie/tmdb/${n}`
         : `https://autoembed.me/tv/tmdb/${n}-${c}-${d}`;
+    case "bingeapi":
+      return e === "movie"
+        ? `https://bingeapi.st/embed/movie/${n}?theme=dark&color=e5e1d8`
+        : `https://bingeapi.st/embed/tv/${n}/${c}/${d}?theme=dark&color=e5e1d8`;
+    case "screenscape":
+      return e === "movie"
+        ? `https://nxsha.screenscape.me/embed?tmdb=${n}&type=movie&lan=eng`
+        : `https://nxsha.screenscape.me/embed?tmdb=${n}&type=tv&s=${c}&e=${d}&lan=eng`;
+    case "pstream":
+      return e === "movie"
+        ? `https://embed.pstream.cfd/movie/${n}`
+        : `https://embed.pstream.cfd/tv/${n}/${c}/${d}`;
+    case "viduki1":
+      return e === "movie"
+        ? `https://viduki.net/1/movie/${n}?color=e5e1d8`
+        : `https://viduki.net/1/tv/${n}/${c}/${d}?color=e5e1d8`;
+    case "viduki2":
+      return e === "movie"
+        ? `https://viduki.net/2/movie/${n}?color=e5e1d8`
+        : `https://viduki.net/2/tv/${n}/${c}/${d}?color=e5e1d8`;
+    case "viduki3":
+      return e === "movie"
+        ? `https://viduki.net/3/movie/${n}?color=e5e1d8`
+        : `https://viduki.net/3/tv/${n}/${c}/${d}?color=e5e1d8`;
+    case "vidyst":
+      return e === "movie" ? `https://vidy.st/movie/${n}` : `https://vidy.st/tv/${n}/${c}/${d}`;
+    case "vidzee":
+      return e === "movie"
+        ? `https://player.vidzee.wtf/embed/movie/${n}`
+        : `https://player.vidzee.wtf/embed/tv/${n}/${c}/${d}`;
+    case "vidspark":
+      return e === "movie"
+        ? `https://vidspark.to/movie/${n}`
+        : `https://vidspark.to/tv/${n}/${c}/${d}`;
+    case "vidlux":
+      return e === "movie"
+        ? `https://vidlux.site/embed/movie/${n}`
+        : `https://vidlux.site/embed/tv/${n}/${c}/${d}`;
+    case "vidflixclub":
+      return e === "movie"
+        ? `https://vidflix.club/movie/${n}`
+        : `https://vidflix.club/tv/${n}/${c}/${d}`;
+    case "superembed":
+      return e === "movie"
+        ? `https://multiembed.mov/?video_id=${n}&tmdb=1`
+        : `https://multiembed.mov/?video_id=${n}&tmdb=1&s=${c}&e=${d}`;
+    case "vidsrc":
+      return e === "movie"
+        ? `https://vidsrc.to/embed/movie/${n}`
+        : `https://vidsrc.to/tv/${n}/${c}/${d}`;
+    case "primesrc":
+      return e === "movie"
+        ? `https://primesrc.me/embed/movie?tmdb=${n}`
+        : `https://primesrc.me/embed/tv?tmdb=${n}&season=${c}&episode=${d}`;
+    case "vidrock-mirror":
+      return e === "movie"
+        ? `https://vidrock.to/movie/${n}`
+        : `https://vidrock.to/tv/${n}/${c}/${d}`;
+    case "vidbolt-mirror":
+      return e === "movie"
+        ? `https://vidbolt.xyz/movie/${n}`
+        : `https://vidbolt.xyz/tv/${n}/${c}/${d}`;
+    case "vidsrcme-mirror":
+      return e === "movie"
+        ? `https://vidsrcme.ru/embed/movie?tmdb=${n}`
+        : `https://vidsrcme.ru/embed/tv?tmdb=${n}&season=${c}&episode=${d}`;
     default:
       return `https://player.cinezo.live/embed/movie/${n}`;
   }

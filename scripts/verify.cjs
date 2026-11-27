@@ -7,6 +7,9 @@ const {parse}=require('@babel/parser');
 const {chromium}=require('playwright-core');
 const vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
+const providerAdditions=JSON.parse(fs.readFileSync(path.join(root,'provider-additions.json'),'utf8'));
+const backups=providerAdditions.filter(provider=>provider.group==='backup');
+const providerUrl=(provider,type,id,season=1,episode=1)=>provider[type].replaceAll('{id}',String(id)).replaceAll('{season}',String(season)).replaceAll('{episode}',String(episode));
 const report={startedAt:new Date().toISOString(),checks:[],browser:{mode:'local frontend with synthetic API fixtures; external playback blocked',scenarios:[]}};
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
 const excluded=new Set(['start','end','loc','extra','leadingComments','trailingComments','innerComments','comments','errors']);
@@ -62,14 +65,16 @@ async function run(){
   const watch=declarations.find(n=>n.id?.name==='Nd').init.callee.object.elements;
   const settings=declarations.find(n=>n.id?.name==='B7').init.elements;
   const ids=a=>a.map(o=>o.properties.find(p=>p.key?.name==='id').value.value);
-  assert.equal(watch.length,27);assert.equal(settings.length,27);
-  assert.equal(new Set(ids(watch)).size,27);assert.equal(new Set(ids(settings)).size,27);
+  assert.equal(watch.length,47);assert.equal(settings.length,47);
+  assert.equal(new Set(ids(watch)).size,47);assert.equal(new Set(ids(settings)).size,47);
+  assert.deepEqual(ids(watch).slice(0,27),['cinesrc','vidbolt','vidstuck','moonflix','vidrift','cinezo','flaxmovies','moviesapi','vidlove','vidfast','filmu','videasy','vidcore','vaplayer','vares','vidking','vixsrc','vidnest','vidgod','vidsrcsu','1embed','vidsrcme','vidlink','vidrock','vidora','embedwave','autoembed']);
+  assert.equal(backups.length,20);
+  assert.deepEqual(ids(watch).slice(27),backups.map(provider=>provider.id));
   assert.deepEqual([...ids(watch)].sort(),[...ids(settings)].sort());
   const builder=parsed.program.body.find(n=>n.type==='FunctionDeclaration'&&n.id?.name==='w7');
   const playerUrl=vm.runInNewContext('('+code.slice(builder.start,builder.end)+')',{}, {timeout:1000});
-  const expected={vidrock:['https://vidrock.net/movie/123','https://vidrock.net/tv/123/2/3'],vidora:['https://vidora.ac/movie/123','https://vidora.ac/tv/123/2/3'],embedwave:['https://embedwave.cc/embed/movie/123','https://embedwave.cc/embed/tv/123/2/3'],autoembed:['https://autoembed.me/movie/tmdb/123','https://autoembed.me/tv/tmdb/123-2-3']};
-  for(const [id,urls] of Object.entries(expected)){assert.equal(playerUrl(id,'movie','123',2,3),urls[0]);assert.equal(playerUrl(id,'tv','123',2,3),urls[1])}
-  report.checks.push({name:'Watch/settings registries contain the same 27 unique providers; four new movie and TV URL patterns match documentation',passed:true,addedProviders:Object.keys(expected),urlCases:8});
+  for(const provider of providerAdditions)for(const type of ['movie','tv'])assert.equal(playerUrl(provider.id,type,'123',2,3),providerUrl(provider,type,'123',2,3),provider.id+' '+type);
+  report.checks.push({name:'47 unique sources retain the original 27 in order and append 20 backups; every added movie/TV URL matches its template',passed:true,backupProviders:backups.map(provider=>provider.id),urlCases:providerAdditions.length*2});
   const child=spawn(process.execPath,[path.join(root,'scripts/serve.cjs')],{cwd:root,env:{...process.env,PORT:'4174',SITE_URL:'http://127.0.0.1:4174',TMDB_READ_ACCESS_TOKEN:'verification-fixture-token'},stdio:'pipe',windowsHide:true});
   let logs='';child.stdout.on('data',b=>logs+=b);child.stderr.on('data',b=>logs+=b);
   const base='http://127.0.0.1:4174';
@@ -108,7 +113,10 @@ async function run(){
       }
       if(u.hostname==='image.tmdb.org')return route.fulfill({status:200,contentType:'image/svg+xml',body:fixtureSvg});
       blockedOrigins.add(u.origin);
-      if(route.request().isNavigationRequest())return route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Playback not exercised</title><p>External playback excluded from local verification.</p>'});
+      if(route.request().isNavigationRequest()){
+        const signal=u.hostname==='cinesrc.st'?{type:'cinesrc:error',error:'Fixture missing title'}:u.hostname==='bingeapi.st'?{source:'bingeapi_player',event:'error',info:'No sources for fixture title'}:{type:'PLAYER_EVENT',data:{event:'not_found'}};
+        return route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Playback not exercised</title><p>External playback excluded from local verification.</p><button id="fixture-fail">Report fixture failure</button><script>document.querySelector("#fixture-fail").onclick=()=>parent.postMessage('+JSON.stringify(signal)+',"'+base+'");</script>'});
+      }
       return route.abort();
     });
     const page=await context.newPage();
@@ -240,23 +248,38 @@ async function run(){
     try{await page.addScriptTag({url:'https://ads.example.test/loader.js'});}catch{cspBlocked=true}
     assert(cspBlocked);assert.equal(externalAdScriptRequests,0);
     report.browser.scenarios.push({name:'Legacy noAds:false cannot restore the ad loader; Play injects no external script; CSP blocks an injected external script',passed:true});
-    for(const [id,name] of [['vidrock','VidRock'],['vidora','Vidora'],['embedwave','EmbedWave'],['autoembed','AutoEmbed']]){
-      await page.getByRole('button',{name,exact:true}).click();
-      await page.waitForFunction(expected=>document.querySelector('iframe')?.src===expected,playerUrl(id,'movie','299534',1,1));
+    assert.equal(await page.locator('details.mv-player-backups').evaluate(element=>element.open),false);
+    for(const provider of providerAdditions){
+      if(provider.group==='backup'&&!await page.locator('details.mv-player-backups').evaluate(element=>element.open))await page.locator('details.mv-player-backups > summary').click();
+      await page.getByRole('button',{name:provider.name,exact:true}).click();
+      await page.waitForFunction(expected=>document.querySelector('iframe')?.src===expected,playerUrl(provider.id,'movie','299534',1,1));
       await assertFramePolicy();
     }
-    report.browser.scenarios.push({name:'Movie watch page switches each of the four added iframe providers',passed:true});
+    report.browser.scenarios.push({name:'Movie watch page selects all 24 added sources, with 20 backups in an expandable group',passed:true});
+    await page.getByRole('button',{name:'AutoEmbed',exact:true}).click();
+    for(const provider of backups){
+      await page.frameLocator('iframe[data-machview-player]').getByRole('button',{name:'Report fixture failure',exact:true}).click();
+      await page.waitForFunction(expected=>document.querySelector('iframe')?.src===expected,playerUrl(provider.id,'movie','299534',1,1));
+      assert.equal(await page.locator('details.mv-player-backups').evaluate(element=>element.open),true);
+      assert.equal(await page.getByRole('button',{name:provider.name,exact:true}).getAttribute('aria-pressed'),'true');
+    }
+    await page.frameLocator('iframe[data-machview-player]').getByRole('button',{name:'Report fixture failure',exact:true}).click();
+    await page.getByRole('button',{name:'Try again',exact:true}).click();
+    await page.waitForFunction(()=>document.querySelector('iframe')?.src.startsWith('https://cinesrc.st/'));
+    assert.equal(await page.locator('details.mv-player-backups').evaluate(element=>element.open),false);
+    report.browser.scenarios.push({name:'Player errors advance through every appended backup, open the group automatically, stop at the end, and retry Server 1',passed:true});
     await page.goto(base+'/watch/299534-tv?s=2&e=3',{waitUntil:'domcontentloaded'});
     await page.getByRole('heading',{name:'Recovery Fixture',exact:true}).first().waitFor();
     assert.equal(await page.locator('iframe').first().getAttribute('src'),'about:blank');
     await page.getByRole('button',{name:'Play',exact:true}).click();
     await page.waitForFunction(()=>document.querySelector('iframe')?.src.includes('/tv/'));
-    for(const [id,name] of [['vidrock','VidRock'],['vidora','Vidora'],['embedwave','EmbedWave'],['autoembed','AutoEmbed']]){
-      await page.getByRole('button',{name,exact:true}).click();
-      await page.waitForFunction(expected=>document.querySelector('iframe')?.src===expected,playerUrl(id,'tv','299534',2,3));
+    for(const provider of providerAdditions){
+      if(provider.group==='backup'&&!await page.locator('details.mv-player-backups').evaluate(element=>element.open))await page.locator('details.mv-player-backups > summary').click();
+      await page.getByRole('button',{name:provider.name,exact:true}).click();
+      await page.waitForFunction(expected=>document.querySelector('iframe')?.src===expected,playerUrl(provider.id,'tv','299534',2,3));
       await assertFramePolicy();
     }
-    report.browser.scenarios.push({name:'TV watch page switches all four added providers and preserves season/episode',passed:true});
+    report.browser.scenarios.push({name:'TV watch page selects all 24 added sources and retains season/episode in every URL',passed:true});
     await page.evaluate(()=>{const prefs=JSON.parse(localStorage.getItem('machview-player-prefs')||'{}');localStorage.setItem('machview-player-prefs',JSON.stringify({...prefs,playerLayout:'fullscreen',noAds:false}));});
     await page.goto(base+'/watch/299534',{waitUntil:'domcontentloaded'});
     await page.getByRole('button',{name:'Play',exact:true}).waitFor();
@@ -283,6 +306,14 @@ async function run(){
     }
     report.browser.scenarios.push({name:'Auth, installation, legal, and settings pages contain Machview identity with no legacy community/contact links',passed:true});
     await page.setViewportSize({width:390,height:844});
+    await page.evaluate(()=>{const prefs=JSON.parse(localStorage.getItem('machview-player-prefs')||'{}');localStorage.setItem('machview-player-prefs',JSON.stringify({...prefs,playerLayout:'default'}));});
+    await page.goto(base+'/watch/299534',{waitUntil:'domcontentloaded'});
+    await page.locator('details.mv-player-backups > summary').click();
+    assert.equal(await page.getByRole('button',{name:'BingeAPI',exact:true}).isVisible(),true);
+    assert.equal(await page.getByRole('button',{name:'VidSrc mirror',exact:true}).isVisible(),true);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Mobile backup controls overflow horizontally');
+    assert.equal(await page.locator('iframe').first().getAttribute('src'),'about:blank','Opening backup choices must not load a player before Play');
+    report.browser.scenarios.push({name:'Mobile backup group expands within 390px and does not load a player before Play',passed:true});
     await page.goto(base,{waitUntil:'domcontentloaded'});
     await page.getByRole('img',{name:'Machview',exact:true}).waitFor();
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Mobile page overflows horizontally');

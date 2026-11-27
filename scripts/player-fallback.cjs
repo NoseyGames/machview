@@ -7,7 +7,7 @@ module.exports = function playerFallback(code) {
   const player = ast.program.body.find(node => node.type === 'FunctionDeclaration' && node.id?.name === 'E7');
   if (!player) throw new Error('Watch controller binding was not found');
   const edits = [];
-  const counts = { selection: 0, frames: 0, buttons: 0, serverList: 0, settings: 0 };
+  const counts = { selection: 0, frames: 0, serverList: 0, settings: 0 };
   const prop = (node, key) => node.properties.find(item => (item.key?.name ?? item.key?.value) === key);
   function walk(node, scope) {
     if (!node || typeof node !== 'object') return;
@@ -35,19 +35,10 @@ module.exports = function playerFallback(code) {
       edits.push({ start: key.start, end: key.end, value: '(' + code.slice(key.start, key.end) + ')+"-"+mvAttempt' });
       counts.frames++;
     }
-    if (scope === 'E7' && node.type === 'CallExpression' && node.arguments[0]?.value === 'button') {
-      const properties = node.arguments[1];
-      const click = properties?.type === 'ObjectExpression' && prop(properties, 'onClick');
-      if (click && code.slice(click.value.start, click.value.end).includes('D(ee.id)')) {
-        edits.push({ start: click.value.start, end: click.value.end, value: '()=>mvFallback.choose(ee.id)' });
-        edits.push({ start: properties.end - 1, end: properties.end - 1, value: ',"aria-pressed":L===ee.id' });
-        counts.buttons++;
-      }
-    }
     if (scope === 'E7' && node.type === 'CallExpression' && node.callee?.type === 'MemberExpression' && node.callee.object?.name === 'Nd' && node.callee.property?.name === 'map') {
-      edits.push({ start: node.start, end: node.start, value: '[m.jsxs("div",{className:"mv-player-status",children:[m.jsx("p",{role:"status","aria-live":"polite",children:mvFallback.text}),V&&m.jsx("button",{type:"button",onClick:mvFallback.exhausted?mvFallback.retry:mvFallback.next,children:mvFallback.exhausted?"Try again":"Try next server"})]}),...' });
-      edits.push({ start: node.end, end: node.end, value: ']' });
+      edits.push({ start: node.start, end: node.end, value: 'm.jsx(machviewPlayerSources,{servers:Nd,selected:L,choose:mvFallback.choose,active:V,fallback:mvFallback})' });
       counts.serverList++;
+      return;
     }
     if (scope === '$7' && node.type === 'CallExpression' && node.arguments[0]?.name === 'Dd') {
       const properties = node.arguments[1];
@@ -66,7 +57,7 @@ module.exports = function playerFallback(code) {
   const returnNode = player.body.body.find(node => node.type === 'ReturnStatement');
   if (!returnNode) throw new Error('Watch return was not found');
   edits.push({ start: returnNode.start, end: returnNode.start, value: 'const mvFallback=machviewUsePlayerFallback({servers:Nd,server:L,selectServer:D,active:V,source:ge,sessionKey:mvSessionKey,attempt:mvAttempt,setLoading:$});\n' });
-  const expected = { selection: 1, frames: 2, buttons: 1, serverList: 1, settings: 1 };
+  const expected = { selection: 1, frames: 2, serverList: 1, settings: 1 };
   for (const [key, count] of Object.entries(expected)) if (counts[key] !== count) throw new Error('Player fallback patch count changed: ' + key + ' = ' + counts[key]);
   const helpers = fs.readFileSync(path.resolve(__dirname, '../brand/player-fallback.js'), 'utf8');
   for (const edit of edits.sort((a, b) => b.start - a.start)) code = code.slice(0, edit.start) + edit.value + code.slice(edit.end);
