@@ -4,8 +4,8 @@
   "description": "Movies, shows, your next watch.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#080a0c",
-  "theme_color": "#080a0c",
+  "background_color": "#101010",
+  "theme_color": "#101010",
   "icons": [
     {
       "src": "/icon-192.png",

@@ -1,3 +1,167 @@
+// Provider messages are interpreted only after the active frame's source and origin match.
+// CineSrc events: https://cinesrc.st/docs#events
+function machviewPlayerSignal(provider, input) {
+  let data = input;
+  if (typeof data === "string") {
+    if (data.length > 16384) return null;
+    try {
+      data = JSON.parse(data);
+    } catch {
+      return null;
+    }
+  }
+  if (!data || typeof data !== "object" || Array.isArray(data)) return null;
+  if (provider === "cinesrc" && data.type === "cinesrc:error") return "failed";
+  if (provider === "cinesrc" && data.type === "cinesrc:play") return "playing";
+  if (provider === "cinesrc" && data.type === "cinesrc:timeupdate" && Number(data.currentTime) > 0)
+    return "playing";
+  // Other embeds can opt into explicit, common player-event envelopes. Silence,
+  // buffering, autoplay rejection, and generic page messages are not failures.
+  const envelope = data.type === "PLAYER_EVENT" || data.type === "player_event";
+  const payload = envelope ? data.data : data;
+  if (!payload || typeof payload !== "object") return null;
+  const event = payload.event ?? payload.type;
+  if (
+    [
+      "error",
+      "player:error",
+      "playback_error",
+      "video_not_found",
+      "not_found",
+      "unavailable",
+      "source_error",
+      "media_error",
+    ].includes(event)
+  )
+    return "failed";
+  if (["play", "playing", "player:play"].includes(event)) return "playing";
+  return null;
+}
+
+function machviewNextServer(servers, current, failed) {
+  const index = servers.findIndex((server) => server.id === current);
+  if (index < 0) return null;
+  return servers.slice(index + 1).find((server) => !failed.has(server.id)) ?? null;
+}
+
+function machviewUsePlayerFallback({
+  servers,
+  server,
+  selectServer,
+  active,
+  source,
+  sessionKey,
+  attempt,
+  setLoading,
+}) {
+  const frameRef = E.useRef(null);
+  const failures = E.useRef({ sessionKey, ids: new Set() });
+  const attemptRef = E.useRef(null);
+  const [notice, setNotice] = E.useState(null);
+  if (failures.current.sessionKey !== sessionKey) failures.current = { sessionKey, ids: new Set() };
+  const attemptKey = JSON.stringify([sessionKey, server, attempt, source, active]);
+  if (attemptRef.current?.key !== attemptKey)
+    attemptRef.current = { key: attemptKey, failed: false };
+  const currentAttempt = attemptRef.current;
+  const label = servers.find((item) => item.id === server)?.name ?? "Selected server";
+  const fail = (reason = "error") => {
+    if (!active || attemptRef.current !== currentAttempt || currentAttempt.failed) return;
+    currentAttempt.failed = true;
+    failures.current.ids.add(server);
+    const next = machviewNextServer(servers, server, failures.current.ids);
+    if (next) {
+      setNotice({
+        sessionKey,
+        text:
+          reason === "manual"
+            ? `Trying ${next.name}.`
+            : `${label} couldn’t play this title. Trying ${next.name}.`,
+        exhausted: false,
+      });
+      setLoading(true);
+      selectServer(next.id);
+    } else {
+      setLoading(false);
+      setNotice({
+        sessionKey,
+        text: "No more servers to try. Choose another server or try again.",
+        exhausted: true,
+      });
+    }
+  };
+  E.useEffect(() => {
+    if (!active || !source) return;
+    let origin;
+    try {
+      origin = new URL(source).origin;
+    } catch {
+      return;
+    }
+    const message = (event) => {
+      const frame = frameRef.current;
+      if (
+        !frame ||
+        event.source !== frame.contentWindow ||
+        event.origin !== origin ||
+        frame.getAttribute("src") !== source
+      )
+        return;
+      if (attemptRef.current !== currentAttempt || currentAttempt.failed) return;
+      const signal = machviewPlayerSignal(server, event.data);
+      if (signal === "failed") fail();
+      if (signal === "playing") {
+        setLoading(false);
+        setNotice({ sessionKey, text: `Playing on ${label}`, exhausted: false });
+      }
+    };
+    window.addEventListener("message", message);
+    return () => window.removeEventListener("message", message);
+  }, [server, active, source, sessionKey, attempt, selectServer, setLoading]);
+  const choose = (id) => {
+    if (!servers.some((item) => item.id === id)) return;
+    currentAttempt.failed = true;
+    failures.current.ids.delete(id);
+    setNotice(null);
+    setLoading(active);
+    selectServer(id);
+  };
+  const onLoad = (event) => {
+    if (
+      active &&
+      attemptRef.current === currentAttempt &&
+      event.currentTarget === frameRef.current &&
+      event.currentTarget.getAttribute("src") === source
+    )
+      setLoading(false);
+  };
+  const onError = (event) => {
+    if (
+      attemptRef.current === currentAttempt &&
+      event.currentTarget === frameRef.current &&
+      event.currentTarget.getAttribute("src") === source
+    )
+      fail();
+  };
+  const visibleNotice = notice?.sessionKey === sessionKey ? notice : null;
+  return {
+    frameRef,
+    onLoad,
+    onError,
+    choose,
+    next: () => fail("manual"),
+    retry: () => {
+      failures.current.ids.clear();
+      choose(servers[0].id);
+    },
+    text:
+      visibleNotice?.text ??
+      (active
+        ? `${label} selected`
+        : "Starts with Server 1. Advances when a server reports a playback error."),
+    exhausted: visibleNotice?.exhausted ?? false,
+  };
+}
+
 var jw = (t) => {
   throw TypeError(t);
 };
@@ -30200,7 +30364,7 @@ function vP() {
     m.jsxs("div", {
       ref: h,
       className:
-        "absolute bottom-full mb-4 left-0 w-full bg-[#080a0c] border border-white/10 rounded-3xl p-6 shadow-2xl origin-bottom animate-in slide-in-from-bottom-4 fade-in duration-200",
+        "absolute bottom-full mb-4 left-0 w-full bg-[#101010] border border-white/10 rounded-3xl p-6 shadow-2xl origin-bottom animate-in slide-in-from-bottom-4 fade-in duration-200",
       children: [
         m.jsx("div", { className: "text-center font-bold text-white mb-6", children: "Browse" }),
         m.jsxs("div", {
@@ -30390,7 +30554,7 @@ function vP() {
         a &&
           m.jsx("div", {
             className:
-              "absolute bottom-full mb-4 left-0 w-full bg-[#080a0c] border border-white/10 rounded-2xl p-4 shadow-2xl origin-bottom animate-in slide-in-from-bottom-2 fade-in duration-200",
+              "absolute bottom-full mb-4 left-0 w-full bg-[#101010] border border-white/10 rounded-2xl p-4 shadow-2xl origin-bottom animate-in slide-in-from-bottom-2 fade-in duration-200",
             children: m.jsx("form", {
               onSubmit: (w) => {
                 (w.preventDefault(),
@@ -37683,7 +37847,7 @@ function JB({ isOpen: t, onClose: e, userEmail: n }) {
               animate: { opacity: 1, scale: 1, y: 0 },
               exit: { opacity: 0, scale: 0.95, y: 20 },
               className:
-                "relative w-full max-w-md bg-[#11151a] border border-white/10 rounded-sm shadow-2xl overflow-hidden",
+                "relative w-full max-w-md bg-[#181817] border border-white/10 rounded-sm shadow-2xl overflow-hidden",
               children: [
                 m.jsxs("div", {
                   className:
@@ -38180,7 +38344,7 @@ function _h({
               a &&
                 m.jsx("div", {
                   className:
-                    "absolute right-0 mt-2 z-50 bg-[#11151a] border border-white/15 rounded-xl shadow-2xl overflow-hidden backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-150 mr-0",
+                    "absolute right-0 mt-2 z-50 bg-[#181817] border border-white/15 rounded-xl shadow-2xl overflow-hidden backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-150 mr-0",
                   children: T(),
                 }),
             ],
@@ -38252,7 +38416,7 @@ function xn() {
       }, 50));
   };
   return m.jsx("header", {
-    className: `relative md:sticky w-full top-0 z-50 transition-colors duration-300 ${r ? "md:bg-[#080a0c]" : "bg-gradient-to-b from-black/80 to-transparent"}`,
+    className: `relative md:sticky w-full top-0 z-50 transition-colors duration-300 ${r ? "md:bg-[#101010]" : "bg-gradient-to-b from-black/80 to-transparent"}`,
     children: m.jsxs("div", {
       className: "px-4 sm:px-8 md:px-14 h-16 flex items-center justify-between gap-6",
       children: [
@@ -38376,7 +38540,7 @@ function xn() {
                       S &&
                         m.jsxs("div", {
                           className:
-                            "absolute right-0 mt-3 w-56 py-2 max-h-[calc(100vh-80px)] overflow-y-auto overflow-x-hidden overscroll-contain bg-[#080a0c] border border-white/10 rounded-sm shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200",
+                            "absolute right-0 mt-3 w-56 py-2 max-h-[calc(100vh-80px)] overflow-y-auto overflow-x-hidden overscroll-contain bg-[#101010] border border-white/10 rounded-sm shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200",
                           children: [
                             m.jsxs("div", {
                               className: "px-4 py-2 border-b border-white/10 mb-2",
@@ -38511,7 +38675,7 @@ function xn() {
                       S &&
                         m.jsxs("div", {
                           className:
-                            "absolute right-0 mt-3 w-56 py-2 max-h-[calc(100vh-80px)] overflow-y-auto overflow-x-hidden overscroll-contain bg-[#080a0c] border border-white/10 rounded-sm shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200",
+                            "absolute right-0 mt-3 w-56 py-2 max-h-[calc(100vh-80px)] overflow-y-auto overflow-x-hidden overscroll-contain bg-[#101010] border border-white/10 rounded-sm shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200",
                           children: [
                             m.jsxs("div", {
                               className: "px-4 py-2 border-b border-white/10 mb-2",
@@ -38622,65 +38786,68 @@ function xn() {
     }),
   });
 }
-function $t({
-  title: t,
-  description: e,
-  image: n = new URL("/og-image.png", window.location.origin).href,
-  url: r = window.location.href,
-  type: a = "website",
-  noindex: l = !1,
-}) {
-  const c = "Machview",
-    d = t ? `${t} - ${c}` : `${c} - Movies, shows, your next watch`,
-    h =
-      e ||
-      "Find your next watch. Browse movies and shows, build your list, and settle in with Machview.";
-  return (
-    E.useEffect(() => {
-      document.title = d;
-      const f = document.querySelector('meta[name="description"]');
-      f && f.setAttribute("content", h);
-      const g = document.querySelector('meta[property="og:title"]');
-      g && g.setAttribute("content", d);
-      const y = document.querySelector('meta[property="og:description"]');
-      y && y.setAttribute("content", h);
-      const b = document.querySelector('meta[property="og:image"]');
-      b && b.setAttribute("content", n);
-      const x = document.querySelector('meta[property="og:url"]');
-      x && x.setAttribute("content", r);
-      const w = document.querySelector('meta[property="og:type"]');
-      w && w.setAttribute("content", a);
-      const S = document.querySelector('meta[name="twitter:title"]');
-      S && S.setAttribute("content", d);
-      const k = document.querySelector('meta[name="twitter:description"]');
-      k && k.setAttribute("content", h);
-      const j = document.querySelector('meta[name="twitter:image"]');
-      j && j.setAttribute("content", n);
-      let T = document.querySelector('link[rel="canonical"]');
-      (T ||
-        ((T = document.createElement("link")),
-        T.setAttribute("rel", "canonical"),
-        document.head.appendChild(T)),
-        T.setAttribute("href", r));
-      const A = "seo-robots-noindex";
-      let C = document.getElementById(A);
-      return (
-        l
-          ? (C ||
-              ((C = document.createElement("meta")),
-              (C.id = A),
-              (C.name = "robots"),
-              document.head.appendChild(C)),
-            (C.content = "noindex, nofollow"))
-          : C == null || C.remove(),
-        () => {
-          var M;
-          (M = document.getElementById(A)) == null || M.remove();
-        }
-      );
-    }, [d, h, n, r, a, l]),
-    null
-  );
+function $t({ title, description, image, url, type = "website", noindex = false }) {
+  const origin = document.documentElement.dataset.siteOrigin || window.location.origin;
+  const requested = new URL(url || window.location.href, window.location.origin);
+  const pathname = requested.pathname === "/" ? "/" : requested.pathname.replace(/\/+$/, "");
+  const canonical = origin + pathname;
+  const hidden =
+    noindex || /^\/(search|bookmarks|history|settings|auth|lists)(\/|$)/.test(pathname);
+  const pageTitle = title ? `${title} | Machview` : "Machview | Movies, TV Shows & Watchlists";
+  const summary =
+    description ||
+    "Discover movies and TV shows, explore collections, and save a personal watchlist with Machview. Find a film or series for your next movie night.";
+  const picture = image || origin + "/og-image.png";
+  E.useEffect(() => {
+    document.title = pageTitle;
+    const set = (selector, attributes) => {
+      const matches = Array.from(document.head.querySelectorAll(selector));
+      const element =
+        matches.shift() ||
+        document.head.appendChild(
+          document.createElement(selector.startsWith("link") ? "link" : "meta"),
+        );
+      matches.forEach((node) => node.remove());
+      for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+    };
+    set('meta[name="description"]', { name: "description", content: summary });
+    set('meta[name="robots"]', {
+      name: "robots",
+      content: hidden
+        ? "noindex, follow"
+        : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+    });
+    set('link[rel="canonical"]', { rel: "canonical", href: canonical });
+    for (const [property, content] of Object.entries({
+      "og:title": pageTitle,
+      "og:description": summary,
+      "og:image": picture,
+      "og:image:alt": title || "Machview — movies and TV shows",
+      "og:url": canonical,
+      "og:type": type,
+    }))
+      set(`meta[property="${property}"]`, { property, content });
+    for (const [name, content] of Object.entries({
+      "twitter:title": pageTitle,
+      "twitter:description": summary,
+      "twitter:image": picture,
+      "twitter:image:alt": title || "Machview — movies and TV shows",
+    }))
+      set(`meta[name="${name}"]`, { name, content });
+    const structured = document.getElementById("machview-structured-data");
+    if (structured) {
+      try {
+        const data = JSON.parse(structured.textContent);
+        const webpage = data["@graph"]?.find((item) =>
+          ["WebPage", "CollectionPage"].includes(item["@type"]),
+        );
+        if (webpage && webpage.url !== canonical) structured.remove();
+      } catch {
+        structured.remove();
+      }
+    }
+  }, [pageTitle, summary, picture, canonical, type, hidden, title]);
+  return null;
 }
 const t$ = [
     45790, 13916, 1429, 37854, 46298, 65930, 85937, 95479, 114410, 120089, 88803, 63926, 209867,
@@ -40382,7 +40549,7 @@ function Po({ movie: t }) {
         children: [
           m.jsxs(ot, {
             to: `/watch/${t.publicId}`,
-            className: "block relative rounded-sm overflow-hidden bg-[#11151a] cursor-pointer",
+            className: "block relative rounded-sm overflow-hidden bg-[#181817] cursor-pointer",
             children: [
               m.jsx("img", {
                 src: (t == null ? void 0 : t.thumbnailUrl) || "/placeholder-image.png",
@@ -40857,11 +41024,11 @@ function u7() {
             children: [
               m.jsxs("div", {
                 children: [
-                  m.jsx("p", { className: "mv-kicker", children: "Your evening, sorted" }),
-                  m.jsx("h1", { id: "mv-home-title", children: "Find your next watch." }),
+                  m.jsx("p", { className: "mv-kicker", children: "Movies & series" }),
+                  m.jsx("h1", { id: "mv-home-title", children: "Find your next watch" }),
                   m.jsx("p", {
                     className: "mv-intro-copy",
-                    children: "A great film. A new series. Something worth staying in for.",
+                    children: "Explore films and series. Keep a list for later.",
                   }),
                 ],
               }),
@@ -40896,13 +41063,7 @@ function u7() {
               m.jsxs("div", {
                 className: "mv-feature-copy",
                 children: [
-                  m.jsxs("p", {
-                    className: "mv-feature-label",
-                    children: [
-                      m.jsx("span", { className: "mv-status-dot", "aria-hidden": true }),
-                      "In the spotlight",
-                    ],
-                  }),
+                  m.jsx("p", { className: "mv-feature-label", children: "Featured tonight" }),
                   m.jsx("h2", {
                     className: "mv-feature-title",
                     children:
@@ -41099,10 +41260,10 @@ function f7({ children: t, className: e = "" }) {
         className: "relative flex-1 overflow-hidden",
         children: [
           m.jsx("div", {
-            className: `absolute left-0 top-0 bottom-0 w-6 bg-gradient-to-r from-[#080a0c] to-transparent pointer-events-none z-10 transition-opacity ${r ? "opacity-100" : "opacity-0"}`,
+            className: `absolute left-0 top-0 bottom-0 w-6 bg-gradient-to-r from-[#101010] to-transparent pointer-events-none z-10 transition-opacity ${r ? "opacity-100" : "opacity-0"}`,
           }),
           m.jsx("div", {
-            className: `absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-[#080a0c] to-transparent pointer-events-none z-10 transition-opacity ${l ? "opacity-100" : "opacity-0"}`,
+            className: `absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-[#101010] to-transparent pointer-events-none z-10 transition-opacity ${l ? "opacity-100" : "opacity-0"}`,
           }),
           m.jsx("div", {
             ref: n,
@@ -41267,7 +41428,7 @@ function Sj({ mediaType: t, title: e }) {
       z !== h && (f(z), z === null ? r.delete("genre") : r.set("genre", z.toString()), a(r));
     };
   return m.jsxs("div", {
-    className: "min-h-screen bg-[#080a0c] text-white",
+    className: "min-h-screen bg-[#101010] text-white",
     children: [
       m.jsx($t, {
         title: h ? `${(N = l.find((z) => z.id === h)) == null ? void 0 : N.label} ${e}` : e,
@@ -41492,7 +41653,7 @@ function v7() {
 }
 function b7() {
   return m.jsxs("div", {
-    className: "min-h-screen bg-[#080a0c] text-white",
+    className: "min-h-screen bg-[#101010] text-white",
     children: [
       m.jsx($t, { title: "Search" }),
       m.jsx(xn, {}),
@@ -41507,7 +41668,7 @@ function b7() {
   });
 }
 const Ej = "machview-player-prefs",
-  qE = { playerLayout: "default", noAds: !0, defaultServer: "embedwave", autoNextEpisode: !0 };
+  qE = { playerLayout: "default", noAds: !0, defaultServer: "cinesrc", autoNextEpisode: !0 };
 function GE() {
   try {
     return { ...qE, ...JSON.parse(localStorage.getItem(Ej) ?? "{}"), noAds: !0 };
@@ -41537,7 +41698,7 @@ function Tj() {
     e = en();
   return m.jsxs("div", {
     className:
-      "min-h-screen bg-[#080a0c] text-white flex flex-col items-center justify-center px-4 text-center",
+      "min-h-screen bg-[#101010] text-white flex flex-col items-center justify-center px-4 text-center",
     children: [
       m.jsx($t, { title: "Page Not Found", noindex: !0 }),
       m.jsx("p", {
@@ -41631,8 +41792,8 @@ function w7(t, e, n, r = 1, a = 1, l = 0) {
         : `https://vidfast.vc/tv/${n}/${c}/${d}`;
     case "cinesrc":
       return e === "movie"
-        ? `https://cinesrc.st/embed/movie/${n}?color=%239ce5d2`
-        : `https://cinesrc.st/embed/tv/${n}?s=${c}&e=${d}&color=%239ce5d2`;
+        ? `https://cinesrc.st/embed/movie/${n}?color=%23e5e1d8`
+        : `https://cinesrc.st/embed/tv/${n}?s=${c}&e=${d}&color=%23e5e1d8`;
     case "vidrift":
       return e === "movie"
         ? `https://embed.vidrift.net/embed/movie/${n}`
@@ -41658,13 +41819,13 @@ function w7(t, e, n, r = 1, a = 1, l = 0) {
     case "videasy":
       return e === "movie"
         ? `https://player.videasy.net/movie/${n}`
-        : `https://player.videasy.net/tv/${n}/${c}/${d}?nextEpisode=true&autoplayNextEpisode=true&episodeSelector=true&overlay=true&color=9ce5d2`;
+        : `https://player.videasy.net/tv/${n}/${c}/${d}?nextEpisode=true&autoplayNextEpisode=true&episodeSelector=true&overlay=true&color=e5e1d8`;
     case "vidcore":
-      return `${e === "movie" ? `https://vidcore.net/movie/${n}` : `https://vidcore.net/tv/${n}/${c}/${d}`}?theme=%239ce5d2`;
+      return `${e === "movie" ? `https://vidcore.net/movie/${n}` : `https://vidcore.net/tv/${n}/${c}/${d}`}?theme=%23e5e1d8`;
     case "cinemaos":
       return e === "movie"
-        ? `https://cinemaos.tech/player/${n}?theme=9ce5d2`
-        : `https://cinemaos.tech/player/${n}/${c}/${d}?theme=9ce5d2`;
+        ? `https://cinemaos.tech/player/${n}?theme=e5e1d8`
+        : `https://cinemaos.tech/player/${n}/${c}/${d}?theme=e5e1d8`;
     case "vidnest":
       return e === "movie"
         ? `https://vidnest.fun/movie/${n}`
@@ -41683,8 +41844,8 @@ function w7(t, e, n, r = 1, a = 1, l = 0) {
         : `https://www.vidking.net/embed/tv/${n}/${c}/${d}`;
     case "vidsrcsu":
       return e === "movie"
-        ? `https://vidsrc.su/movie/${n}?autoplay=true&colour=9ce5d2&backbutton=https://vidsrc.su/&logo=https://vidsrc.su/logo.png`
-        : `https://vidsrc.su/tv/${n}/${c}/${d}?autoplay=true&colour=9ce5d2&backbutton=https://vidsrc.su/&logo=https://vidsrc.su/logo.png`;
+        ? `https://vidsrc.su/movie/${n}?autoplay=true&colour=e5e1d8&backbutton=https://vidsrc.su/&logo=https://vidsrc.su/logo.png`
+        : `https://vidsrc.su/tv/${n}/${c}/${d}?autoplay=true&colour=e5e1d8&backbutton=https://vidsrc.su/&logo=https://vidsrc.su/logo.png`;
     case "vaplayer":
       return e === "movie"
         ? `https://vaplayer.ru/embed/movie/${n}?skin=netflix&color=ff0000`
@@ -41759,10 +41920,7 @@ function E7({ movieId: t }) {
     j = Os(t) || Os(S),
     [T, A] = E.useState(null),
     [C, M] = E.useState(!0),
-    [L, D] = E.useState(() => {
-      const ee = f.defaultServer;
-      return Nd.some((De) => De.id === ee) ? ee : Nd[0].id;
-    }),
+    [mvSelection, mvSetSelection] = E.useState({ sessionKey: null, id: Nd[0].id, attempt: 0 }),
     [N, $] = E.useState(!0),
     [z, J] = E.useState(w ? "episodes" : "overview"),
     [W, re] = E.useState(() => {
@@ -41801,6 +41959,18 @@ function E7({ movieId: t }) {
           )
           .finally(() => Y(!1)));
     };
+  const mvSessionKey = JSON.stringify([t, W, ae]);
+  const L = mvSelection.sessionKey === mvSessionKey ? mvSelection.id : Nd[0].id;
+  const mvAttempt = mvSelection.sessionKey === mvSessionKey ? mvSelection.attempt : 0;
+  const D = E.useCallback(
+    (id) =>
+      mvSetSelection((previous) => ({
+        sessionKey: mvSessionKey,
+        id,
+        attempt: previous.sessionKey === mvSessionKey ? previous.attempt + 1 : 1,
+      })),
+    [mvSessionKey],
+  );
   (E.useEffect(() => {
     if (j) {
       (M(!1), le(!0));
@@ -41906,27 +42076,31 @@ function E7({ movieId: t }) {
         description: T.overview,
         image: T.posterUrl,
         datePublished: T.releaseYear,
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: T.voteAverage,
-          bestRating: "10",
-          worstRating: "1",
-          ratingCount: "100",
-        },
+        ...{},
       };
       return k === "movie"
         ? { "@type": "Movie", ...ee, duration: T.runtime ? `PT${T.runtime}M` : void 0 }
         : { "@type": "TVSeries", ...ee, numberOfSeasons: T.numberOfSeasons };
     }, [T, k]);
+  const mvFallback = machviewUsePlayerFallback({
+    servers: Nd,
+    server: L,
+    selectServer: D,
+    active: V,
+    source: ge,
+    sessionKey: mvSessionKey,
+    attempt: mvAttempt,
+    setLoading: $,
+  });
   return j
     ? m.jsx(Tj, {})
     : C || !Q
       ? m.jsx("div", {
-          className: "min-h-screen bg-[#080a0c] flex items-center justify-center",
+          className: "min-h-screen bg-[#101010] flex items-center justify-center",
           children: m.jsx("span", { className: "loader" }),
         })
       : m.jsxs("div", {
-          className: "min-h-screen bg-[#080a0c] text-white",
+          className: "min-h-screen bg-[#101010] text-white",
           children: [
             m.jsx($t, {
               title: T != null && T.title ? `Watch ${T.title}` : "Watch",
@@ -41937,7 +42111,7 @@ function E7({ movieId: t }) {
                 void 0,
               type: k === "movie" ? "video.movie" : "video.tv_show",
             }),
-            ue && m.jsx("script", { type: "application/ld+json", children: JSON.stringify(ue) }),
+            ue && null,
             f.playerLayout !== "fullscreen" && m.jsx(xn, {}),
             f.playerLayout === "fullscreen"
               ? m.jsxs("div", {
@@ -41982,22 +42156,14 @@ function E7({ movieId: t }) {
                             allowFullScreen: !0,
                             allow: "autoplay; encrypted-media; picture-in-picture; fullscreen",
                             sandbox: typeof we == "string" ? we : void 0,
-                            onLoad: () => $(!1),
-                            ref: (ee) => {
-                              if (ee) {
-                                const De = setTimeout(() => $(!1), 4e3);
-                                ee.addEventListener(
-                                  "load",
-                                  () => {
-                                    (clearTimeout(De), $(!1));
-                                  },
-                                  { once: !0 },
-                                );
-                              }
-                            },
+                            onLoad: mvFallback.onLoad,
+                            ref: mvFallback.frameRef,
                             referrerPolicy: "no-referrer",
+                            onError: mvFallback.onError,
+                            title: "Video player",
+                            "data-machview-player": true,
                           },
-                          ge,
+                          ge + "-" + mvAttempt,
                         ),
                         N &&
                           V &&
@@ -42062,22 +42228,14 @@ function E7({ movieId: t }) {
                             allowFullScreen: !0,
                             allow: "autoplay; encrypted-media; picture-in-picture; fullscreen",
                             sandbox: typeof we == "string" ? we : void 0,
-                            onLoad: () => $(!1),
-                            ref: (ee) => {
-                              if (ee) {
-                                const De = setTimeout(() => $(!1), 4e3);
-                                ee.addEventListener(
-                                  "load",
-                                  () => {
-                                    (clearTimeout(De), $(!1));
-                                  },
-                                  { once: !0 },
-                                );
-                              }
-                            },
+                            onLoad: mvFallback.onLoad,
+                            ref: mvFallback.frameRef,
                             referrerPolicy: "no-referrer",
+                            onError: mvFallback.onError,
+                            title: "Video player",
+                            "data-machview-player": true,
                           },
-                          ge + "-default",
+                          ge + "-default" + "-" + mvAttempt,
                         ),
                         N &&
                           V &&
@@ -42132,19 +42290,36 @@ function E7({ movieId: t }) {
               children: [
                 m.jsx("div", {
                   className: "flex flex-wrap gap-2 mb-4",
-                  children: Nd.map((ee) =>
-                    m.jsx(
-                      "button",
-                      {
-                        onClick: () => {
-                          (D(ee.id), $(!0));
+                  children: [
+                    m.jsxs("div", {
+                      className: "mv-player-status",
+                      children: [
+                        m.jsx("p", {
+                          role: "status",
+                          "aria-live": "polite",
+                          children: mvFallback.text,
+                        }),
+                        V &&
+                          m.jsx("button", {
+                            type: "button",
+                            onClick: mvFallback.exhausted ? mvFallback.retry : mvFallback.next,
+                            children: mvFallback.exhausted ? "Try again" : "Try next server",
+                          }),
+                      ],
+                    }),
+                    ...Nd.map((ee) =>
+                      m.jsx(
+                        "button",
+                        {
+                          onClick: () => mvFallback.choose(ee.id),
+                          className: `px-4 py-1.5 text-xs font-semibold rounded-sm border transition-colors ${L === ee.id ? "bg-red-600 text-white border-red-600" : "bg-white/5 text-white/50 border-white/10 hover:bg-white/10 hover:text-white"}`,
+                          children: ee.name,
+                          "aria-pressed": L === ee.id,
                         },
-                        className: `px-4 py-1.5 text-xs font-semibold rounded-sm border transition-colors ${L === ee.id ? "bg-red-600 text-white border-red-600" : "bg-white/5 text-white/50 border-white/10 hover:bg-white/10 hover:text-white"}`,
-                        children: ee.name,
-                      },
-                      ee.id,
+                        ee.id,
+                      ),
                     ),
-                  ),
+                  ],
                 }),
                 k === "tv" &&
                   (T == null ? void 0 : T.episodes) &&
@@ -42566,7 +42741,7 @@ function _7() {
 }
 function T7() {
   return m.jsxs("div", {
-    className: "min-h-screen bg-[#080a0c] text-white px-6 md:px-14 py-16 max-w-3xl mx-auto",
+    className: "min-h-screen bg-[#101010] text-white px-6 md:px-14 py-16 max-w-3xl mx-auto",
     children: [
       m.jsx($t, { title: "DMCA Policy", description: "Machview DMCA and Copyright Policy." }),
       m.jsx(ot, {
@@ -42669,7 +42844,7 @@ function T7() {
 }
 function k7() {
   return m.jsxs("div", {
-    className: "min-h-screen bg-[#080a0c] text-white",
+    className: "min-h-screen bg-[#101010] text-white",
     children: [
       m.jsx($t, { title: "Terms of Service", description: "Terms of Service for Machview" }),
       m.jsx(xn, {}),
@@ -42769,7 +42944,7 @@ function k7() {
 }
 function j7() {
   return m.jsxs("div", {
-    className: "min-h-screen bg-[#080a0c] text-white",
+    className: "min-h-screen bg-[#101010] text-white",
     children: [
       m.jsx($t, { title: "Privacy Policy", description: "Privacy Policy for Machview" }),
       m.jsx(xn, {}),
@@ -43339,7 +43514,7 @@ function C7() {
       });
     };
   return m.jsxs("div", {
-    className: "min-h-screen bg-[#080a0c] text-white",
+    className: "min-h-screen bg-[#101010] text-white",
     children: [
       m.jsx($t, {
         title: "Install Machview",
@@ -43778,7 +43953,7 @@ function N7() {
                   initial: { opacity: 0, scale: 0.95, y: 20 },
                   animate: { opacity: 1, scale: 1, y: 0 },
                   className:
-                    "relative w-full max-w-md bg-[#11151a] border border-white/10 rounded-2xl p-6 shadow-2xl z-10 overflow-hidden",
+                    "relative w-full max-w-md bg-[#181817] border border-white/10 rounded-2xl p-6 shadow-2xl z-10 overflow-hidden",
                   children: [
                     m.jsx("button", {
                       onClick: () => y(!1),
@@ -44094,10 +44269,10 @@ const Qd = [
       transition: { delay: e * 0.06, duration: 0.4 },
       onClick: () => n(`/collection/${t.slug}`),
       className:
-        "group cursor-pointer shrink-0 w-56 sm:w-64 rounded-2xl overflow-hidden border border-white/10 hover:border-white/25 shadow-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-2xl bg-[#080a0c]",
+        "group cursor-pointer shrink-0 w-56 sm:w-64 rounded-2xl overflow-hidden border border-white/10 hover:border-white/25 shadow-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-2xl bg-[#101010]",
       children: [
         m.jsx("div", {
-          className: "h-36 sm:h-40 overflow-hidden bg-[#151a20]",
+          className: "h-36 sm:h-40 overflow-hidden bg-[#20201e]",
           children: t.backdropUrl
             ? m.jsx("img", {
                 src: t.backdropUrl,
@@ -44158,7 +44333,7 @@ const Qd = [
             }),
             m.jsx("div", {
               className:
-                "absolute inset-0 bg-gradient-to-t from-[#11151a] via-[#11151a]/60 to-transparent opacity-90",
+                "absolute inset-0 bg-gradient-to-t from-[#181817] via-[#181817]/60 to-transparent opacity-90",
             }),
           ],
         }),
@@ -44704,7 +44879,7 @@ function L7() {
                           exit: { opacity: 0, scale: 0.95 },
                           onClick: () => e(`/lists/${YE(C.title)}-${C.short_id}`),
                           className:
-                            "group relative bg-[#11151a]/60 border border-white/10 hover:border-red-500/30 hover:bg-[#11191a]/80 rounded-2xl p-5 cursor-pointer shadow-xl transition-all duration-300 flex flex-col justify-between",
+                            "group relative bg-[#181817]/60 border border-white/10 hover:border-red-500/30 hover:bg-[#20201e]/80 rounded-2xl p-5 cursor-pointer shadow-xl transition-all duration-300 flex flex-col justify-between",
                           children: [
                             m.jsxs("div", {
                               children: [
@@ -45045,7 +45220,7 @@ function P7() {
           }),
           m.jsxs("div", {
             className:
-              "bg-[#11151a]/60 border border-white/10 backdrop-blur-md rounded-3xl p-6 md:p-8 mb-12 shadow-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6",
+              "bg-[#181817]/60 border border-white/10 backdrop-blur-md rounded-3xl p-6 md:p-8 mb-12 shadow-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6",
             children: [
               m.jsxs("div", {
                 className: "space-y-4 max-w-3xl",
@@ -45251,7 +45426,7 @@ function U7() {
     };
   return m.jsxs("div", {
     className:
-      "min-h-screen bg-[#080a0c] flex items-center justify-center px-4 relative overflow-hidden",
+      "min-h-screen bg-[#101010] flex items-center justify-center px-4 relative overflow-hidden",
     children: [
       m.jsx($t, {
         title: l ? "Set New Password" : r ? "Reset Password" : e ? "Sign In" : "Sign Up",
@@ -45273,7 +45448,7 @@ function U7() {
           }),
           m.jsx("div", {
             className:
-              "absolute inset-0 bg-gradient-to-b from-[#080a0c]/50 via-[#080a0c]/80 to-[#080a0c]",
+              "absolute inset-0 bg-gradient-to-b from-[#101010]/50 via-[#101010]/80 to-[#101010]",
           }),
         ],
       }),
@@ -45290,7 +45465,7 @@ function U7() {
             ],
           }),
           m.jsx("div", {
-            className: "bg-[#11151a] p-8 rounded-2xl border border-white/10 shadow-2xl",
+            className: "bg-[#181817] p-8 rounded-2xl border border-white/10 shadow-2xl",
             children: l
               ? m.jsxs(m.Fragment, {
                   children: [
@@ -45599,7 +45774,7 @@ function z7() {
                           className: "mb-12",
                           children: m.jsxs("div", {
                             className:
-                              "bg-[#11151a]/60 border border-white/10 backdrop-blur-md rounded-3xl p-6 md:p-10 flex flex-col md:flex-row items-start md:items-center gap-8 shadow-2xl",
+                              "bg-[#181817]/60 border border-white/10 backdrop-blur-md rounded-3xl p-6 md:p-10 flex flex-col md:flex-row items-start md:items-center gap-8 shadow-2xl",
                             children: [
                               l.posterUrl &&
                                 m.jsx("img", {
@@ -45793,7 +45968,7 @@ const B7 = [
 function $7() {
   const { prefs: t, update: e } = _j();
   return m.jsxs("div", {
-    className: "min-h-screen bg-[#080a0c] text-white",
+    className: "min-h-screen bg-[#101010] text-white",
     children: [
       m.jsx($t, {
         title: "Settings",
@@ -45915,24 +46090,15 @@ function $7() {
             }),
             m.jsx(Dd, {
               icon: m.jsx(dP, { size: 14 }),
-              label: "Default Server",
+              label: "Server selection",
               children: m.jsx(Od, {
-                title: "Preferred Server",
+                title: "Automatic",
                 description:
-                  "This server is pre-selected every time you open a movie or show. You can still switch on the watch page.",
-                last: !0,
-                control: m.jsx("select", {
-                  value: t.defaultServer,
-                  onChange: (n) => e({ defaultServer: n.target.value }),
-                  className:
-                    "bg-white/10 border border-white/10 text-white text-xs rounded-sm px-3 py-1.5 focus:outline-none focus:border-red-500 cursor-pointer",
-                  children: B7.map((n) =>
-                    m.jsx(
-                      "option",
-                      { value: n.id, className: "bg-[#151a20]", children: n.name },
-                      n.id,
-                    ),
-                  ),
+                  "Starts with Server 1 and tries the next server when the player reports a failure. You can also switch on the watch page.",
+                last: true,
+                control: m.jsx("span", {
+                  className: "text-xs text-white/60",
+                  children: "In order",
                 }),
               }),
             }),

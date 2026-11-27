@@ -57,9 +57,9 @@ function u7() {
       m.jsxs("main", { id: "mv-main", className: "mv-home-main", children: [
         m.jsxs("section", { className: "mv-home-intro mv-enter", "aria-labelledby": "mv-home-title", children: [
           m.jsxs("div", { children: [
-            m.jsx("p", { className: "mv-kicker", children: "Your evening, sorted" }),
-            m.jsx("h1", { id: "mv-home-title", children: "Find your next watch." }),
-            m.jsx("p", { className: "mv-intro-copy", children: "A great film. A new series. Something worth staying in for." })
+            m.jsx("p", { className: "mv-kicker", children: "Movies & series" }),
+            m.jsx("h1", { id: "mv-home-title", children: "Find your next watch" }),
+            m.jsx("p", { className: "mv-intro-copy", children: "Explore films and series. Keep a list for later." })
           ] }),
           m.jsxs("form", { role: "search", className: "mv-home-search", onSubmit: search, children: [
             m.jsx(vc, { size: 19, "aria-hidden": true }),
@@ -70,7 +70,7 @@ function u7() {
         ] }),
         m.jsxs("section", { className: "mv-feature mv-enter", "aria-label": "Featured title", children: [
           m.jsxs("div", { className: "mv-feature-copy", children: [
-            m.jsxs("p", { className: "mv-feature-label", children: [m.jsx("span", { className: "mv-status-dot", "aria-hidden": true }), "In the spotlight"] }),
+            m.jsx("p", { className: "mv-feature-label", children: "Featured tonight" }),
             m.jsx("h2", { className: "mv-feature-title", children: feature?.title || (isError ? "Make it a movie night." : "Tonight’s feature") }),
             m.jsx("p", { className: "mv-feature-meta", children: metadata.join(" · ") || "Movies and series, all in one place" }),
             m.jsx("p", { className: "mv-feature-description", children: summary || (isError ? "The featured title is taking a moment. Explore the catalog below or search for something you love." : "A little inspiration for your evening. Your featured title is on its way.") }),

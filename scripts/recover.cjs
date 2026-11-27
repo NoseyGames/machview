@@ -7,6 +7,8 @@ const adPolicy=require('./ad-policy.cjs');
 const brand=require('./brand.cjs');
 const homepage=require('./homepage.cjs');
 const accessibility=require('./home-accessibility.cjs');
+const playerFallback=require('./player-fallback.cjs');
+const seoPatch=require('./seo-patch.cjs');
 const root = path.resolve(__dirname, '..');
 const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 const out = p => path.join(root, p);
@@ -107,6 +109,12 @@ for(const p of providers){
       const accessible=accessibility(sanitized);
       sanitized=accessible.code;
       patches.push(accessible.patch);
+      const fallback=playerFallback(sanitized);
+      sanitized=fallback.code;
+      patches.push(fallback.patch);
+      const seo=seoPatch(sanitized);
+      sanitized=seo.code;
+      patches.push(seo.patch);
       const sanitizedAst=parse(sanitized,{sourceType:'module'});
       bytes=Buffer.from(sanitized);
       fs.mkdirSync(out('recovered'),{recursive:true});
@@ -139,7 +147,7 @@ for(const p of providers){
     }
     if(item.path==='site.webmanifest'){
       const webmanifest=JSON.parse(bytes.toString('utf8'));
-      Object.assign(webmanifest,{id:'/',name:'Machview',short_name:'Machview',description:'Movies, shows, your next watch.',background_color:'#080a0c',theme_color:'#080a0c'});
+      Object.assign(webmanifest,{id:'/',name:'Machview',short_name:'Machview',description:'Movies, shows, your next watch.',background_color:'#101010',theme_color:'#101010'});
       bytes=Buffer.from(JSON.stringify(webmanifest,null,2)+'\n');
     }
     const brandedAsset=out('brand/generated/'+item.path);

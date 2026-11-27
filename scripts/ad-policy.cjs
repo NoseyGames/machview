@@ -11,7 +11,7 @@ module.exports=function adPolicy(ast,source){
       const ads=props?.find(p=>p.key?.name==='noAds');
       const server=props?.find(p=>p.key?.name==='defaultServer');
       if(!ads||!server)throw new Error('Player defaults shape changed');
-      edits.push({start:ads.value.start,end:ads.value.end,value:'!0'},{start:server.value.start,end:server.value.end,value:'"embedwave"'});
+      edits.push({start:ads.value.start,end:ads.value.end,value:'!0'},{start:server.value.start,end:server.value.end,value:'"cinesrc"'});
       counts.defaults++;
     }
     if(scope==='GE'&&node.type==='FunctionDeclaration'&&node.id.name==='GE'){
@@ -58,5 +58,5 @@ module.exports=function adPolicy(ast,source){
   walk(ast,null);
   const expected={adLoader:1,adSettings:1,defaults:1,preferenceRead:1,preferenceWrite:1,playerSandbox:1,playerFrames:2,playButtons:2};
   for(const [key,count] of Object.entries(expected))if(counts[key]!==count)throw new Error('Ad policy patch count changed for '+key+': '+counts[key]);
-  return {edits,patch:{kind:'ad-removal',counts,defaultProvider:'embedwave',details:'Removed the Play-triggered ad script and Ads settings section; forced legacy noAds state on; deferred player requests until Play; sandboxed every player against popups/top navigation and set no-referrer. Parent CSP permits only same-origin scripts. Cross-origin in-player content remains provider-controlled.'}};
+  return {edits,patch:{kind:'ad-removal',counts,defaultProvider:'cinesrc',details:'Removed the Play-triggered ad script and Ads settings section; forced legacy noAds state on; deferred player requests until Play; sandboxed every player against popups/top navigation and set no-referrer. Parent CSP permits only same-origin scripts. Cross-origin in-player content remains provider-controlled.'}};
 };

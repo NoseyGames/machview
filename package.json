@@ -6,11 +6,15 @@
   "scripts": {
     "start": "node scripts/serve.cjs",
     "build": "node scripts/build.cjs",
+    "build:cloudflare": "node scripts/build.cjs --cloudflare",
     "capture": "node scripts/capture.cjs",
     "recover": "node scripts/recover.cjs",
     "config:recover": "node scripts/recover-config.cjs",
     "verify": "node scripts/verify.cjs",
-    "qa:home": "node scripts/homepage-qa.cjs"
+    "qa:home": "node scripts/homepage-qa.cjs",
+    "test:player": "node --test scripts/player-fallback.test.cjs",
+    "test:seo": "npm run build:cloudflare && node --test scripts/seo.test.cjs",
+    "qa:player": "node scripts/player-fallback-fixture.cjs"
   },
   "devDependencies": {
     "@babel/parser": "8.0.4",

@@ -9,9 +9,9 @@ root=Path(__file__).resolve().parent.parent
 dest=root/'brand'/'generated'
 dest.mkdir(parents=True,exist_ok=True)
 font_path=os.environ.get('MACHVIEW_BRAND_FONT',r'C:\Windows\Fonts\seguisb.ttf')
-accent='#9ce5d2'
-background='#080a0c'
-ink='#edf1f3'
+accent='#e5e1d8'
+background='#101010'
+ink='#f0efeb'
 points=[(112,360),(112,152),(256,284),(400,152),(400,360),(348,360),(348,268),(256,350),(164,268),(164,360)]
 
 def mark(draw,x,y,size):
@@ -36,17 +36,17 @@ for name,size in [('logo.png',512),('icon-192.png',192),('icon-512.png',512),('i
 Image.open(dest/'logo.png').save(dest/'favicon.ico',sizes=[(16,16),(32,32),(48,48),(64,64)])
 poster=Image.new('RGB',(420,630),background)
 draw=ImageDraw.Draw(poster)
-draw.rounded_rectangle((20,20,400,610),radius=14,outline='#20282f',width=2)
+draw.rounded_rectangle((20,20,400,610),radius=14,outline='#30302d',width=2)
 mark(draw,130,196,160)
 draw.text((210,380),'machview',font=font(30),fill=ink,anchor='mm')
 poster.save(dest/'placeholder-image.png')
 share=Image.new('RGB',(1200,630),background)
 draw=ImageDraw.Draw(share)
-draw.rounded_rectangle((48,48,1152,582),radius=20,fill='#11151a',outline='#263039',width=2)
+draw.rounded_rectangle((48,48,1152,582),radius=20,fill='#181817',outline='#353530',width=2)
 mark(draw,74,101,196)
 draw.text((285,124),'machview',font=font(95),fill=ink)
 draw.text((112,372),'Movies, shows, your next watch.',font=font(42),fill=ink)
-draw.text((114,449),'Settle in.',font=font(25),fill='#adb6be')
+draw.text((114,449),'Settle in.',font=font(25),fill='#b5b3ad')
 share.save(dest/'og-image.png')
 path=' '.join(('M' if i==0 else 'L')+str(x)+' '+str(y) for i,(x,y) in enumerate(points))+' Z'
 svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><title>Machview</title><rect width="512" height="512" rx="80" fill="{background}"/><path d="{path}" fill="{accent}"/></svg>\n'

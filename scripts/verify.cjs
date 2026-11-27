@@ -40,17 +40,17 @@ async function run(){
   const html=fs.readFileSync(path.join(root,'public/index.html'),'utf8');
   assert(!/flyflix|discord\.gg/i.test(html));
   const webmanifest=JSON.parse(fs.readFileSync(path.join(root,'public/site.webmanifest'),'utf8'));
-  assert.equal(webmanifest.name,'Machview');assert.equal(webmanifest.short_name,'Machview');assert.equal(webmanifest.theme_color,'#080a0c');
+  assert.equal(webmanifest.name,'Machview');assert.equal(webmanifest.short_name,'Machview');assert.equal(webmanifest.theme_color,'#101010');
   report.checks.push({name:'Machview identity replaces source branding in application, metadata, and install manifest',passed:true});
   report.checks.push({name:'Original service credentials excluded from committed bundles',passed:true});
   const parsed=parse(code,{sourceType:'module'});
   const declarations=parsed.program.body.filter(n=>n.type==='VariableDeclaration').flatMap(n=>n.declarations);
   const defaults=declarations.find(n=>n.id?.name==='qE').init;
   const preferenceDefaults=vm.runInNewContext('('+code.slice(defaults.start,defaults.end)+')',{}, {timeout:1000});
-  assert.equal(preferenceDefaults.noAds,true);assert.equal(preferenceDefaults.defaultServer,'embedwave');
+  assert.equal(preferenceDefaults.noAds,true);assert.equal(preferenceDefaults.defaultServer,'cinesrc');
   assert(!code.includes('klaxonsdimmy.com'));assert(!code.includes('Suppress Ads'));
   assert(fs.readFileSync(path.join(root,'public/index.html'),'utf8').includes("script-src 'self'"));
-  report.checks.push({name:'Ad-loader domain and opt-in control removed; noAds enforced, EmbedWave default, parent scripts restricted to same origin',passed:true});
+  report.checks.push({name:'Ad-loader domain and opt-in control removed; noAds enforced, Server 1 default, parent scripts restricted to same origin',passed:true});
   const watch=declarations.find(n=>n.id?.name==='Nd').init.callee.object.elements;
   const settings=declarations.find(n=>n.id?.name==='B7').init.elements;
   const ids=a=>a.map(o=>o.properties.find(p=>p.key?.name==='id').value.value);
@@ -115,7 +115,7 @@ async function run(){
     await page.getByRole('img',{name:'Machview',exact:true}).waitFor();
     assert(!/flyflix/i.test(await page.locator('body').innerText()));
     assert.equal(await page.locator('a[href*="discord.gg"]').count(),0);
-    assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(8, 10, 12)');
+    assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(16, 16, 16)');
     await page.getByRole('heading',{name:'Trending This Week'}).waitFor();
     await page.getByRole('link',{name:'Recovery Fixture Recovery Fixture',exact:true}).first().waitFor();
     report.browser.scenarios.push({name:'Home renders catalog fixture and navigation',passed:true});
@@ -152,13 +152,10 @@ async function run(){
     await page.reload({waitUntil:'networkidle'});
     assert.notEqual(await page.getByRole('switch').first().getAttribute('aria-checked'),before);
     report.browser.scenarios.push({name:'Player setting changes and persists across reload',passed:true});
-    const select=page.locator('select');
-    assert.equal(await select.inputValue(),'embedwave');
-    for(const id of Object.keys(expected))assert.equal(await select.locator('option[value="'+id+'"]').count(),1);
-    await select.selectOption('vidrock');
-    await page.reload({waitUntil:'networkidle'});
-    assert.equal(await page.locator('select').inputValue(),'vidrock');
-    report.browser.scenarios.push({name:'All four added providers appear in Settings; preferred provider persists',passed:true});
+    await page.getByText('Server selection',{exact:true}).waitFor();
+    await page.getByText('Starts with Server 1 and tries the next server when the player reports a failure. You can also switch on the watch page.',{exact:true}).waitFor();
+    assert.equal(await page.locator('select').count(),0);
+    report.browser.scenarios.push({name:'Settings explains automatic ordered server selection instead of offering a conflicting preferred server',passed:true});
     await page.evaluate(()=>localStorage.setItem('machview-local-bookmarks',JSON.stringify([{id:'299534',publicId:'299534',title:'Recovery Fixture',description:'Synthetic bookmark fixture',thumbnailUrl:'/placeholder-image.png',backdropUrl:'/placeholder-image.png',mediaType:'movie',releaseYear:2026}])));
     await page.goto(base+'/bookmarks',{waitUntil:'networkidle'});
     await page.getByRole('link',{name:'Recovery Fixture Recovery Fixture',exact:true}).first().waitFor();
@@ -175,6 +172,7 @@ async function run(){
     await page.waitForFunction(()=>document.querySelector('iframe')?.src.includes('299534'));
     const playerSource=await page.locator('iframe').first().getAttribute('src');
     assert(playerSource&&playerSource.includes('299534'));
+    assert.equal(new URL(playerSource).origin,'https://cinesrc.st');
     report.browser.scenarios.push({name:'Watch page assembles external player URL; external playback blocked',passed:true,playerOrigin:new URL(playerSource).origin});
     const assertFramePolicy=async()=>{
       const frame=page.locator('iframe').first();const policy=await frame.getAttribute('sandbox');

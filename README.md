@@ -1,6 +1,6 @@
 # Machview
 
-A dark movie and TV discovery interface with saved watchlists, 27 player sources, and app-owned ads removed. The Machview identity includes a new wordmark, M icon, install icons, placeholders, share image, and graphite/teal theme. Browser titles, legal copy, installation instructions, exports, and client storage use the Machview name.
+A dark movie and TV discovery interface with saved watchlists, 27 player sources, and app-owned ads removed. The Machview identity includes a new wordmark, M icon, install icons, placeholders, share image, and a charcoal/off-white theme. Browser titles, legal copy, installation instructions, exports, and client storage use the Machview name.
 
 ## Homepage
 
@@ -50,14 +50,23 @@ Both the watch page and preferred-server Settings now contain **27 providers**, 
 
 ## Ads and player isolation
 
-The Play-triggered ad script is removed, and the Ads settings section is removed. `noAds` is always enabled, including when old saved preferences contain `noAds: false`. EmbedWave is the default for new preferences; explicit saved server choices remain available. [EmbedWave describes its embed shell as having no injected ads](https://embedwave.cc/), which is a provider claim rather than an independent playback guarantee.
+The Play-triggered ad script is removed, and the Ads settings section is removed. `noAds` is always enabled, including when old saved preferences contain `noAds: false`. Playback starts with Server 1 and follows the ordered fallback described below; servers remain manually selectable. External players control their own in-player content.
 
 Both player layouts defer external player requests until a deliberate Play or Download action. Selecting a source before Play does not load it. Every player is sandboxed without popup or top-navigation permissions and uses `no-referrer`. The page's Content Security Policy permits only same-origin scripts, blocking external ad-script injection in the parent page. The VidVault download view retains its existing download permission.
 
 Ads rendered inside a cross-origin provider's own player, including video ads, remain controlled by that provider. The parent app cannot remove those elements or inspect their content. Actual remote playback has not been validated as ad-free.
 
+## Ordered player fallback
+
+Every title and TV episode starts on Server 1 (CineSrc), regardless of an older saved preferred-server value. After Play, an explicit failure from the active player advances through the watch page's server order. Repeated errors from the same attempt cannot skip servers, and messages from unrelated origins/windows or replaced frames are ignored. The last server stops with a retry action; the list never wraps automatically. Manual selection, **Try next server**, and **Try again** remain available. TV fallbacks retain the current season and episode.
+
+CineSrc's documented `cinesrc:error` event triggers fallback ([provider event documentation](https://cinesrc.st/docs)). Common explicit player error envelopes are also recognized. Embedded pages are cross-origin, so a provider that displays an error without sending a message cannot be inspected by the parent app. An iframe load, silence, buffering, or an autoplay restriction does not prove a title is missing and does not trigger a timed switch. Those providers can be advanced manually.
+
+The authored logic lives in `brand/player-fallback.js`; `scripts/player-fallback.cjs` applies the integration during recovery. `npm run test:player` checks ordering, exhaustion/retry, duplicate and stale signals, source/origin validation, title/episode resets, frame errors, and listener cleanup. For browser checks, `npm run qa:player` serves a copy of the built app on port 4177 and controllable player fixtures on port 4178. That harness rewrites only its in-memory test bundle and uses synthetic metadata and local iframe messages; no video providers or account services are contacted.
+
 ```powershell
 npm run build
+npm run test:player
 npm run verify
 npm run qa:home # Optional live-artwork visual/accessibility review; needs configured TMDB access.
 ```
@@ -65,6 +74,16 @@ npm run qa:home # Optional live-artwork visual/accessibility review; needs confi
 `build` packages the captured frontend; it does not recreate the original development build. For static hosting, upload `dist/` and configure SPA fallback. A Cloudflare Pages `_redirects` file is included. No deployment is created by these commands.
 
 For browser verification on another OS or browser installation, set `BROWSER_PATH` to a Chromium/Chrome/Edge executable. The verification script uses synthetic TMDB responses and blocks external iframe playback. It does not need real service credentials or download any video.
+
+## Cloudflare Pages and SEO
+
+The Pages project uses the private `NoseyGames/machview` repository, production branch `main`, framework preset **None**, build command `npm run build:cloudflare`, and output directory `dist`. Node 24 is selected by `.node-version`. The intended canonical origin is `https://machview.pages.dev`; set `SITE_URL` when deploying to a different production origin.
+
+The production build deliberately ignores `config.local.json`. Configure your own `TMDB_READ_ACCESS_TOKEN`, `SUPABASE_URL`, and `SUPABASE_PUBLISHABLE_KEY` as Cloudflare production environment variables; optional `CONTACT_EMAIL` and `USERNAME_EMAIL_DOMAIN` configure your own contact/auth namespace. Account services require your own compatible Supabase schema and access policies. Without these values, guest browser storage remains available but the catalog/account services are unconfigured. No captured service credentials are committed or automatically published.
+
+SEO adds route-specific HTML titles/descriptions and social previews, one canonical URL per title (excluding tracking and season/episode queries), one robots directive, a canonical sitemap, crawlable navigation, proper unknown-route 404 responses, and noindex rules for search/private/shared-list pages and preview deployments. Pages advanced-mode code in `seo/worker.mjs` serves the same HTML to visitors and crawlers. Configured TMDB metadata enriches title pages and the sitemap at the edge. Structured data uses real title information and omits the captured invented review count. These are technical SEO improvements; search engines control crawling, indexing, and ranking.
+
+`npm run test:seo` builds production assets and runs nine deterministic SEO/Pages tests. `npm run build` retains local configuration for local development. Cloudflare Git integration rebuilds production on pushes to `main`.
 
 ## Repository map
 

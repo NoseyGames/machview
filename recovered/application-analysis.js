@@ -182,8 +182,8 @@ function w7(t, e, n, r = 1, a = 1, l = 0) {
         : `https://vidfast.vc/tv/${n}/${c}/${d}`;
     case "cinesrc":
       return e === "movie"
-        ? `https://cinesrc.st/embed/movie/${n}?color=%239ce5d2`
-        : `https://cinesrc.st/embed/tv/${n}?s=${c}&e=${d}&color=%239ce5d2`;
+        ? `https://cinesrc.st/embed/movie/${n}?color=%23e5e1d8`
+        : `https://cinesrc.st/embed/tv/${n}?s=${c}&e=${d}&color=%23e5e1d8`;
     case "vidrift":
       return e === "movie"
         ? `https://embed.vidrift.net/embed/movie/${n}`
@@ -209,13 +209,13 @@ function w7(t, e, n, r = 1, a = 1, l = 0) {
     case "videasy":
       return e === "movie"
         ? `https://player.videasy.net/movie/${n}`
-        : `https://player.videasy.net/tv/${n}/${c}/${d}?nextEpisode=true&autoplayNextEpisode=true&episodeSelector=true&overlay=true&color=9ce5d2`;
+        : `https://player.videasy.net/tv/${n}/${c}/${d}?nextEpisode=true&autoplayNextEpisode=true&episodeSelector=true&overlay=true&color=e5e1d8`;
     case "vidcore":
-      return `${e === "movie" ? `https://vidcore.net/movie/${n}` : `https://vidcore.net/tv/${n}/${c}/${d}`}?theme=%239ce5d2`;
+      return `${e === "movie" ? `https://vidcore.net/movie/${n}` : `https://vidcore.net/tv/${n}/${c}/${d}`}?theme=%23e5e1d8`;
     case "cinemaos":
       return e === "movie"
-        ? `https://cinemaos.tech/player/${n}?theme=9ce5d2`
-        : `https://cinemaos.tech/player/${n}/${c}/${d}?theme=9ce5d2`;
+        ? `https://cinemaos.tech/player/${n}?theme=e5e1d8`
+        : `https://cinemaos.tech/player/${n}/${c}/${d}?theme=e5e1d8`;
     case "vidnest":
       return e === "movie"
         ? `https://vidnest.fun/movie/${n}`
@@ -234,8 +234,8 @@ function w7(t, e, n, r = 1, a = 1, l = 0) {
         : `https://www.vidking.net/embed/tv/${n}/${c}/${d}`;
     case "vidsrcsu":
       return e === "movie"
-        ? `https://vidsrc.su/movie/${n}?autoplay=true&colour=9ce5d2&backbutton=https://vidsrc.su/&logo=https://vidsrc.su/logo.png`
-        : `https://vidsrc.su/tv/${n}/${c}/${d}?autoplay=true&colour=9ce5d2&backbutton=https://vidsrc.su/&logo=https://vidsrc.su/logo.png`;
+        ? `https://vidsrc.su/movie/${n}?autoplay=true&colour=e5e1d8&backbutton=https://vidsrc.su/&logo=https://vidsrc.su/logo.png`
+        : `https://vidsrc.su/tv/${n}/${c}/${d}?autoplay=true&colour=e5e1d8&backbutton=https://vidsrc.su/&logo=https://vidsrc.su/logo.png`;
     case "vaplayer":
       return e === "movie"
         ? `https://vaplayer.ru/embed/movie/${n}?skin=netflix&color=ff0000`
