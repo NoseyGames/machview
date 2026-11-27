@@ -38790,12 +38790,89 @@ function $t({ title, description, image, url, type = "website", noindex = false 
   const origin = document.documentElement.dataset.siteOrigin || window.location.origin;
   const requested = new URL(url || window.location.href, window.location.origin);
   const pathname = requested.pathname === "/" ? "/" : requested.pathname.replace(/\/+$/, "");
+  const staticMeta = {
+    "/": {
+      title: "Machview | Movies, TV Shows & Watchlists",
+      heading: "Find your next watch",
+      description:
+        "Discover movies and TV shows, explore collections, and save a personal watchlist with Machview. Find a film or series for your next movie night.",
+      path: "/",
+      status: 200,
+      noindex: false,
+    },
+    "/movies": {
+      title: "Movies to Watch | Machview",
+      heading: "Movies",
+      description:
+        "Explore movies on Machview. Browse trending films, discover different genres, read title details, and keep the films you want to watch in your personal list.",
+      path: "/movies",
+      status: 200,
+      noindex: false,
+    },
+    "/tv": {
+      title: "TV Shows & Series | Machview",
+      heading: "TV shows",
+      description:
+        "Find TV shows and series on Machview. Explore trending shows, browse seasons and episodes, and save the series you want to watch next.",
+      path: "/tv",
+      status: 200,
+      noindex: false,
+    },
+    "/discover": {
+      title: "Discover Movies & TV Collections | Machview",
+      heading: "Discover",
+      description:
+        "Explore movie and TV collections on Machview. Discover related titles and genres, find something new, and build a watchlist for later.",
+      path: "/discover",
+      status: 200,
+      noindex: false,
+    },
+    "/install": {
+      title: "Install Machview | Movies & TV on Your Home Screen",
+      heading: "Install Machview",
+      description:
+        "Add Machview to your home screen for quick access to movies, TV shows, and your watchlist. See installation instructions for your device.",
+      path: "/install",
+      status: 200,
+      noindex: false,
+    },
+    "/terms": {
+      title: "Terms of Service | Machview",
+      heading: "Terms of Service",
+      description: "Read the terms of service for using Machview.",
+      path: "/terms",
+      status: 200,
+      noindex: true,
+    },
+    "/privacy": {
+      title: "Privacy Policy | Machview",
+      heading: "Privacy Policy",
+      description:
+        "Read how Machview handles information, browser storage, and third-party services.",
+      path: "/privacy",
+      status: 200,
+      noindex: true,
+    },
+    "/dmca": {
+      title: "Copyright & DMCA | Machview",
+      heading: "Copyright & DMCA",
+      description: "Read copyright and DMCA information for Machview.",
+      path: "/dmca",
+      status: 200,
+      noindex: true,
+    },
+  }[pathname];
   const canonical = origin + pathname;
   const hidden =
-    noindex || /^\/(search|bookmarks|history|settings|auth|lists)(\/|$)/.test(pathname);
-  const pageTitle = title ? `${title} | Machview` : "Machview | Movies, TV Shows & Watchlists";
+    noindex ||
+    staticMeta?.noindex ||
+    /^\/(search|bookmarks|history|settings|auth|lists)(\/|$)/.test(pathname);
+  const pageTitle =
+    staticMeta?.title ||
+    (title ? `${title} | Machview` : "Machview | Movies, TV Shows & Watchlists");
   const summary =
     description ||
+    staticMeta?.description ||
     "Discover movies and TV shows, explore collections, and save a personal watchlist with Machview. Find a film or series for your next movie night.";
   const picture = image || origin + "/og-image.png";
   E.useEffect(() => {

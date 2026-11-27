@@ -2,10 +2,11 @@ function $t({title,description,image,url,type="website",noindex=false}) {
   const origin = document.documentElement.dataset.siteOrigin || window.location.origin;
   const requested = new URL(url || window.location.href, window.location.origin);
   const pathname = requested.pathname === "/" ? "/" : requested.pathname.replace(/\/+$/, "");
+  const staticMeta = __MACHVIEW_STATIC_SEO__[pathname];
   const canonical = origin + pathname;
-  const hidden = noindex || /^\/(search|bookmarks|history|settings|auth|lists)(\/|$)/.test(pathname);
-  const pageTitle = title ? `${title} | Machview` : "Machview | Movies, TV Shows & Watchlists";
-  const summary = description || "Discover movies and TV shows, explore collections, and save a personal watchlist with Machview. Find a film or series for your next movie night.";
+  const hidden = noindex || staticMeta?.noindex || /^\/(search|bookmarks|history|settings|auth|lists)(\/|$)/.test(pathname);
+  const pageTitle = staticMeta?.title || (title ? `${title} | Machview` : "Machview | Movies, TV Shows & Watchlists");
+  const summary = description || staticMeta?.description || "Discover movies and TV shows, explore collections, and save a personal watchlist with Machview. Find a film or series for your next movie night.";
   const picture = image || origin + "/og-image.png";
   E.useEffect(() => {
     document.title = pageTitle;

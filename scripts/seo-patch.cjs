@@ -3,7 +3,9 @@ module.exports=function seoPatch(code){
   const ast=parse(code,{sourceType:'module'}),edits=[];
   const head=ast.program.body.find(node=>node.type==='FunctionDeclaration'&&node.id?.name==='$t');
   if(!head)throw new Error('SEO component was not found');
-  edits.push({start:head.start,end:head.end,value:fs.readFileSync(path.resolve(__dirname,'../brand/seo.js'),'utf8')});
+  const seo=require('../seo/core.cjs');
+  const defaults=Object.fromEntries(Object.keys(seo.SEO_PAGES).map(route=>[route,seo.seoRoute(route)]));
+  edits.push({start:head.start,end:head.end,value:fs.readFileSync(path.resolve(__dirname,'../brand/seo.js'),'utf8').replace('__MACHVIEW_STATIC_SEO__',JSON.stringify(defaults))});
   let ratings=0,schemas=0;
   function walk(node,scope){
     if(!node||typeof node!=='object')return;

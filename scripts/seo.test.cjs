@@ -1,5 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {pathToFileURL}=require('node:url');
+const vm=require('node:vm'),{parse}=require('@babel/parser');
 const seo=require('../seo/core.cjs');
 const root=path.resolve(__dirname,'..');
 const template=fs.readFileSync(path.join(root,'public/index.html'),'utf8');
@@ -78,4 +79,21 @@ test('public build never silently pulls service credentials from ignored local c
     for(const key of ['tmdbReadAccessToken','supabaseUrl','supabasePublishableKey'])if(local[key]&&!process.env[{tmdbReadAccessToken:'TMDB_READ_ACCESS_TOKEN',supabaseUrl:'SUPABASE_URL',supabasePublishableKey:'SUPABASE_PUBLISHABLE_KEY'}[key]])assert(!code.includes(local[key]),'Local '+key+' leaked into public build');
   }
   assert(!code.includes('127.0.0.1'));
+});
+test('client navigation retains route-specific descriptions and a single canonical/robots tag',()=>{
+  const file=fs.readdirSync(path.join(root,'public/assets')).find(file=>file.endsWith('.js'));
+  const code=fs.readFileSync(path.join(root,'public/assets',file),'utf8');
+  const node=parse(code,{sourceType:'module'}).program.body.find(node=>node.type==='FunctionDeclaration'&&node.id?.name==='$t');
+  const elements=[];
+  const doc={documentElement:{dataset:{siteOrigin:seo.SEO_ORIGIN}},createElement:tag=>({tag,attributes:{},setAttribute(key,value){this.attributes[key]=value;},remove(){elements.splice(elements.indexOf(this),1);}}),getElementById:()=>null,head:{appendChild(element){elements.push(element);return element;},querySelectorAll(selector){const match=selector.match(/^(meta|link)\[(name|property|rel)="([^"]+)"\]$/);return elements.filter(element=>element.tag===match[1]&&element.attributes[match[2]]===match[3]);}}};
+  const location={origin:seo.SEO_ORIGIN,href:seo.SEO_ORIGIN+'/movies?utm_source=test'};
+  const component=vm.runInNewContext('('+code.slice(node.start,node.end)+')',{document:doc,window:{location},E:{useEffect:fn=>fn()},URL});
+  component({title:'Movies'});
+  assert.equal(doc.head.querySelectorAll('meta[name="description"]')[0].attributes.content,seo.SEO_PAGES['/movies'].description);
+  location.href=seo.SEO_ORIGIN+'/tv?category=popular';component({title:'TV Shows'});
+  assert.equal(doc.head.querySelectorAll('meta[name="description"]')[0].attributes.content,seo.SEO_PAGES['/tv'].description);
+  assert.equal(doc.head.querySelectorAll('link[rel="canonical"]')[0].attributes.href,seo.SEO_ORIGIN+'/tv');
+  location.href=seo.SEO_ORIGIN+'/bookmarks';component({title:'Your List'});
+  assert.equal(doc.head.querySelectorAll('meta[name="robots"]')[0].attributes.content,'noindex, follow');
+  assert.equal(doc.head.querySelectorAll('meta[name="robots"]').length,1);
 });
