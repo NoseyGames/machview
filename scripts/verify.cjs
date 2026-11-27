@@ -19,7 +19,12 @@ function normalized(value){
     const collect=n=>{if(n.type==='LogicalExpression'&&n.operator===value.operator){collect(n.left);collect(n.right)}else operands.push(normalized(n))};
     collect(value);return {type:'LogicalExpression',operator:value.operator,operands};
   }
-  const obj={};for(const key of Object.keys(value).sort())if(!excluded.has(key))obj[key]=normalized(value[key]);return obj;
+  const obj={};for(const key of Object.keys(value).sort())if(!excluded.has(key)){
+    // Prettier removes optional quotes around JSON-generated property names.
+    // For noncomputed keys, {"title":x} and {title:x} have the same meaning.
+    if(key==='key'&&value.type==='ObjectProperty'&&!value.computed&&['Identifier','StringLiteral'].includes(value.key?.type))obj[key]={type:'StaticPropertyName',name:value.key.name??value.key.value};
+    else obj[key]=normalized(value[key]);
+  }return obj;
 }
 const nap=ms=>new Promise(r=>setTimeout(r,ms));
 async function run(){
@@ -138,6 +143,7 @@ async function run(){
     await page.waitForFunction(()=>document.documentElement.classList.contains('lenis'));
     await page.locator('header nav').getByRole('link',{name:'Movies',exact:true}).click();
     await page.waitForURL(base+'/movies');
+    await page.waitForFunction(()=>!document.documentElement.classList.contains('lenis'),null,{timeout:5000});
     assert(!await page.evaluate(()=>document.documentElement.classList.contains('lenis')),'Homepage scrolling engine was not destroyed on navigation');
     await page.emulateMedia({reducedMotion:'reduce'});
     report.browser.scenarios.push({name:'Contained desktop feature leaves the catalog in view; homepage search and keyboard shortcut work; motion respects preferences and cleans up on navigation',passed:true,featureHeight:featureBox.height,artworkWidth:artworkBox.width,catalogTop:catalogBox.y});

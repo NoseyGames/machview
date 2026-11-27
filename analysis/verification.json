@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-11-26T21:33:54.439Z",
+  "startedAt": "2026-11-27T20:48:59.570Z",
   "checks": [
     {
       "name": "Captured and generated repository asset hashes",
@@ -10,7 +10,7 @@
     {
       "name": "Readable bundle AST matches runnable sanitized bundle",
       "passed": true,
-      "normalizedAstSha256": "474422e8fa6c9a19de7d7cc30464be1aeca9c1e26a5350984d02f0db72eb982f"
+      "normalizedAstSha256": "b41acfedc8292d93fcfbe4fd209e0593e108cfe49767babbcbfab258cdb53cfd"
     },
     {
       "name": "Machview identity replaces source branding in application, metadata, and install manifest",
@@ -21,7 +21,7 @@
       "passed": true
     },
     {
-      "name": "Ad-loader domain and opt-in control removed; noAds enforced, EmbedWave default, parent scripts restricted to same origin",
+      "name": "Ad-loader domain and opt-in control removed; noAds enforced, Server 1 default, parent scripts restricted to same origin",
       "passed": true
     },
     {
@@ -57,7 +57,7 @@
         "passed": true,
         "featureHeight": 300,
         "artworkWidth": 696.140625,
-        "catalogTop": 608.3125
+        "catalogTop": 610.3125
       },
       {
         "name": "Movies navigation and catalog rendering",
@@ -68,7 +68,7 @@
         "passed": true
       },
       {
-        "name": "All four added providers appear in Settings; preferred provider persists",
+        "name": "Settings explains automatic ordered server selection instead of offering a conflicting preferred server",
         "passed": true
       },
       {
@@ -82,7 +82,7 @@
       {
         "name": "Watch page assembles external player URL; external playback blocked",
         "passed": true,
-        "playerOrigin": "https://vidrock.net"
+        "playerOrigin": "https://cinesrc.st"
       },
       {
         "name": "Legacy noAds:false cannot restore the ad loader; Play injects no external script; CSP blocks an injected external script",
@@ -112,13 +112,14 @@
     "uncaughtErrors": [],
     "blockedExternalOrigins": [
       "https://autoembed.me",
+      "https://cinesrc.st",
       "https://embedwave.cc",
       "https://fonts.googleapis.com",
       "https://vidora.ac",
       "https://vidrock.net"
     ],
-    "browserVersion": "158.0.4370.33"
+    "browserVersion": "158.0.4370.45"
   },
   "passed": true,
-  "finishedAt": "2026-11-26T22:29:46.940Z"
+  "finishedAt": "2026-11-27T20:49:16.974Z"
 }
