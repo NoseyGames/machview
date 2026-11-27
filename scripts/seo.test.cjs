@@ -88,7 +88,7 @@ test('client navigation retains route-specific descriptions and a single canonic
   const doc={documentElement:{dataset:{siteOrigin:seo.SEO_ORIGIN}},createElement:tag=>({tag,attributes:{},setAttribute(key,value){this.attributes[key]=value;},remove(){elements.splice(elements.indexOf(this),1);}}),getElementById:()=>null,head:{appendChild(element){elements.push(element);return element;},querySelectorAll(selector){const match=selector.match(/^(meta|link)\[(name|property|rel)="([^"]+)"\]$/);return elements.filter(element=>element.tag===match[1]&&element.attributes[match[2]]===match[3]);}}};
   const location={origin:seo.SEO_ORIGIN,href:seo.SEO_ORIGIN+'/movies?utm_source=test'};
   const component=vm.runInNewContext('('+code.slice(node.start,node.end)+')',{document:doc,window:{location},E:{useEffect:fn=>fn()},URL});
-  component({title:'Movies'});
+  component({title:'Movies',description:'Legacy category description'});
   assert.equal(doc.head.querySelectorAll('meta[name="description"]')[0].attributes.content,seo.SEO_PAGES['/movies'].description);
   location.href=seo.SEO_ORIGIN+'/tv?category=popular';component({title:'TV Shows'});
   assert.equal(doc.head.querySelectorAll('meta[name="description"]')[0].attributes.content,seo.SEO_PAGES['/tv'].description);
@@ -96,4 +96,11 @@ test('client navigation retains route-specific descriptions and a single canonic
   location.href=seo.SEO_ORIGIN+'/bookmarks';component({title:'Your List'});
   assert.equal(doc.head.querySelectorAll('meta[name="robots"]')[0].attributes.content,'noindex, follow');
   assert.equal(doc.head.querySelectorAll('meta[name="robots"]').length,1);
+});
+test('a confirmed missing TMDB title returns a noindex 404 rather than a soft 404',async t=>{
+  const server=await loadWorker();
+  t.mock.method(globalThis,'fetch',async()=>new Response('{}',{status:404}));
+  const response=await server.fetch(new Request(seo.SEO_ORIGIN+'/watch/999999999'),{ASSETS:assets,TMDB_READ_ACCESS_TOKEN:'fixture-token'});
+  assert.equal(response.status,404);assert.equal(response.headers.get('X-Robots-Tag'),'noindex, follow');
+  assert((await response.text()).includes('<title>Title Not Found | Machview</title>'));
 });

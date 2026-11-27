@@ -653,7 +653,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
   const canonical = origin + pathname;
   const hidden = noindex || staticMeta?.noindex || /^\/(search|bookmarks|history|settings|auth|lists)(\/|$)/.test(pathname);
   const pageTitle = staticMeta?.title || (title ? `${title} | Machview` : "Machview | Movies, TV Shows & Watchlists");
-  const summary = description || staticMeta?.description || "Discover movies and TV shows, explore collections, and save a personal watchlist with Machview. Find a film or series for your next movie night.";
+  const summary = staticMeta?.description || description || "Discover movies and TV shows, explore collections, and save a personal watchlist with Machview. Find a film or series for your next movie night.";
   const picture = image || origin + "/og-image.png";
   E.useEffect(() => {
     document.title = pageTitle;

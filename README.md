@@ -83,7 +83,7 @@ The production build deliberately ignores `config.local.json`. Configure your ow
 
 SEO adds route-specific HTML titles/descriptions and social previews, one canonical URL per title (excluding tracking and season/episode queries), one robots directive, a canonical sitemap, crawlable navigation, proper unknown-route 404 responses, and noindex rules for search/private/shared-list pages and preview deployments. Pages advanced-mode code in `seo/worker.mjs` serves the same HTML to visitors and crawlers. Configured TMDB metadata enriches title pages and the sitemap at the edge. Structured data uses real title information and omits the captured invented review count. These are technical SEO improvements; search engines control crawling, indexing, and ranking.
 
-`npm run test:seo` builds production assets and runs ten deterministic SEO/Pages tests. `npm run build` retains local configuration for local development. Cloudflare Git integration rebuilds production on pushes to `main`.
+`npm run test:seo` builds production assets and runs eleven deterministic SEO/Pages tests. `npm run build` retains local configuration for local development. Cloudflare Git integration rebuilds production on pushes to `main`.
 
 ## Repository map
 

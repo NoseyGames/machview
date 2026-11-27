@@ -38871,8 +38871,8 @@ function $t({ title, description, image, url, type = "website", noindex = false 
     staticMeta?.title ||
     (title ? `${title} | Machview` : "Machview | Movies, TV Shows & Watchlists");
   const summary =
-    description ||
     staticMeta?.description ||
+    description ||
     "Discover movies and TV shows, explore collections, and save a personal watchlist with Machview. Find a film or series for your next movie night.";
   const picture = image || origin + "/og-image.png";
   E.useEffect(() => {

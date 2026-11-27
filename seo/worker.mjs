@@ -3,7 +3,7 @@ async function seoTmdb(path, env) {
   if (!env.TMDB_READ_ACCESS_TOKEN) return null;
   try {
     const result = await fetch('https://api.themoviedb.org/3' + path, { headers: { Authorization: 'Bearer ' + env.TMDB_READ_ACCESS_TOKEN, Accept: 'application/json' }, cf: { cacheTtl: 900, cacheEverything: true }, signal: AbortSignal.timeout(5000) });
-    return result.ok ? await result.json() : null;
+    return result.status === 404 ? { __seoNotFound: true } : result.ok ? await result.json() : null;
   } catch { return null; }
 }
 function seoCards(data, kind) { return (data?.results || []).filter(item => item.id && (item.title || item.name)).slice(0, 20).map(item => ({ path: '/watch/' + item.id + (kind === 'tv' ? '-tv' : ''), title: item.title || item.name, overview: item.overview || '' })); }
@@ -11,6 +11,7 @@ async function seoDetails(meta, env, origin) {
   const match = meta.path.match(/^\/watch\/(\d+)(-tv)?$/);
   if (!match) return meta;
   const kind = match[2] ? 'tv' : 'movie', data = await seoTmdb('/' + kind + '/' + match[1] + '?language=en-US', env);
+  if (data?.__seoNotFound) return {...meta,status:404,noindex:true,title:'Title Not Found | Machview',heading:'Title not found',description:'This title could not be found. Explore other movies and TV shows on Machview.'};
   if (!data) return meta;
   const name = data.title || data.name;
   if (!name) return meta;
